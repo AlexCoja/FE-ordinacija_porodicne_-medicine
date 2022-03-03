@@ -48,7 +48,7 @@
     Quick Start
 </h2>
 <p>
-    Make sure you have the latest stable versions for Node.js and NPM installed. After that, run <code>npm install</code> inside the project-folder and after the install finishes, run <code>yarn dev</code>. A browser window will open and you will see the live preview.
+    Make sure you have the latest stable versions for Node.js and NPM installed. After that, run  <code> yarn </code> or  <code>yarn install</code> inside the project-folder and after the install finishes, run <code>yarn dev</code>. A browser window will open and you will see the live preview.
 </p>
 <p>
     We recommend browsing through the online documentation we've prepared for Tokyo White NextJS Typescript Admin Dashboard.
