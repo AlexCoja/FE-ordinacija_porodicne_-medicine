@@ -1,22 +1,9 @@
-<p align="center">
-    <a href="https://bloomui.com" title="BloomUI.com">
-        <img src="https://bloomui.s3.us-east-2.amazonaws.com/tokyo-logo.png" alt="Tokyo White NextJS Typescript Admin Dashboard">
-    </a>
-</p>
 <h1 align="center">
-    <b>Tokyo White NextJS Typescript Admin Dashboard</b>
+    <b>DexStar Beta Platform</b>
     <br>
-    <a href="https://twitter.com/intent/tweet?url=https://bloomui.com&text=I like this NextJS admin dashboard">
-        <img src="https://img.shields.io/twitter/url/http/shields.io.svg?style=social" />
-    </a>
 </h1>
-<div align="center">
 
-![version](https://img.shields.io/badge/version-3.0.0-blue.svg)
-
-</div>
-
-<h3 align="center">Production-ready updated admin dashboard powered by React and MUI (Material-UI) built on NextJS features hundreds of components and examples that will help you build faster and better apps.
+<h3 align="center">Production-ready updated admin dashboard powered by React and MUI (Material-UI) built on NextJS features hundreds of components and examples.
 </h3>
 
 ---
@@ -52,4 +39,14 @@
 </p>
 <p>
     We recommend browsing through the online documentation we've prepared for Tokyo White NextJS Typescript Admin Dashboard.
+</p>
+
+<h2>
+   Deploy to production
+</h2>
+<p>
+    After everything is done just run <code> yarn build  </code> and let all pages to be generated. After successful message apears, trigger comand  <code>yarn start</code> to check that everything is loaded as it should be.
+</p>
+<p>
+  If issues occures please check theme documentation at link above.
 </p>
