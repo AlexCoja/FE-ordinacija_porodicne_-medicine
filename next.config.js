@@ -8,19 +8,17 @@ const calendarTranspile = require('next-transpile-modules')([
 
 const withImages = require('next-images');
 
-module.exports = withImages(
-  calendarTranspile({
-    i18n: {
-      defaultLocale: 'en',
-      locales: ['en']
-    },
-    exportPathMap: async function (
-      defaultPathMap,
-      { dev, dir, outDir, distDir, buildId }
-    ) {
-      return {
-        '/': { page: '/home' }
-      };
-    }
-  })
-);
+module.exports = withImages({
+  i18n: {
+    defaultLocale: 'en',
+    locales: ['en']
+  },
+  exportPathMap: async function (
+    defaultPathMap,
+    { dev, dir, outDir, distDir, buildId }
+  ) {
+    return {
+      '/': { page: '/home' }
+    };
+  }
+});

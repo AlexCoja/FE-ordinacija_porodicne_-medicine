@@ -40,7 +40,7 @@ const ExtendedSidebarLayout: FC<ExtendedSidebarLayoutProps> = ({
           }
         }}
       >
-        <Header />
+        {/* <Header /> */} //TODO: enable header section here
         <Sidebar />
         <Box
           sx={{
@@ -55,7 +55,6 @@ const ExtendedSidebarLayout: FC<ExtendedSidebarLayoutProps> = ({
           }}
         >
           <Box display="block">{children}</Box>
-          <ThemeSettings />
         </Box>
       </Box>
     </>
