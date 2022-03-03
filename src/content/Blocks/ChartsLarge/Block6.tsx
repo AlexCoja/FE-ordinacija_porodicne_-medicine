@@ -16,7 +16,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import MoreHorizTwoToneIcon from '@mui/icons-material/MoreHorizTwoTone';
 import Block6Chart from './Block6Chart';
-import Gauge from 'src/components/Gauge';
+import Gauge from '@/components/ThemeComponents/Gauge';
 import { formatDistance, subMinutes } from 'date-fns';
 
 const Block6ChartWrapper = styled(Block6Chart)(

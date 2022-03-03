@@ -18,7 +18,7 @@ import {
   styled,
   useTheme
 } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { useTranslation } from 'react-i18next';
 import SwiperCore, { Navigation, Pagination } from 'swiper/core';

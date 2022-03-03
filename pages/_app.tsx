@@ -15,7 +15,7 @@ import { SidebarProvider } from 'src/contexts/SidebarContext';
 import 'src/utils/chart';
 import { Provider as ReduxProvider } from 'react-redux';
 import { store } from 'src/store';
-import Loader from 'src/components/Loader';
+import Loader from '@/components/ThemeComponents/Loader';
 import AdapterDateFns from '@mui/lab/AdapterDateFns';
 import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import useScrollTop from 'src/hooks/useScrollTop';

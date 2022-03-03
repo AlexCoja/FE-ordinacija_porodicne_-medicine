@@ -18,7 +18,7 @@ import {
   useTheme
 } from '@mui/material';
 
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const CardActionsWrapper = styled(CardActions)(

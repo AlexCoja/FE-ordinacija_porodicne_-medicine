@@ -36,18 +36,18 @@ import {
   Zoom,
   styled
 } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { TransitionProps } from '@mui/material/transitions';
 import CloseIcon from '@mui/icons-material/Close';
 import type { Product } from 'src/models/product';
 import { useTranslation } from 'react-i18next';
 import LaunchTwoToneIcon from '@mui/icons-material/LaunchTwoTone';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 import BulkActions from './BulkActions';
 import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 import { useSnackbar } from 'notistack';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 import LocalFireDepartmentTwoToneIcon from '@mui/icons-material/LocalFireDepartmentTwoTone';
 import SearchTwoToneIcon from '@mui/icons-material/SearchTwoTone';
 

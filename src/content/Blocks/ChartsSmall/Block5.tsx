@@ -19,7 +19,7 @@ import MicTwoToneIcon from '@mui/icons-material/MicTwoTone';
 import ContactSupportTwoToneIcon from '@mui/icons-material/ContactSupportTwoTone';
 import ExtensionTwoToneIcon from '@mui/icons-material/ExtensionTwoTone';
 
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 const AvatarGradient1 = styled(Avatar)(
   ({ theme }) => `

@@ -10,7 +10,7 @@ import {
 import type { ReactElement } from 'react';
 import DocsLayout from 'src/layouts/DocsLayout';
 import Head from 'next/head';
-import PageHeader from 'src/components/PageHeaderDocs';
+import PageHeader from '@/components/ThemeComponents/PageHeaderDocs';
 import { Prism } from 'react-syntax-highlighter';
 import a11yDark from 'react-syntax-highlighter/dist/cjs/styles/prism/a11y-dark';
 

@@ -1,23 +1,18 @@
-import {
-  Box,
-  Tooltip,
-  Badge,
-  TooltipProps,
-  tooltipClasses,
-  styled,
-  useTheme
-} from '@mui/material';
-import Link from 'src/components/Link';
+import { Box, styled, Tooltip } from '@mui/material';
+import Link from '@/components/ThemeComponents/Link';
 import { useTranslation } from 'react-i18next';
 
 const LogoWrapper = styled(Link)(
   ({ theme }) => `
         color: ${theme.palette.text.primary};
+        padding: ${theme.spacing(0, 1, 0, 0)};
         display: flex;
         text-decoration: none;
-        width: 53px;
-        margin: 0 auto;
         font-weight: ${theme.typography.fontWeightBold};
+
+        &:hover {
+          text-decoration: none;
+        }
 `
 );
 
@@ -25,6 +20,8 @@ const LogoSignWrapper = styled(Box)(
   () => `
         width: 52px;
         height: 38px;
+        margin-top: 4px;
+        transform: scale(.8);
 `
 );
 
@@ -78,50 +75,56 @@ const LogoSignInner = styled(Box)(
 `
 );
 
-const TooltipWrapper = styled(({ className, ...props }: TooltipProps) => (
-  <Tooltip {...props} classes={{ popper: className }} />
-))(({ theme }) => ({
-  [`& .${tooltipClasses.tooltip}`]: {
-    backgroundColor: theme.colors.alpha.trueWhite[100],
-    color: theme.palette.getContrastText(theme.colors.alpha.trueWhite[100]),
-    fontSize: theme.typography.pxToRem(12),
-    fontWeight: 'bold',
-    borderRadius: theme.general.borderRadiusSm,
-    boxShadow:
-      '0 .2rem .8rem rgba(7,9,25,.18), 0 .08rem .15rem rgba(7,9,25,.15)'
-  },
-  [`& .${tooltipClasses.arrow}`]: {
-    color: theme.colors.alpha.trueWhite[100]
-  }
-}));
+const LogoTextWrapper = styled(Box)(
+  ({ theme }) => `
+        padding-left: ${theme.spacing(1)};
+`
+);
+
+const VersionBadge = styled(Box)(
+  ({ theme }) => `
+        background: ${theme.palette.success.main};
+        color: ${theme.palette.success.contrastText};
+        padding: ${theme.spacing(0.4, 1)};
+        border-radius: ${theme.general.borderRadiusSm};
+        text-align: center;
+        display: inline-block;
+        line-height: 1;
+        font-size: ${theme.typography.pxToRem(11)};
+`
+);
+
+const LogoText = styled(Box)(
+  ({ theme }) => `
+        font-size: ${theme.typography.pxToRem(15)};
+        font-weight: ${theme.typography.fontWeightBold};
+`
+);
 
 function Logo() {
   const { t }: { t: any } = useTranslation();
-  const theme = useTheme();
 
   return (
-    <TooltipWrapper title={t('Tokyo Next.js Typescript Admin Dashboard')} arrow>
-      <LogoWrapper href="/">
-        <Badge
-          sx={{
-            '.MuiBadge-badge': {
-              fontSize: theme.typography.pxToRem(11),
-              right: -2,
-              top: 8
-            }
-          }}
-          overlap="circular"
-          color="success"
-          badgeContent="3.0"
-        >
-          <LogoSignWrapper>
-            <LogoSign>
-              <LogoSignInner />
-            </LogoSign>
-          </LogoSignWrapper>
-        </Badge>
-      </LogoWrapper>
-    </TooltipWrapper>
+    <LogoWrapper href="/">
+      <LogoSignWrapper>
+        <LogoSign>
+          <LogoSignInner />
+        </LogoSign>
+      </LogoSignWrapper>
+      <Box
+        component="span"
+        sx={{
+          display: { xs: 'none', sm: 'inline-block' }
+        }}
+      >
+        <LogoTextWrapper>
+          <Tooltip title={t('Version') + ' 3.0'} arrow placement="right">
+            <VersionBadge>3.0</VersionBadge>
+          </Tooltip>
+          <LogoText>Tokyo</LogoText>
+        </LogoTextWrapper>
+      </Box>
+    </LogoWrapper>
   );
 }
 

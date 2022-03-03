@@ -15,8 +15,8 @@ import {
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import MoreVertTwoToneIcon from '@mui/icons-material/MoreVertTwoTone';
-import Link from 'src/components/Link';
-import Text from 'src/components/Text';
+import Link from '@/components/ThemeComponents/Link';
+import Text from '@/components/ThemeComponents/Text';
 import CalendarTodayTwoToneIcon from '@mui/icons-material/CalendarTodayTwoTone';
 import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
 import StarTwoToneIcon from '@mui/icons-material/StarTwoTone';

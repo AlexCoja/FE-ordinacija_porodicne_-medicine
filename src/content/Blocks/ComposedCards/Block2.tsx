@@ -14,13 +14,13 @@ import {
   styled,
   useTheme
 } from '@mui/material';
-import Scrollbar from 'src/components/Scrollbar';
-import Text from 'src/components/Text';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
+import Text from '@/components/ThemeComponents/Text';
 
 import { useTranslation } from 'react-i18next';
 import ArrowUpwardTwoToneIcon from '@mui/icons-material/ArrowUpwardTwoTone';
 import ArrowDownwardTwoToneIcon from '@mui/icons-material/ArrowDownwardTwoTone';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 
 const BoxComposed = styled(Box)(
   () => `

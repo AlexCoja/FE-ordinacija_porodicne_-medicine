@@ -1,7 +1,7 @@
 import Head from 'next/head';
 
 import BoxedSidebarLayout from 'src/layouts/BoxedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import DashboardLearningContent from 'src/content/DashboardPages/learning';
 

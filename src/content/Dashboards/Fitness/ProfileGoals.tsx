@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 import { useAuth } from 'src/hooks/useAuth';
 import ExpandMoreTwoToneIcon from '@mui/icons-material/ExpandMoreTwoTone';
 import { buildStyles } from 'react-circular-progressbar';
-import Gauge from 'src/components/Gauge';
+import Gauge from '@/components/ThemeComponents/Gauge';
 
 function ProfileGoals() {
   const { t }: { t: any } = useTranslation();

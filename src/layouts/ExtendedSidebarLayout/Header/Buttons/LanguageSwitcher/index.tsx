@@ -14,7 +14,7 @@ import {
   styled,
   useTheme
 } from '@mui/material';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 import WarningTwoToneIcon from '@mui/icons-material/WarningTwoTone';
 import internationalization from 'src/i18n/i18n';

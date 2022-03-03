@@ -1,7 +1,7 @@
 import Head from 'next/head';
 import PageHeader from './PageHeaderHospital';
-import Footer from 'src/components/Footer';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import Footer from '@/components/ThemeComponents/Footer';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 
 import { Typography, useTheme, Box, Grid, alpha, Card } from '@mui/material';
 import NotificationImportantTwoToneIcon from '@mui/icons-material/NotificationImportantTwoTone';

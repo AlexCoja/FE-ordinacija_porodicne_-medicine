@@ -1,6 +1,6 @@
 import Head from 'next/head';
 
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 import TopNavigationLayout from 'src/layouts/TopNavigationLayout';
 
 import DashboardCommerceContent from 'src/content/DashboardPages/commerce';

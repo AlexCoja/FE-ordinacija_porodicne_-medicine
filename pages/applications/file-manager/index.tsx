@@ -11,7 +11,7 @@ import {
   useTheme,
   IconButton
 } from '@mui/material';
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 
 import FileManagerSidebar from 'src/content/Applications/FileManager/FileManagerSidebar';
 import QuickAccess from 'src/content/Applications/FileManager/QuickAccess';
@@ -20,7 +20,7 @@ import AllFolders from 'src/content/Applications/FileManager/AllFolders';
 
 import MenuTwoToneIcon from '@mui/icons-material/MenuTwoTone';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 const DrawerWrapper = styled(Drawer)(
   ({ theme }) => `

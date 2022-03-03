@@ -10,8 +10,8 @@ import {
 import { useTranslation } from 'react-i18next';
 import EditTwoToneIcon from '@mui/icons-material/EditTwoTone';
 import DoneTwoToneIcon from '@mui/icons-material/DoneTwoTone';
-import Text from 'src/components/Text';
-import Label from 'src/components/Label';
+import Text from '@/components/ThemeComponents/Text';
+import Label from '@/components/ThemeComponents/Label';
 
 function EditProfileTab() {
   const { t }: { t: any } = useTranslation();

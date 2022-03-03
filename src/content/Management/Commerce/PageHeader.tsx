@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { Grid, Typography, Button } from '@mui/material';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';

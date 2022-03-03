@@ -25,7 +25,7 @@ import {
   CardHeader
 } from '@mui/material';
 
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 import { CryptoOrder, CryptoOrderStatus } from 'src/models/crypto_order';
 import { useTranslation } from 'react-i18next';
 import EditTwoToneIcon from '@mui/icons-material/EditTwoTone';

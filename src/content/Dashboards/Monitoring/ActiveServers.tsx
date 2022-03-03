@@ -14,14 +14,14 @@ import {
   styled
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Label from 'src/components/Label';
-import Text from 'src/components/Text';
+import Label from '@/components/ThemeComponents/Label';
+import Text from '@/components/ThemeComponents/Text';
 
 import deFlag from 'country-flag-icons/3x2/DE.svg';
 import usFlag from 'country-flag-icons/3x2/US.svg';
 import esFlag from 'country-flag-icons/3x2/ES.svg';
 import frFlag from 'country-flag-icons/3x2/FR.svg';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const ImageWrapper = styled('img')(

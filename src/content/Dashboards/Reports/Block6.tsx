@@ -11,11 +11,11 @@ import {
   styled,
   useTheme
 } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { useTranslation } from 'react-i18next';
 import MoreHorizTwoToneIcon from '@mui/icons-material/MoreHorizTwoTone';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 import FacebookIcon from '@mui/icons-material/Facebook';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import InstagramIcon from '@mui/icons-material/Instagram';

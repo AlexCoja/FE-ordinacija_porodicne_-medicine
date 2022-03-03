@@ -26,8 +26,8 @@ import PeopleOutlineTwoToneIcon from '@mui/icons-material/PeopleOutlineTwoTone';
 import DashboardCustomizeTwoToneIcon from '@mui/icons-material/DashboardCustomizeTwoTone';
 import ContactSupportTwoToneIcon from '@mui/icons-material/ContactSupportTwoTone';
 
-import Text from 'src/components/Text';
-import Label from 'src/components/Label';
+import Text from '@/components/ThemeComponents/Text';
+import Label from '@/components/ThemeComponents/Label';
 
 const LabelWrapper = styled(Box)(
   ({ theme }) => `

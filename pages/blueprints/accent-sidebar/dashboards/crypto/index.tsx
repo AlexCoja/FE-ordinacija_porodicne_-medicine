@@ -1,7 +1,7 @@
 import Head from 'next/head';
 
 import AccentSidebarLayout from 'src/layouts/AccentSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import DashboardCryptoContent from 'src/content/DashboardPages/crypto';
 

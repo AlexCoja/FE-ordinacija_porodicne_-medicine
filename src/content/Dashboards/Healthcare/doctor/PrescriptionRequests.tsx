@@ -17,11 +17,11 @@ import {
   Select,
   MenuItem
 } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { useTranslation } from 'react-i18next';
 import FilterAltTwoToneIcon from '@mui/icons-material/FilterAltTwoTone';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 import { format, subDays } from 'date-fns';
 import LockTwoToneIcon from '@mui/icons-material/LockTwoTone';
 

@@ -16,11 +16,11 @@ import {
   styled,
   useTheme
 } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { useTranslation } from 'react-i18next';
 import { formatDistance, subMinutes } from 'date-fns';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 import AccountTreeTwoToneIcon from '@mui/icons-material/AccountTreeTwoTone';
 import PeopleOutlineTwoToneIcon from '@mui/icons-material/PeopleOutlineTwoTone';
 import DashboardCustomizeTwoToneIcon from '@mui/icons-material/DashboardCustomizeTwoTone';

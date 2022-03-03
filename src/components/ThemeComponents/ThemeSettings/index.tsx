@@ -17,7 +17,7 @@ import SettingsTwoToneIcon from '@mui/icons-material/SettingsTwoTone';
 import Fab from '@mui/material/Fab';
 import { useTranslation } from 'react-i18next';
 import UnfoldMoreTwoToneIcon from '@mui/icons-material/UnfoldMoreTwoTone';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 const ThemeSettingsButton = styled(Box)(
   ({ theme }) => `

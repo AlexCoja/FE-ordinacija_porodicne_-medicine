@@ -3,11 +3,11 @@ import Head from 'next/head';
 import { useState, useEffect, useCallback } from 'react';
 
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import PageHeader from 'src/content/Management/Projects/PageHeader';
-import Footer from 'src/components/Footer';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import Footer from '@/components/ThemeComponents/Footer';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 
 import { Grid } from '@mui/material';
 import { useRefMounted } from 'src/hooks/useRefMounted';

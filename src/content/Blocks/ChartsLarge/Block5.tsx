@@ -14,8 +14,8 @@ import {
 import { useTranslation } from 'react-i18next';
 import MoreVertTwoToneIcon from '@mui/icons-material/MoreVertTwoTone';
 import CountUp from 'react-countup';
-import Label from 'src/components/Label';
-import { Chart } from 'src/components/Chart';
+import Label from '@/components/ThemeComponents/Label';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const CardHeaderWrapper = styled(CardHeader)(

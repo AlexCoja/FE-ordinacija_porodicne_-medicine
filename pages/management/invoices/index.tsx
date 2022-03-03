@@ -1,13 +1,13 @@
 import { useState, useEffect, useCallback } from 'react';
 
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import Head from 'next/head';
 import PageHeader from 'src/content/Management/Invoices/PageHeader';
-import Footer from 'src/components/Footer';
+import Footer from '@/components/ThemeComponents/Footer';
 import Statistics from 'src/content/Management/Invoices/Statistics';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 
 import { Grid } from '@mui/material';
 import { useRefMounted } from 'src/hooks/useRefMounted';

@@ -14,7 +14,7 @@ import {
 } from '@mui/material';
 import { MailboxSidebarItem } from './SidebarItem';
 import { useTranslation } from 'react-i18next';
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 import type { Tag } from 'src/models/mailbox';
 
 interface MailboxSidebarProps {

@@ -10,8 +10,8 @@ import {
 
 import { useTranslation } from 'react-i18next';
 import StarTwoToneIcon from '@mui/icons-material/StarTwoTone';
-import Text from 'src/components/Text';
-import Link from 'src/components/Link';
+import Text from '@/components/ThemeComponents/Text';
+import Link from '@/components/ThemeComponents/Link';
 
 function Block5() {
   const { t }: { t: any } = useTranslation();

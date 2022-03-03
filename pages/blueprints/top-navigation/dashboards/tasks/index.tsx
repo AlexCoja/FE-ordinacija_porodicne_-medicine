@@ -1,7 +1,7 @@
 import Head from 'next/head';
 
 import TopNavigationLayout from 'src/layouts/TopNavigationLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import DashboardTasksContent from 'src/content/DashboardPages/tasks';
 

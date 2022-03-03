@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import {
   Breadcrumbs,

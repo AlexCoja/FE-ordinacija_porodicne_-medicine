@@ -17,7 +17,7 @@ import FacebookIcon from '@mui/icons-material/Facebook';
 import TwitterIcon from '@mui/icons-material/Twitter';
 import InstagramIcon from '@mui/icons-material/Instagram';
 import EmailTwoToneIcon from '@mui/icons-material/EmailTwoTone';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 import { formatDistance, subMinutes } from 'date-fns';
 import ChevronRightTwoToneIcon from '@mui/icons-material/ChevronRightTwoTone';
 

@@ -23,12 +23,12 @@ import {
 import FavoriteTwoToneIcon from '@mui/icons-material/FavoriteTwoTone';
 import { useTranslation } from 'react-i18next';
 import numeral from 'numeral';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 import { useSnackbar } from 'notistack';
 import SearchTwoToneIcon from '@mui/icons-material/SearchTwoTone';
 import GridViewTwoToneIcon from '@mui/icons-material/GridViewTwoTone';
 import TableRowsTwoToneIcon from '@mui/icons-material/TableRowsTwoTone';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 interface ResultsProps {
   products: Product[];

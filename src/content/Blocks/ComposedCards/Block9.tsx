@@ -23,10 +23,10 @@ import {
   styled,
   useTheme
 } from '@mui/material';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 import { useTranslation } from 'react-i18next';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 import HelpTwoToneIcon from '@mui/icons-material/HelpTwoTone';
 import ArrowForwardTwoToneIcon from '@mui/icons-material/ArrowForwardTwoTone';
 import FacebookIcon from '@mui/icons-material/Facebook';
@@ -46,7 +46,7 @@ import TimelineDot from '@mui/lab/TimelineDot';
 import AssignmentIndTwoToneIcon from '@mui/icons-material/AssignmentIndTwoTone';
 import BusinessCenterTwoToneIcon from '@mui/icons-material/BusinessCenterTwoTone';
 
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 const TabsWrapper = styled(Tabs)(
   ({ theme }) => `

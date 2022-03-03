@@ -8,16 +8,16 @@ import {
   styled
 } from '@mui/material';
 import Head from 'next/head';
-import { Guest } from 'src/components/Guest';
+import { Guest } from '@/components/ThemeComponents/Guest';
 import { useAuth } from 'src/hooks/useAuth';
 import { RegisterAuth0 } from 'src/content/Auth/Register/RegisterAuth0';
 import { RegisterFirebaseAuth } from 'src/content/Auth/Register/RegisterFirebaseAuth';
 import { RegisterJWT } from 'src/content/Auth/Register/RegisterJWT';
 import { RegisterAmplify } from 'src/content/Auth/Register/RegisterAmplify';
 import { useTranslation } from 'react-i18next';
-import Logo from 'src/components/LogoSign';
+import Logo from '@/components/ThemeComponents/LogoSign';
 import BaseLayout from 'src/layouts/BaseLayout';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 import { useRouter } from 'next/router';
 
 const icons = {

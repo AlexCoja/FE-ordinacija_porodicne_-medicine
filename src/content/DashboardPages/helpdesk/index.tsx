@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 
 import PageHeader from 'src/content/Dashboards/Helpdesk/PageHeader';
 

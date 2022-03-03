@@ -7,7 +7,7 @@ import {
   styled
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 const TypographyH1 = styled(Typography)(
   ({ theme }) => `

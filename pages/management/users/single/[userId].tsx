@@ -3,9 +3,9 @@ import { useState, useCallback, ChangeEvent, useEffect } from 'react';
 import Head from 'next/head';
 
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
-import Footer from 'src/components/Footer';
+import Footer from '@/components/ThemeComponents/Footer';
 
 import { Box, Tabs, Tab, Grid, styled } from '@mui/material';
 

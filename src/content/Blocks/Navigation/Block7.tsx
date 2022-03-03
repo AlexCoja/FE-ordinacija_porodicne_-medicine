@@ -21,7 +21,7 @@ import EmailTwoToneIcon from '@mui/icons-material/EmailTwoTone';
 import DashboardCustomizeTwoToneIcon from '@mui/icons-material/DashboardCustomizeTwoTone';
 import ContactSupportTwoToneIcon from '@mui/icons-material/ContactSupportTwoTone';
 
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 const LabelWrapper = styled(Box)(
   ({ theme }) => `

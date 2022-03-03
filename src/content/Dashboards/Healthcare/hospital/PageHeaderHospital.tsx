@@ -1,7 +1,7 @@
 import { Typography, Box, Button } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import ArrowForwardTwoToneIcon from '@mui/icons-material/ArrowForwardTwoTone';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 function PageHeader() {
   const { t }: { t: any } = useTranslation();

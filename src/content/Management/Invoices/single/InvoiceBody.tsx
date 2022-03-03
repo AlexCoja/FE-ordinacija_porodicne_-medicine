@@ -22,7 +22,7 @@ import {
 import { format } from 'date-fns';
 import numeral from 'numeral';
 import { useAuth } from 'src/hooks/useAuth';
-import Logo from 'src/components/LogoSign';
+import Logo from '@/components/ThemeComponents/LogoSign';
 import { useTranslation } from 'react-i18next';
 import DownloadTwoToneIcon from '@mui/icons-material/DownloadTwoTone';
 import PictureAsPdfTwoToneIcon from '@mui/icons-material/PictureAsPdfTwoTone';

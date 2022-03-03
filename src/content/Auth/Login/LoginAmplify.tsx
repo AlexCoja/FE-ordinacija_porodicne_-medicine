@@ -2,7 +2,7 @@ import * as Yup from 'yup';
 import type { FC } from 'react';
 import { useFormik } from 'formik';
 import { useRouter } from 'next/router';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import {
   Box,

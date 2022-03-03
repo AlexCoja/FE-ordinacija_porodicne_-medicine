@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { SetStateAction, useState } from 'react';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 import {
   Box,
   Grid,
@@ -20,7 +20,7 @@ import {
   styled
 } from '@mui/material';
 
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 import LaunchTwoToneIcon from '@mui/icons-material/LaunchTwoTone';
 import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
 import deFlag from 'country-flag-icons/3x2/DE.svg';
