@@ -10,7 +10,7 @@ import {
 
 import { useTranslation } from 'react-i18next';
 import BugReportTwoToneIcon from '@mui/icons-material/BugReportTwoTone';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const IconWrapper = styled('div')(

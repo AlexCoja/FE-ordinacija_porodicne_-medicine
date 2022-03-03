@@ -17,12 +17,12 @@ import {
   styled,
   useTheme
 } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { useTranslation } from 'react-i18next';
 import MoreVertTwoToneIcon from '@mui/icons-material/MoreVertTwoTone';
-import Scrollbar from 'src/components/Scrollbar';
-import Label from 'src/components/Label';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
+import Label from '@/components/ThemeComponents/Label';
 import ClearTwoToneIcon from '@mui/icons-material/ClearTwoTone';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
 

@@ -18,10 +18,10 @@ import {
 
 import { useTranslation } from 'react-i18next';
 import MoreVertTwoToneIcon from '@mui/icons-material/MoreVertTwoTone';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
-import Scrollbar from 'src/components/Scrollbar';
-import Text from 'src/components/Text';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
+import Text from '@/components/ThemeComponents/Text';
 import ArrowForwardTwoToneIcon from '@mui/icons-material/ArrowForwardTwoTone';
 
 const CardActions = styled(Box)(

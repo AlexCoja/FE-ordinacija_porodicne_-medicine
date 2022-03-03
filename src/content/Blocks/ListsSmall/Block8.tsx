@@ -28,11 +28,11 @@ import TimelineConnector from '@mui/lab/TimelineConnector';
 import TimelineContent from '@mui/lab/TimelineContent';
 import TimelineDot from '@mui/lab/TimelineDot';
 import TimelineOppositeContent from '@mui/lab/TimelineOppositeContent';
-import Link from 'src/components/Link';
-import Text from 'src/components/Text';
+import Link from '@/components/ThemeComponents/Link';
+import Text from '@/components/ThemeComponents/Text';
 
 import { useTranslation } from 'react-i18next';
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 import KeyboardArrowRightTwoToneIcon from '@mui/icons-material/KeyboardArrowRightTwoTone';
 import TrendingDownTwoToneIcon from '@mui/icons-material/TrendingDownTwoTone';
 import TrendingUpTwoToneIcon from '@mui/icons-material/TrendingUpTwoTone';

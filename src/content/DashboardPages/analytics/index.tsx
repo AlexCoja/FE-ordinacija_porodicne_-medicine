@@ -1,8 +1,8 @@
 import { Grid } from '@mui/material';
 
 import PageHeader from 'src/content/Dashboards/Analytics/PageHeader';
-import Footer from 'src/components/Footer';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import Footer from '@/components/ThemeComponents/Footer';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 
 import AudienceOverview from 'src/content/Dashboards/Analytics/AudienceOverview';
 import Conversions from 'src/content/Dashboards/Analytics/Conversions';

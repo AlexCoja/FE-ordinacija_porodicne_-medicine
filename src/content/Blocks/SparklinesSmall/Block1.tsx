@@ -13,8 +13,8 @@ import AccessAlarmTwoToneIcon from '@mui/icons-material/AccessAlarmTwoTone';
 import AccountTreeTwoToneIcon from '@mui/icons-material/AccountTreeTwoTone';
 import ArchiveTwoToneIcon from '@mui/icons-material/ArchiveTwoTone';
 import BallotTwoToneIcon from '@mui/icons-material/BallotTwoTone';
-import Label from 'src/components/Label';
-import { Chart } from 'src/components/Chart';
+import Label from '@/components/ThemeComponents/Label';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 import MoreHorizTwoToneIcon from '@mui/icons-material/MoreHorizTwoTone';
 

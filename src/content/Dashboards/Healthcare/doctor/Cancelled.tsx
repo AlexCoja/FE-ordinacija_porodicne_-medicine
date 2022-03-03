@@ -1,7 +1,7 @@
 import { Card, Box, Typography, useTheme } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Label from 'src/components/Label';
-import { Chart } from 'src/components/Chart';
+import Label from '@/components/ThemeComponents/Label';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 function Cancelled() {

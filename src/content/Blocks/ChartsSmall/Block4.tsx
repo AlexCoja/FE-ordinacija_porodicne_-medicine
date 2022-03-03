@@ -10,10 +10,10 @@ import {
   styled,
   useTheme
 } from '@mui/material';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 import { useTranslation } from 'react-i18next';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const DotLegend = styled('span')(

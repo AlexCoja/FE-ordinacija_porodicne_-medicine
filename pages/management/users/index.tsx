@@ -3,10 +3,10 @@ import { useState, useEffect, useCallback } from 'react';
 import Head from 'next/head';
 
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import PageHeader from 'src/content/Management/Users/PageHeader';
-import Footer from 'src/components/Footer';
+import Footer from '@/components/ThemeComponents/Footer';
 
 import { Grid } from '@mui/material';
 import { useRefMounted } from 'src/hooks/useRefMounted';
@@ -14,7 +14,7 @@ import { useRefMounted } from 'src/hooks/useRefMounted';
 import type { User } from 'src/models/user';
 import { usersApi } from 'src/mocks/users';
 
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 
 import Results from 'src/content/Management/Users/Results';
 

@@ -1,5 +1,5 @@
 import { Box, Card, Typography, styled } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 const FooterWrapper = styled(Card)(
   ({ theme }) => `

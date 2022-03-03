@@ -14,7 +14,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import MoreVertTwoToneIcon from '@mui/icons-material/MoreVertTwoTone';
 import Block1Chart from './Block1Chart';
-import Gauge from 'src/components/Gauge';
+import Gauge from '@/components/ThemeComponents/Gauge';
 
 const Block1ChartWrapper = styled(Block1Chart)(
   () => `

@@ -13,9 +13,9 @@ import {
   useTheme
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Text from 'src/components/Text';
-import Label from 'src/components/Label';
-import { Chart } from 'src/components/Chart';
+import Text from '@/components/ThemeComponents/Text';
+import Label from '@/components/ThemeComponents/Label';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 import TrendingDownTwoToneIcon from '@mui/icons-material/TrendingDownTwoTone';
 import TrendingUpTwoToneIcon from '@mui/icons-material/TrendingUpTwoTone';

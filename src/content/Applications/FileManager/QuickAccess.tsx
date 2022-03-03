@@ -24,7 +24,7 @@ import {
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { formatDistance, subDays } from 'date-fns';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import SidebarDrawer from './SidebarDrawer';
 

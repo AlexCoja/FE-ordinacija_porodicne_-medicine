@@ -9,9 +9,9 @@ import {
   styled
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Label from 'src/components/Label';
-import Text from 'src/components/Text';
-import { Chart } from 'src/components/Chart';
+import Label from '@/components/ThemeComponents/Label';
+import Text from '@/components/ThemeComponents/Text';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const AvatarWrapper = styled(Avatar)(

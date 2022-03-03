@@ -14,7 +14,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { formatDistance, subMinutes } from 'date-fns';
 import CloseIcon from '@mui/icons-material/Close';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const CardHeaderWrapper = styled(CardHeader)(

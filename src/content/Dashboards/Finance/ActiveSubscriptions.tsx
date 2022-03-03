@@ -1,6 +1,6 @@
 import { Button, Card, Box, Grid, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 
 function ActiveSubscriptions() {
   const { t }: { t: any } = useTranslation();

@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 
 import PageHeader from 'src/content/Dashboards/Healthcare/doctor/PageHeader';
-import Footer from 'src/components/Footer';
+import Footer from '@/components/ThemeComponents/Footer';
 
 import { Box, Drawer, Grid, useTheme, IconButton, styled } from '@mui/material';
 import MenuTwoToneIcon from '@mui/icons-material/MenuTwoTone';

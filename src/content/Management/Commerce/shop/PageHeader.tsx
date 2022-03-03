@@ -1,4 +1,4 @@
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 import { Box, Grid, Typography, Button } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import EditTwoToneIcon from '@mui/icons-material/EditTwoTone';

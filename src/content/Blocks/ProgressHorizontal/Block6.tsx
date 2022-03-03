@@ -16,8 +16,8 @@ import {
 } from '@mui/material';
 
 import { useTranslation } from 'react-i18next';
-import Link from 'src/components/Link';
-import Scrollbar from 'src/components/Scrollbar';
+import Link from '@/components/ThemeComponents/Link';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 import AssessmentTwoToneIcon from '@mui/icons-material/AssessmentTwoTone';
 
 const LinearProgressInfo = styled(LinearProgress)(

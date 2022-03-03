@@ -8,8 +8,8 @@ import {
   styled
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Text from 'src/components/Text';
-import { Chart } from 'src/components/Chart';
+import Text from '@/components/ThemeComponents/Text';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const BoxChartWrapperText = styled(Box)(

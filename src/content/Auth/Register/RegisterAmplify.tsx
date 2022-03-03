@@ -1,7 +1,7 @@
 import { FC } from 'react';
 import * as Yup from 'yup';
 import { useRouter } from 'next/router';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import {
   Button,

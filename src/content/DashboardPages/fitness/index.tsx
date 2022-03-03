@@ -1,8 +1,8 @@
 import dynamic from 'next/dynamic';
 
 import PageHeader from 'src/content/Dashboards/Fitness/PageHeader';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
-import Footer from 'src/components/Footer';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
+import Footer from '@/components/ThemeComponents/Footer';
 
 import { Grid } from '@mui/material';
 

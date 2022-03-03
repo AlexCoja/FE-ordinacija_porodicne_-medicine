@@ -11,7 +11,7 @@ import type { ReactElement } from 'react';
 import BaseLayout from 'src/layouts/BaseLayout';
 
 import Head from 'next/head';
-import Logo from 'src/components/LogoSign';
+import Logo from '@/components/ThemeComponents/LogoSign';
 
 import { useTranslation } from 'react-i18next';
 import FacebookIcon from '@mui/icons-material/Facebook';

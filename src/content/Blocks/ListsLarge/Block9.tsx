@@ -19,7 +19,7 @@ import {
 
 import { useTranslation } from 'react-i18next';
 import MoreVertTwoToneIcon from '@mui/icons-material/MoreVertTwoTone';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 const LinearProgressError = styled(LinearProgress)(
   ({ theme }) => `

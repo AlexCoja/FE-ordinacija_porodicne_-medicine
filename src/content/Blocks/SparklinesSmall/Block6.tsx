@@ -9,7 +9,7 @@ import {
 } from '@mui/material';
 
 import { useTranslation } from 'react-i18next';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const ButtonWrapper = styled(Button)(

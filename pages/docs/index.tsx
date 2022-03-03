@@ -4,7 +4,7 @@ import DocsLayout from 'src/layouts/DocsLayout';
 
 import { Container, Grid, Typography } from '@mui/material';
 
-import PageHeader from 'src/components/PageHeaderDocs';
+import PageHeader from '@/components/ThemeComponents/PageHeaderDocs';
 
 function Introduction() {
   return (

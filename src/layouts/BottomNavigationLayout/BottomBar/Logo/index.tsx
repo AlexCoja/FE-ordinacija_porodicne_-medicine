@@ -1,5 +1,5 @@
 import { Box, Tooltip, styled } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 const LogoWrapper = styled(Link)(
   ({ theme }) => `

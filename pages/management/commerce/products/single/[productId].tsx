@@ -1,15 +1,15 @@
 import { useState, useCallback, useEffect } from 'react';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import Head from 'next/head';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 
 import { Grid } from '@mui/material';
 import { useRefMounted } from 'src/hooks/useRefMounted';
 import type { Product } from 'src/models/product';
 import ProductBody from 'src/content/Management/Commerce/single/ProductBody';
-import Footer from 'src/components/Footer';
+import Footer from '@/components/ThemeComponents/Footer';
 import PageHeader from 'src/content/Management/Commerce/single/PageHeader';
 import { productsApi } from 'src/mocks/products';
 

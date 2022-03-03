@@ -10,14 +10,14 @@ import {
   styled,
   useTheme
 } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { useTranslation } from 'react-i18next';
 import ReviewsTwoToneIcon from '@mui/icons-material/ReviewsTwoTone';
 import PublicTwoToneIcon from '@mui/icons-material/PublicTwoTone';
 import EngineeringTwoToneIcon from '@mui/icons-material/EngineeringTwoTone';
 import DraftsTwoToneIcon from '@mui/icons-material/DraftsTwoTone';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 import KeyboardArrowUpTwoToneIcon from '@mui/icons-material/KeyboardArrowUpTwoTone';
 

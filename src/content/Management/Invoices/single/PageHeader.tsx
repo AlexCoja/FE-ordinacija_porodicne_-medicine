@@ -10,7 +10,7 @@ import {
   IconButton
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import type { Invoice } from 'src/models/invoice';
 import ArrowBackTwoToneIcon from '@mui/icons-material/ArrowBackTwoTone';

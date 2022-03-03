@@ -15,7 +15,7 @@ import {
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 
 const AccordionSummaryWrapper = styled(AccordionSummary)(
   () => `

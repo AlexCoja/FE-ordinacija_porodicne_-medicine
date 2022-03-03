@@ -13,7 +13,7 @@ import {
 } from '@mui/material';
 
 import { useTranslation } from 'react-i18next';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 import KeyboardArrowDownTwoToneIcon from '@mui/icons-material/KeyboardArrowDownTwoTone';
 import KeyboardArrowUpTwoToneIcon from '@mui/icons-material/KeyboardArrowUpTwoTone';
 import GaugeChart from 'react-gauge-chart';

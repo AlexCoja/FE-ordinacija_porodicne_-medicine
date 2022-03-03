@@ -11,12 +11,12 @@ import {
 import PropTypes from 'prop-types';
 
 import TopBar from './TopBar';
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 import { SidebarContext } from 'src/contexts/SidebarContext';
 import SidebarMenu from 'src/layouts/AccentHeaderLayout/Sidebar/SidebarMenu';
 import SidebarTopSection from 'src/layouts/AccentHeaderLayout/Sidebar/SidebarTopSection';
-import ThemeSettings from 'src/components/ThemeSettings';
-import Logo from 'src/components/LogoSign';
+import ThemeSettings from '@/components/ThemeComponents/ThemeSettings';
+import Logo from '@/components/ThemeComponents/LogoSign';
 
 interface TopNavigationLayoutProps {
   children?: ReactNode;

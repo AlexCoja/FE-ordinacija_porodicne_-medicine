@@ -11,7 +11,7 @@ import { useTranslation } from 'react-i18next';
 import FavoriteTwoToneIcon from '@mui/icons-material/FavoriteTwoTone';
 import DirectionsRunTwoToneIcon from '@mui/icons-material/DirectionsRunTwoTone';
 import PoolTwoToneIcon from '@mui/icons-material/PoolTwoTone';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const AvatarInfo = styled(Avatar)(
