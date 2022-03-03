@@ -4,7 +4,7 @@ import type { Product } from 'src/models/product';
 import numeral from 'numeral';
 
 import { useSnackbar } from 'notistack';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 import {
   Typography,

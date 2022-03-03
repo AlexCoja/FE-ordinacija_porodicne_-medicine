@@ -15,10 +15,10 @@ import {
   alpha,
   useTheme
 } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { useTranslation } from 'react-i18next';
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 import ArrowForwardTwoToneIcon from '@mui/icons-material/ArrowForwardTwoTone';
 import { format, subHours, subDays } from 'date-fns';
 

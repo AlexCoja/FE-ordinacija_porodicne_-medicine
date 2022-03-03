@@ -1,7 +1,7 @@
 import Head from 'next/head';
 
 import BottomNavigationLayout from 'src/layouts/BottomNavigationLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import DashboardFinanceContent from 'src/content/DashboardPages/finance';
 

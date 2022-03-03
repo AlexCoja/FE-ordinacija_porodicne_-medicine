@@ -1,7 +1,7 @@
 import { useContext } from 'react';
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 import { SidebarContext } from 'src/contexts/SidebarContext';
-import Logo from 'src/components/Logo';
+import Logo from '@/components/ThemeComponents/Logo';
 import { Box, Card, Drawer, styled, useTheme } from '@mui/material';
 import SidebarMenu from './SidebarMenu';
 

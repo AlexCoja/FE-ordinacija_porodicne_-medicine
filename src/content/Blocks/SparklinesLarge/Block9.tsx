@@ -10,9 +10,9 @@ import {
 
 import { useTranslation } from 'react-i18next';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 import EmojiObjectsTwoToneIcon from '@mui/icons-material/EmojiObjectsTwoTone';
 import ArrowUpwardTwoToneIcon from '@mui/icons-material/ArrowUpwardTwoTone';
 

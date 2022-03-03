@@ -17,7 +17,7 @@ import { useTranslation } from 'react-i18next';
 import FavoriteTwoToneIcon from '@mui/icons-material/FavoriteTwoTone';
 import AccountCircleTwoToneIcon from '@mui/icons-material/AccountCircleTwoTone';
 
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 const IconButtonFav = styled(IconButton)(
   ({ theme }) => `

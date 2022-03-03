@@ -7,7 +7,7 @@ import {
   styled
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 import ArrowUpwardTwoToneIcon from '@mui/icons-material/ArrowUpwardTwoTone';
 import AppointmentsAltChart from './AppointmentsAltChart';
 import MedicalServicesTwoToneIcon from '@mui/icons-material/MedicalServicesTwoTone';

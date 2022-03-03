@@ -39,7 +39,7 @@ import {
   Zoom,
   styled
 } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { TransitionProps } from '@mui/material/transitions';
 import CloseIcon from '@mui/icons-material/Close';
@@ -47,7 +47,7 @@ import type { User } from 'src/models/user';
 import { useTranslation } from 'react-i18next';
 import clsx from 'clsx';
 import LaunchTwoToneIcon from '@mui/icons-material/LaunchTwoTone';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 import BulkActions from './BulkActions';
 import SearchTwoToneIcon from '@mui/icons-material/SearchTwoTone';
 import GridViewTwoToneIcon from '@mui/icons-material/GridViewTwoTone';

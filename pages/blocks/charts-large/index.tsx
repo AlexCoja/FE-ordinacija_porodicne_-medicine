@@ -1,9 +1,9 @@
 import PageHeader from 'src/content/Blocks/ChartsLarge/PageHeader';
-import Footer from 'src/components/Footer';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import Footer from '@/components/ThemeComponents/Footer';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 import Head from 'next/head';
 
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 
 import { Grid, Typography, useTheme, Box, alpha, Card } from '@mui/material';

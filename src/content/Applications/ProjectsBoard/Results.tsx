@@ -19,7 +19,7 @@ import type { RootState } from 'src/store';
 import { updateList } from 'src/slices/projects_board';
 import type { List as ListType } from 'src/models/projects_board';
 import Task from './Task';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 import { useTranslation } from 'react-i18next';
 import EditTwoToneIcon from '@mui/icons-material/EditTwoTone';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';

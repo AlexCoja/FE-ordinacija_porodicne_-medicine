@@ -20,7 +20,7 @@ import MicNoneTwoToneIcon from '@mui/icons-material/MicNoneTwoTone';
 import LockOpenTwoToneIcon from '@mui/icons-material/LockOpenTwoTone';
 import PowerTwoToneIcon from '@mui/icons-material/PowerTwoTone';
 import BatteryCharging50TwoToneIcon from '@mui/icons-material/BatteryCharging50TwoTone';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const CardCamera = styled(Card)(

@@ -11,10 +11,10 @@ import {
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import ArrowForwardTwoToneIcon from '@mui/icons-material/ArrowForwardTwoTone';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 import TrendingUp from '@mui/icons-material/TrendingUp';
 import TrendingDown from '@mui/icons-material/TrendingDown';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const ArrowTrendingUpWrapper = styled(TrendingUp)(

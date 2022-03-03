@@ -1,7 +1,7 @@
 import Head from 'next/head';
 
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import DashboardReportsContent from 'src/content/DashboardPages/reports';
 

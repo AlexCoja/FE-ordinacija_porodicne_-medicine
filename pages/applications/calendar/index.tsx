@@ -1,12 +1,12 @@
 import { useState, useRef, useEffect } from 'react';
 import Head from 'next/head';
 
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 import PageHeader from 'src/content/Applications/Calendar/PageHeader';
-import Footer from 'src/components/Footer';
+import Footer from '@/components/ThemeComponents/Footer';
 import FullCalendar from '@fullcalendar/react';
 import dayGridPlugin from '@fullcalendar/daygrid';
 import timeGridPlugin from '@fullcalendar/timegrid';

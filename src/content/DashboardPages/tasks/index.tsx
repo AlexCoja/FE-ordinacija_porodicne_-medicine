@@ -1,7 +1,7 @@
 import { ChangeEvent, useState } from 'react';
 
 import PageHeader from 'src/content/Dashboards/Tasks/PageHeader';
-import Footer from 'src/components/Footer';
+import Footer from '@/components/ThemeComponents/Footer';
 import {
   Grid,
   Tab,
@@ -15,7 +15,7 @@ import {
   Avatar,
   styled
 } from '@mui/material';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 
 import TeamOverview from 'src/content/Dashboards/Tasks/TeamOverview';
 import TasksAnalytics from 'src/content/Dashboards/Tasks/TasksAnalytics';

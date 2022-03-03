@@ -13,7 +13,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { CircularProgressbarWithChildren } from 'react-circular-progressbar';
 import { buildStyles } from 'react-circular-progressbar';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 import KeyboardArrowDownTwoToneIcon from '@mui/icons-material/KeyboardArrowDownTwoTone';
 import KeyboardArrowUpTwoToneIcon from '@mui/icons-material/KeyboardArrowUpTwoTone';
 import ArrowUpwardTwoToneIcon from '@mui/icons-material/ArrowUpwardTwoTone';

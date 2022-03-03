@@ -1,6 +1,6 @@
 import { Box } from '@mui/material';
 
-import Logo from 'src/components/LogoSign';
+import Logo from '@/components/ThemeComponents/LogoSign';
 
 function AppInit() {
   return (

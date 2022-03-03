@@ -19,8 +19,8 @@ import { useTranslation } from 'react-i18next';
 import RefreshTwoToneIcon from '@mui/icons-material/RefreshTwoTone';
 import CloseTwoToneIcon from '@mui/icons-material/CloseTwoTone';
 import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
-import Text from 'src/components/Text';
-import { Chart } from 'src/components/Chart';
+import Text from '@/components/ThemeComponents/Text';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 import RotateLeftTwoToneIcon from '@mui/icons-material/RotateLeftTwoTone';
 

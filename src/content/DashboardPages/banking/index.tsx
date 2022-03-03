@@ -1,6 +1,6 @@
 import PageHeader from 'src/content/Dashboards/Banking/PageHeader';
-import Footer from 'src/components/Footer';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import Footer from '@/components/ThemeComponents/Footer';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 
 import { Grid } from '@mui/material';
 

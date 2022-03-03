@@ -1,7 +1,7 @@
 import { Box, Card, Grid, Typography, styled } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import numeral from 'numeral';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 const DotInfo = styled('span')(
   ({ theme }) => `

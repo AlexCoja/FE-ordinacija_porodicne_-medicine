@@ -3,7 +3,7 @@ import Head from 'next/head';
 import type { NextPage } from 'next';
 
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 import { useRouter } from 'next/router';
 import { useDispatch, useSelector } from 'src/store';
 

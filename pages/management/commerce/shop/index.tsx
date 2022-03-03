@@ -3,9 +3,9 @@ import Head from 'next/head';
 import { useState, useEffect, useCallback } from 'react';
 
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
-import Footer from 'src/components/Footer';
+import Footer from '@/components/ThemeComponents/Footer';
 import PageHeader from 'src/content/Management/Commerce/shop/PageHeader';
 import Sidebar from 'src/content/Management/Commerce/shop/Sidebar';
 import Results from 'src/content/Management/Commerce/shop/Results';
@@ -26,7 +26,7 @@ import { useRefMounted } from 'src/hooks/useRefMounted';
 import type { Product } from 'src/models/product';
 import { productsApi } from 'src/mocks/products';
 
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 
 const sidebarContent = (
   <Scrollbar>

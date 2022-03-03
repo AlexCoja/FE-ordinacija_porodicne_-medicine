@@ -18,7 +18,7 @@ import WbSunnyTwoToneIcon from '@mui/icons-material/WbSunnyTwoTone';
 import WaterTwoToneIcon from '@mui/icons-material/WaterTwoTone';
 import OpacityTwoToneIcon from '@mui/icons-material/OpacityTwoTone';
 import SpeedTwoToneIcon from '@mui/icons-material/SpeedTwoTone';
-import Gauge from 'src/components/Gauge';
+import Gauge from '@/components/ThemeComponents/Gauge';
 import { buildStyles } from 'react-circular-progressbar';
 import ArrowDownwardTwoToneIcon from '@mui/icons-material/ArrowDownwardTwoTone';
 import { addDays } from 'date-fns';

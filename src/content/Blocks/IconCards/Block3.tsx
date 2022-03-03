@@ -10,11 +10,11 @@ import {
   styled,
   useTheme
 } from '@mui/material';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import { useTranslation } from 'react-i18next';
 import FavoriteTwoToneIcon from '@mui/icons-material/FavoriteTwoTone';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 
 const CardActions = styled(Box)(
   ({ theme }) => `

@@ -20,8 +20,8 @@ import {
   Tooltip,
   Typography
 } from '@mui/material';
-import Link from 'src/components/Link';
-import Scrollbar from 'src/components/Scrollbar';
+import Link from '@/components/ThemeComponents/Link';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 import ArrowForwardTwoToneIcon from '@mui/icons-material/ArrowForwardTwoTone';
 import Timeline from '@mui/lab/Timeline';
 import TimelineItem from '@mui/lab/TimelineItem';
@@ -29,7 +29,7 @@ import TimelineSeparator from '@mui/lab/TimelineSeparator';
 import TimelineConnector from '@mui/lab/TimelineConnector';
 import TimelineContent from '@mui/lab/TimelineContent';
 import TimelineDot from '@mui/lab/TimelineDot';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 import NotificationsActiveTwoToneIcon from '@mui/icons-material/NotificationsActiveTwoTone';
 import { useTranslation } from 'react-i18next';
@@ -38,7 +38,7 @@ import BusinessCenterTwoToneIcon from '@mui/icons-material/BusinessCenterTwoTone
 import AssignmentIndTwoToneIcon from '@mui/icons-material/AssignmentIndTwoTone';
 import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
 
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 
 const BoxComposed = styled(Box)(

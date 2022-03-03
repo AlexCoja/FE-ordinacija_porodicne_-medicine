@@ -13,7 +13,7 @@ import {
   useTheme
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Label from 'src/components/Label';
+import Label from '@/components/ThemeComponents/Label';
 import { formatDistance, subDays, subHours, subMinutes } from 'date-fns';
 
 function Notifications() {

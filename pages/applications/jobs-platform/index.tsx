@@ -1,10 +1,10 @@
 import { useState, useEffect, useCallback } from 'react';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import Head from 'next/head';
 import PageHeader from 'src/content/Applications/JobsPlatform/PageHeader';
-import Footer from 'src/components/Footer';
+import Footer from '@/components/ThemeComponents/Footer';
 import Sidebar from 'src/content/Applications/JobsPlatform/Sidebar';
 
 import {
@@ -30,7 +30,7 @@ import type { Job } from 'src/models/job';
 import { jobsApi } from 'src/mocks/jobs';
 
 import Results from 'src/content/Applications/JobsPlatform/Results';
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 
 const sidebarContent = (
   <Scrollbar>

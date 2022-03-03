@@ -1,8 +1,8 @@
 import { Card, Box, Button, styled } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
-import Logo from 'src/components/Logo';
+import Logo from '@/components/ThemeComponents/Logo';
 
 const HeaderWrapper = styled(Card)(
   ({ theme }) => `

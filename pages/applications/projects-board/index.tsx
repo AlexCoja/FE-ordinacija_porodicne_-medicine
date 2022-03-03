@@ -5,15 +5,15 @@ import type { DropResult } from 'react-beautiful-dnd';
 import { useDispatch, useSelector } from 'src/store';
 import { getProject, moveTask } from 'src/slices/projects_board';
 import Head from 'next/head';
-import Footer from 'src/components/Footer';
+import Footer from '@/components/ThemeComponents/Footer';
 import PageHeader from 'src/content/Applications/ProjectsBoard/PageHeader';
 import { useTranslation } from 'react-i18next';
 import { useSnackbar } from 'notistack';
 import Results from 'src/content/Applications/ProjectsBoard/Results';
-import Label from 'src/components/Label';
-import PageTitleWrapper from 'src/components/PageTitleWrapper';
+import Label from '@/components/ThemeComponents/Label';
+import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import {
   styled,

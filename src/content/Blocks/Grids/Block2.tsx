@@ -1,7 +1,7 @@
 import { Box, Stack, Card, Typography, Divider } from '@mui/material';
 
 import { useTranslation } from 'react-i18next';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 import PersonTwoToneIcon from '@mui/icons-material/PersonTwoTone';
 import MonetizationOnTwoToneIcon from '@mui/icons-material/MonetizationOnTwoTone';

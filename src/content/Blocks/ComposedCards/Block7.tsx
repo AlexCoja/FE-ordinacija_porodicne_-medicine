@@ -17,8 +17,8 @@ import {
 
 import { useTranslation } from 'react-i18next';
 import AddTwoToneIcon from '@mui/icons-material/AddTwoTone';
-import Link from 'src/components/Link';
-import Text from 'src/components/Text';
+import Link from '@/components/ThemeComponents/Link';
+import Text from '@/components/ThemeComponents/Text';
 
 const CardWrapper = styled(Card)(
   ({ theme }) => `

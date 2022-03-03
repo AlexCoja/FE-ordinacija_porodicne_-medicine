@@ -16,9 +16,9 @@ import {
   styled
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import Label from 'src/components/Label';
-import Text from 'src/components/Text';
-import Link from 'src/components/Link';
+import Label from '@/components/ThemeComponents/Label';
+import Text from '@/components/ThemeComponents/Text';
+import Link from '@/components/ThemeComponents/Link';
 import { useSnackbar } from 'notistack';
 import { format, subDays } from 'date-fns';
 

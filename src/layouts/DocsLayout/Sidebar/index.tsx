@@ -6,9 +6,9 @@ import {
   ListItemText,
   styled
 } from '@mui/material';
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 import ChevronRightTwoToneIcon from '@mui/icons-material/ChevronRightTwoTone';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 const SidebarWrapper = styled(Box)(
   ({ theme }) => `

@@ -22,7 +22,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import { formatDistance, subDays, subMonths } from 'date-fns';
 
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 
 import ViewWeekTwoToneIcon from '@mui/icons-material/ViewWeekTwoTone';
 import TableRowsTwoToneIcon from '@mui/icons-material/TableRowsTwoTone';
@@ -30,7 +30,7 @@ import MoreVertTwoToneIcon from '@mui/icons-material/MoreVertTwoTone';
 import LaunchTwoToneIcon from '@mui/icons-material/LaunchTwoTone';
 import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 import FolderOpenTwoToneIcon from '@mui/icons-material/FolderOpenTwoTone';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 const AvatarPrimary = styled(Avatar)(
   ({ theme }) => `

@@ -15,8 +15,8 @@ import { useTranslation } from 'react-i18next';
 import TrendingDown from '@mui/icons-material/TrendingDown';
 import CloseIcon from '@mui/icons-material/Close';
 import CheckIcon from '@mui/icons-material/Check';
-import Text from 'src/components/Text';
-import Link from 'src/components/Link';
+import Text from '@/components/ThemeComponents/Text';
+import Link from '@/components/ThemeComponents/Link';
 
 function RecentTransactions() {
   const { t }: { t: any } = useTranslation();

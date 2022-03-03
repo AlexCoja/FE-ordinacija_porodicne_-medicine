@@ -2,8 +2,8 @@ import type { FC } from 'react';
 import PropTypes from 'prop-types';
 import { ListItemButton, ListItemIcon, ListItemText } from '@mui/material';
 import type { Tag } from 'src/models/mailbox';
-import Label from 'src/components/Label';
-import Link from 'src/components/Link';
+import Label from '@/components/ThemeComponents/Label';
+import Link from '@/components/ThemeComponents/Link';
 
 import InboxTwoToneIcon from '@mui/icons-material/InboxTwoTone';
 import OutboxTwoToneIcon from '@mui/icons-material/OutboxTwoTone';

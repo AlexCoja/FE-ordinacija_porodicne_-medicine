@@ -1,6 +1,6 @@
 import Head from 'next/head';
 
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 import AccentHeaderLayout from 'src/layouts/AccentHeaderLayout';
 
 import DashboardAutomationContent from 'src/content/DashboardPages/automation';

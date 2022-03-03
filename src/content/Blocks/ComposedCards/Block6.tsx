@@ -14,13 +14,13 @@ import {
 } from '@mui/material';
 
 import { useTranslation } from 'react-i18next';
-import { Chart } from 'src/components/Chart';
+import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
-import Text from 'src/components/Text';
+import Text from '@/components/ThemeComponents/Text';
 
 import PersonTwoToneIcon from '@mui/icons-material/PersonTwoTone';
 import PointOfSaleTwoToneIcon from '@mui/icons-material/PointOfSaleTwoTone';
-import Link from 'src/components/Link';
+import Link from '@/components/ThemeComponents/Link';
 import LoopTwoToneIcon from '@mui/icons-material/LoopTwoTone';
 
 const CardWrapper = styled(Card)(

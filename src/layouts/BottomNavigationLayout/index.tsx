@@ -6,8 +6,8 @@ import BottomBar from './BottomBar';
 import { SidebarContext } from 'src/contexts/SidebarContext';
 import SidebarMenu from 'src/layouts/BoxedSidebarLayout/Sidebar/SidebarMenu';
 import ThemeSettings from './ThemeSettings';
-import Scrollbar from 'src/components/Scrollbar';
-import Logo from 'src/components/LogoSign';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
+import Logo from '@/components/ThemeComponents/LogoSign';
 import SidebarTopSection from 'src/layouts/AccentHeaderLayout/Sidebar/SidebarTopSection';
 
 interface BottomNavigationLayoutProps {

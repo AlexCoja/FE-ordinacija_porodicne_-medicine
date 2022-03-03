@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from 'src/components/Authenticated';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import Head from 'next/head';
 import PageHeader from 'src/content/Management/Commerce/create/PageHeader';
@@ -13,7 +13,7 @@ import {
   IconButton,
   styled
 } from '@mui/material';
-import Scrollbar from 'src/components/Scrollbar';
+import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 
 import Sidebar from 'src/content/Management/Commerce/create/Sidebar';
 
