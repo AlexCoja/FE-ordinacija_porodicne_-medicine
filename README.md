@@ -45,7 +45,7 @@
    Deploy to production
 </h2>
 <p>
-    After everything is done just run <code> yarn build  </code> and let all pages to be generated. After successful message apears, trigger comand  <code>yarn start</code> to check that everything is loaded as it should be.
+    After everything is done just run <code> yarn build  </code> and let all pages to be generated. After successful message apears, trigger command  <code>yarn start</code> to check that everything is loaded as it should be.
 </p>
 <p>
   If issues occures please check theme documentation at link above.
