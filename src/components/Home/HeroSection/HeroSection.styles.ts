@@ -1,11 +1,44 @@
 import styled from 'styled-components';
 
 const Wrapper = styled.div`
-  height: 100%;
   width: 100%;
+  height: 100vh;
+  display: grid;
+  grid-template: auto / 1fr 1fr;
+  @media (orientation: portrait) {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
 `;
-const HeroSectionStayles = {
-  Wrapper
+
+const Content = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  padding-bottom: 96px;
+  padding-right: 48px;
+  font-size: 56px;
+  letter-spacing: -0.03em;
+  line-height: 120%;
+  @media (orientation: portrait) {
+    font-size: 40px;
+    padding: 0;
+    padding-top: 144px;
+    padding-bottom: 48px;
+  }
+`;
+const Visual = styled.div`
+  background-color: var(--primary9);
+  // height: 100px;
+  @media (orientation: portrait) {
+    height: 70vh;
+  }
+`;
+const HeroSectionStyles = {
+  Wrapper,
+  Content,
+  Visual
 };
 
-export default HeroSectionStayles;
+export default HeroSectionStyles;

@@ -21,6 +21,8 @@ import LocalizationProvider from '@mui/lab/LocalizationProvider';
 import useScrollTop from 'src/hooks/useScrollTop';
 import { SnackbarProvider } from 'notistack';
 import { AuthConsumer, AuthProvider } from 'src/contexts/JWTAuthContext';
+import 'src/global.css';
+import 'src/reset.css';
 
 const clientSideEmotionCache = createEmotionCache();
 

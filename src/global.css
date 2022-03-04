@@ -1,0 +1,11 @@
+@import-normalize;
+:root {
+  --primary10: #000;
+  --primary9: #1c1c1c;
+  --primary5: #83848d;
+  --primary1: #ecebe4;
+}
+html {
+  background-color: var(--primary10);
+  color: var(--primary1);
+}

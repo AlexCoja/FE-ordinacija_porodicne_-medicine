@@ -1,12 +1,21 @@
 import React from 'react';
-import { HERO_SECTION_CONST } from './HeroSection.constants';
+import { HERO_SECTION_HEADING } from './HeroSection.constants';
 import HeroSectionStyles from './HeroSection.styles';
-import { HeroSectionProps } from './HeroSection.types';
+import { SectionWrapper } from '../../UI/SectionWrapper';
+// import Image from 'next/image';
+// import heroVisual from '../../../assets/images/dexstar-hero.png';
 
-export const HeroSection = ({ name, isVisible }: HeroSectionProps) => {
+export const HomeHeroSection = () => {
   return (
-    <HeroSectionStyles.Wrapper>
-      {isVisible ? name : HERO_SECTION_CONST}
-    </HeroSectionStyles.Wrapper>
+    <SectionWrapper>
+      <HeroSectionStyles.Wrapper>
+        <HeroSectionStyles.Content>
+          <h1>{HERO_SECTION_HEADING}</h1>
+        </HeroSectionStyles.Content>
+        <HeroSectionStyles.Visual>
+          {/* <Image width={100} height={100} src={heroVisual} /> */}
+        </HeroSectionStyles.Visual>
+      </HeroSectionStyles.Wrapper>
+    </SectionWrapper>
   );
 };
