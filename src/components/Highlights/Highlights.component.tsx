@@ -2,6 +2,7 @@ import React from 'react';
 import { SectionWrapper } from '../UI/SectionWrapper';
 import { HighlightsStyle } from './Highlights.styels';
 import { HighlightItem } from './HighlightItem/HighlightItem.component';
+import HighlightsConstants from './Highlights.constants';
 
 export const Highlights = () => {
   const HighlightsItems = [
@@ -22,8 +23,8 @@ export const Highlights = () => {
     <SectionWrapper>
       <HighlightsStyle.Wrapper>
         <HighlightsStyle.HeadingWrapper>
-          <h1>DexStar Access Tokens</h1>
-          <p>Creating access to the Real World</p>
+          <h1>{HighlightsConstants.HIGHLIGHTS_HEADING}</h1>
+          <p>{HighlightsConstants.HIGHLIGHTS_SUBHEADING}</p>
         </HighlightsStyle.HeadingWrapper>
 
         <HighlightsStyle.Items>
