@@ -4,6 +4,11 @@
   --primary9: #1c1c1c;
   --primary5: #83848d;
   --primary1: #ecebe4;
+  --gradientRedToTransparent: linear-gradient(
+    180deg,
+    rgba(223, 18, 71, 1) 0%,
+    rgba(136, 10, 242, 0.12931109943977592) 100%
+  );
 }
 html {
   background-color: var(--primary10);
