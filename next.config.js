@@ -9,6 +9,9 @@ const calendarTranspile = require('next-transpile-modules')([
 const withImages = require('next-images');
 
 module.exports = withImages({
+  images: {
+    disableStaticImages: true
+  },
   i18n: {
     defaultLocale: 'en',
     locales: ['en']
