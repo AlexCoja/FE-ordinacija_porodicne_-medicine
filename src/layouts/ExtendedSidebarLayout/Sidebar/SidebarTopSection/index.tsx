@@ -69,9 +69,9 @@ function SidebarTopSection() {
   const { logout } = useAuth();
 
   const user = {
-    avatar: '/static/images/avatars/1.jpg',
-    name: 'Rachael Simons',
-    jobtitle: 'Lead Developer'
+    avatar: '/static/images/avatars/1.jpg', //TODO: Handle user photo or empty avatar
+    name: 'admin@email.com',
+    jobtitle: 'Administrator'
   };
 
   const ref = useRef<any>(null);

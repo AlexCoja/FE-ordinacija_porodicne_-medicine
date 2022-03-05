@@ -224,23 +224,27 @@ function SidebarMenu() {
 
   return (
     <>
-      {menuItems.map((section) => (
-        <MenuWrapper key={section.heading}>
-          <List
-            component="div"
-            subheader={
-              <ListSubheader component="div" disableSticky>
-                {t(section.heading)}
-              </ListSubheader>
-            }
-          >
-            {renderSidebarMenuItems({
-              items: section.items,
-              path: router.asPath
-            })}
-          </List>
-        </MenuWrapper>
-      ))}
+      {menuItems.map(
+        (
+          section //TODO: Handle which kind of menuItems if visible per logged user role. Admin should be able to see everythng
+        ) => (
+          <MenuWrapper key={section.heading}>
+            <List
+              component="div"
+              subheader={
+                <ListSubheader component="div" disableSticky>
+                  {t(section.heading)}
+                </ListSubheader>
+              }
+            >
+              {renderSidebarMenuItems({
+                items: section.items,
+                path: router.asPath
+              })}
+            </List>
+          </MenuWrapper>
+        )
+      )}
     </>
   );
 }
