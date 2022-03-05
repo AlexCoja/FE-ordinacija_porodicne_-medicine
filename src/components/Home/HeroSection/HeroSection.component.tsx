@@ -14,7 +14,7 @@ export const HomeHeroSection = () => {
           <h1>{HERO_SECTION_HEADING}</h1>
         </HeroSectionStyles.Content>
         <HeroSectionStyles.Visual>
-          {/* <Image width={100} height={100} src={heroVisual} /> */}
+          <Image width={100} height={100} src={heroVisual} />
         </HeroSectionStyles.Visual>
       </HeroSectionStyles.Wrapper>
     </SectionWrapper>
