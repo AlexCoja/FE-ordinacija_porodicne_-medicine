@@ -1,10 +1,8 @@
 import { FC, ReactNode } from 'react';
 import { Box, alpha, lighten, useTheme } from '@mui/material';
-import ThemeSettings from '@/components/ThemeComponents/ThemeSettings';
 import PropTypes from 'prop-types';
 
 import Sidebar from './Sidebar';
-import Header from './Header';
 
 interface ExtendedSidebarLayoutProps {
   children?: ReactNode;

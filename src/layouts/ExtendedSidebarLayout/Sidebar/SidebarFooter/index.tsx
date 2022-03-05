@@ -1,7 +1,7 @@
 import {
   Box,
   IconButton,
-  Badge,
+  // Badge,
   Tooltip,
   TooltipProps,
   alpha,
@@ -10,10 +10,10 @@ import {
   useTheme
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import EventTwoToneIcon from '@mui/icons-material/EventTwoTone';
+// import EventTwoToneIcon from '@mui/icons-material/EventTwoTone';
 import PowerSettingsNewTwoToneIcon from '@mui/icons-material/PowerSettingsNewTwoTone';
-import SmsTwoToneIcon from '@mui/icons-material/SmsTwoTone';
-import Link from '@/components/ThemeComponents/Link';
+// import SmsTwoToneIcon from '@mui/icons-material/SmsTwoTone';
+// import Link from '@/components/ThemeComponents/Link';
 import { useAuth } from 'src/hooks/useAuth';
 import { useRouter } from 'next/router';
 
