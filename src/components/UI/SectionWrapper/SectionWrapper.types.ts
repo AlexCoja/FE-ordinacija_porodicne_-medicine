@@ -1,5 +1,5 @@
 export type SectionWrapperProps = {
   verticalGap?: string;
   position?: string;
-  children: JSX.Element;
+  children: JSX.Element | JSX.Element[];
 };
