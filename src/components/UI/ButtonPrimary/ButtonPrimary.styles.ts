@@ -5,16 +5,17 @@ const ButtonPrimary = styled.a`
   padding: 20px 32px;
   color: var(--primary1);
   position: relative;
-  background-color: var(--primary10);
+  background: var(--gradientRedToTransparent);
   display: inline-block;
   box-sizing: border-box;
   font-size: 17px;
+  z-index: 1;
   &::before {
     content: '';
     position: absolute;
-    inset: -2px;
+    inset: 2px;
     background: white;
-    background: var(--gradientRedToTransparent);
+    background-color: var(--primary10);
     z-index: -1;
   }
 `;

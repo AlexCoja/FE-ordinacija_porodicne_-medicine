@@ -8,7 +8,7 @@ function HeroSectionPage() {
   return (
     <div>
       {/* <HeroSection /> */}
-      <HomeHeroSection />
+      {/* <HomeHeroSection /> */}
       <Highlights />
       <Vission />
     </div>
