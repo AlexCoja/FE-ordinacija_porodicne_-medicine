@@ -2,8 +2,8 @@ import React from 'react';
 import { HERO_SECTION_HEADING } from './HeroSection.constants';
 import HeroSectionStyles from './HeroSection.styles';
 import { SectionWrapper } from '../../UI/SectionWrapper';
-// import Image from 'next/image';
-// import heroVisual from '../../../assets/images/dexstar-hero.png';
+import heroVisual from '../../../assets/images/dexstar-hero.png';
+// import img from '../../../../public/static/images/placeholders/covers/1.jpg';
 
 export const HomeHeroSection = () => {
   return (
@@ -13,7 +13,8 @@ export const HomeHeroSection = () => {
           <h1>{HERO_SECTION_HEADING}</h1>
         </HeroSectionStyles.Content>
         <HeroSectionStyles.Visual>
-          {/* <Image width={100} height={100} src={heroVisual} /> */}
+          <HeroSectionStyles.VisualImg layout="fill" src={heroVisual} />
+          {/* <Image layout="fill" src={heroVisual} /> */}
         </HeroSectionStyles.Visual>
       </HeroSectionStyles.Wrapper>
     </SectionWrapper>

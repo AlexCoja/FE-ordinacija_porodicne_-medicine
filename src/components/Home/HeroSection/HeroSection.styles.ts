@@ -1,4 +1,5 @@
 import styled from 'styled-components';
+import Image from 'next/image';
 
 const Wrapper = styled.div`
   width: 100%;
@@ -12,9 +13,13 @@ const Wrapper = styled.div`
   }
 `;
 
+const VisualImg = styled(Image)`
+  // height: 35vh !important;
+  width: auto;
+`;
+
 const Content = styled.div`
   display: flex;
-  justify-content: flex-end;
   align-items: flex-end;
   padding-bottom: 96px;
   padding-right: 48px;
@@ -29,6 +34,7 @@ const Content = styled.div`
   }
 `;
 const Visual = styled.div`
+  position: relative;
   background-color: var(--primary9);
   // height: 100px;
   @media (orientation: portrait) {
@@ -38,7 +44,8 @@ const Visual = styled.div`
 const HeroSectionStyles = {
   Wrapper,
   Content,
-  Visual
+  Visual,
+  VisualImg
 };
 
 export default HeroSectionStyles;
