@@ -7,6 +7,7 @@ function HeroSectionPage() {
     <div>
       {/* <HeroSection /> */}
       <HomeHeroSection />
+      {/* <h1>dasdsa</h1> */}
     </div>
   );
 }
