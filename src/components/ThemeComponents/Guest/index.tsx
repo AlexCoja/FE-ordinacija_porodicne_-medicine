@@ -13,15 +13,14 @@ export const Guest: FC<GuestProps> = (props) => {
   const auth = useAuth();
   const router = useRouter();
   const [verified, setVerified] = useState(false);
-  const demo = router.query.demo as string;
 
   useEffect(() => {
     if (!router.isReady) {
       return;
     }
 
-    if (auth.isAuthenticated && demo !== 'true') {
-      router.push('/dashboards/reports');
+    if (auth.isAuthenticated) {
+      router.push('/dashboards/user'); //TODO: handle to process to admin or user depends of user role.
     } else {
       setVerified(true);
     }
