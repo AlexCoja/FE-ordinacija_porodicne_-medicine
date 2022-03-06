@@ -4,11 +4,12 @@ import { SectionWrapperProps } from './SectionWrapper.types';
 
 export const SectionWrapper = ({
   children,
-  // verticalGap
-}: SectionWrapperProps) => {
+  position
+}: // verticalGap
+SectionWrapperProps) => {
   return (
-    <SectionWrapperStyles.SectionWrapper>
-      <SectionWrapperStyles.SectionWrapperInner>
+    <SectionWrapperStyles.SectionWrapper position={position}>
+      <SectionWrapperStyles.SectionWrapperInner position={position}>
         {children}
       </SectionWrapperStyles.SectionWrapperInner>
     </SectionWrapperStyles.SectionWrapper>

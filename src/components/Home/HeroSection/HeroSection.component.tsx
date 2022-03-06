@@ -3,17 +3,21 @@ import { HERO_SECTION_HEADING } from './HeroSection.constants';
 import HeroSectionStyles from './HeroSection.styles';
 import { SectionWrapper } from '../../UI/SectionWrapper';
 import heroVisual from '../../../assets/images/dexstar-hero.png';
-// import img from '../../../../public/static/images/placeholders/covers/1.jpg';
+import waveGridImg from '@/public/static/images/dexstar-hero.png';
+import { Heading } from '@/components/UI/Heading';
 
 export const HomeHeroSection = () => {
   return (
     <SectionWrapper>
       <HeroSectionStyles.Wrapper>
         <HeroSectionStyles.Content>
-          <h1>{HERO_SECTION_HEADING}</h1>
+          <Heading as="h1" size="l">
+            {HERO_SECTION_HEADING}
+          </Heading>
         </HeroSectionStyles.Content>
         <HeroSectionStyles.Visual>
-          <HeroSectionStyles.VisualImg layout="fill" src={heroVisual} />
+          {/* <HeroSectionStyles.VisualImg layout="fill" src={heroVisual} /> */}
+          <img src={waveGridImg} />
           {/* <Image layout="fill" src={heroVisual} /> */}
         </HeroSectionStyles.Visual>
       </HeroSectionStyles.Wrapper>
