@@ -7,6 +7,11 @@ const Wrapper = styled.div`
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  &:hover {
+    .highlights__item {
+      background: var(--gradientRedToPurple);
+    }
+  }
 `;
 
 const Heading = styled.h5`
@@ -19,6 +24,14 @@ const Icon = styled.div`
   position: relative;
   background: var(--gradientRedToTransparent);
   transform: translateX(0);
+  display: grid;
+  place-items: center;
+  img {
+    z-index: 99;
+    position: relative;
+    width: 24px;
+    height: 24px;
+  }
   &::after {
     content: '';
     position: absolute;

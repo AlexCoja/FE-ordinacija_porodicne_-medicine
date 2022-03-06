@@ -6,6 +6,7 @@ const Wrapper = styled.div`
   height: 100vh;
   display: grid;
   grid-template: auto / 1fr 1fr;
+  max-height: 900px;
   @media (orientation: portrait) {
     display: flex;
     flex-direction: column;

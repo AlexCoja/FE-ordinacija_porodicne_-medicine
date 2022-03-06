@@ -10,14 +10,14 @@ import VissionImg from '../../assets/images/vission-image.png';
 
 export const Vission = () => {
   return (
-    <SectionWrapper position="relative">
+    <SectionWrapper verticalGap="xxl" position="relative">
       <VissionStyles.VissionGradient></VissionStyles.VissionGradient>
       <VissionStyles.WrapperTop>
         <VissionStyles.VissionCTA>
-          <Heading size="l" as="h3">
+          <Heading size="xl" as="h3">
             {VissionConstants.VISSION_HEADING}
           </Heading>
-          <Paragraph size="l" as="p">
+          <Paragraph size="xl" as="p">
             {VissionConstants.VISSION_SUBHEADING}
           </Paragraph>
           <ButtonPrimary href="igor">
@@ -27,7 +27,17 @@ export const Vission = () => {
 
         <div>
           <Paragraph size="m" as="p">
-            {VissionConstants.TEXT}
+            {VissionConstants.TEXT_1}
+          </Paragraph>
+          <br />
+          <Paragraph size="m" as="p">
+            {VissionConstants.TEXT_2}
+          </Paragraph>
+          <br />
+          <br />
+          <br />
+          <Paragraph size="m" as="p">
+            {VissionConstants.TEXT_3}
           </Paragraph>
         </div>
       </VissionStyles.WrapperTop>

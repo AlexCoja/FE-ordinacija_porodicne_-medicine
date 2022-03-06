@@ -3,7 +3,7 @@ import styled from 'styled-components';
 const Wrapper = styled.div`
   display: grid;
   grid-template: auto / 1fr 1fr;
-  padding: 144px 0;
+  // padding: 144px 0;
   @media (orientation: portrait) {
     display: flex;
     flex-direction: column;
@@ -15,19 +15,8 @@ const HeadingWrapper = styled.div`
   @media (orientation: portrait) {
     margin-bottom: 48px;
   }
-  h1 {
-    font-size: 56px;
-    letter-spacing: -0.03em;
-    line-height: 120%;
+  .highlights__heading {
     margin-bottom: 16px;
-    @media (orientation: portrait) {
-      font-size: 40px;
-    }
-  }
-
-  p {
-    color: var(--primary5);
-    font-size: 22px;
   }
 `;
 

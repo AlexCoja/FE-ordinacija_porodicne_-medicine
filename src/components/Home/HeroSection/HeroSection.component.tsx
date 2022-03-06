@@ -8,7 +8,10 @@ import { Heading } from '@/components/UI/Heading';
 
 export const HomeHeroSection = () => {
   return (
-    <SectionWrapper>
+    <SectionWrapper
+      style={{ borderBottom: '1px solid var(--primary9)' }}
+      verticalGap="xxl"
+    >
       <HeroSectionStyles.Wrapper>
         <HeroSectionStyles.Content>
           <Heading as="h1" size="l">

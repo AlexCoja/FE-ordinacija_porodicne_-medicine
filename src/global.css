@@ -9,6 +9,17 @@
     rgba(223, 18, 71, 1) 0%,
     rgba(136, 10, 242, 0.12931109943977592) 100%
   );
+  --gradientRedToPurple: linear-gradient(
+    180deg,
+    rgba(223, 18, 71, 1) 0%,
+    rgba(136, 10, 242, 1) 100%
+  );
+
+  --gradientRedToPurpleLTR: linear-gradient(
+    283deg,
+    rgba(223, 18, 71, 1) 0%,
+    rgba(136, 10, 242, 1) 100%
+  );
 }
 html {
   background-color: var(--primary10);

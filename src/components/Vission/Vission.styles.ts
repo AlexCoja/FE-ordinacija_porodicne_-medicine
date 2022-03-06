@@ -16,10 +16,13 @@ const WrapperTop = styled.div`
 
 const VissionCTA = styled.div`
   padding-right: 48px;
+  *:first-child {
+    margin-bottom: 8px;
+  }
   a {
-    margin-top: 32px;
+    margin-top: 40px;
     @media (orientation: portrait) {
-      margin-top: 16px;
+      margin-top: 32px;
     }
   }
   @media (orientation: portrait) {
@@ -32,6 +35,7 @@ const VissionVisual = styled.div`
   height: 25vw;
   background-color: var(--primary9);
   position: relative;
+  max-height: 348px;
   @media (orientation: portrait) {
     height: 35vw;
   }
@@ -50,11 +54,11 @@ const VissionGradient = styled.div`
     rgba(38, 165, 192, 1) 100%
   );
   width: 100%;
-  height: 30vw;
+  height: 90%;
   opacity: 0.24;
   -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0) 0%, black 0%, black 0%, rgba(0, 0, 0, 0) 100%);
   @media (orientation: portrait) {
-      height: 42vw;
+      height: 60%;
   }
 }
 `;

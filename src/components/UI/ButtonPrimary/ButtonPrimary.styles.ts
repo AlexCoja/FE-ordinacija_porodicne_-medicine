@@ -5,11 +5,17 @@ const ButtonPrimary = styled.a`
   padding: 20px 32px;
   color: var(--primary1);
   position: relative;
-  background: var(--gradientRedToTransparent);
+  background: var(--gradientRedToPurpleLTR);
   display: inline-block;
   box-sizing: border-box;
   font-size: 17px;
   z-index: 1;
+  transition: all ease-out 0.3s;
+  &:hover {
+    &::before {
+      background: var(--primary9);
+    }
+  }
   &::before {
     content: '';
     position: absolute;
