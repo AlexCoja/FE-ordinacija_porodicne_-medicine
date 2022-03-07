@@ -7,13 +7,10 @@ import {
   TextField,
   Typography,
   Container,
-  Alert,
   Slide,
   Dialog,
-  Collapse,
   Button,
   Avatar,
-  IconButton,
   styled
 } from '@mui/material';
 import Head from 'next/head';
@@ -21,14 +18,15 @@ import type { ReactElement } from 'react';
 import BaseLayout from 'src/layouts/BaseLayout';
 import { TransitionProps } from '@mui/material/transitions';
 import { useRefMounted } from 'src/hooks/useRefMounted';
-import CloseIcon from '@mui/icons-material/Close';
 import { Guest } from '@/components/ThemeComponents/Guest';
 import Link from '@/components/ThemeComponents/Link';
-import { useRouter } from 'next/router';
 
 import { useTranslation } from 'react-i18next';
-import Logo from '@/components/ThemeComponents/LogoSign';
 import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
+import {
+  ButtonStyleOverride,
+  DialogButtonStyleOverride
+} from './recoverPassword.styles';
 
 const Transition = forwardRef(function Transition(
   props: TransitionProps & { children: ReactElement<any, any> },
@@ -74,13 +72,9 @@ const AvatarSuccess = styled(Avatar)(
 `
 );
 
-function RecoverPasswordBasic() {
+function RecoverPassword() {
   const { t }: { t: any } = useTranslation();
   const isMountedRef = useRefMounted();
-  const router = useRouter();
-  const { demo } = router.query;
-
-  const [openAlert, setOpenAlert] = useState(true);
 
   const [openDialog, setOpenDialog] = useState(false);
 
@@ -99,7 +93,6 @@ function RecoverPasswordBasic() {
       </Head>
       <MainContent>
         <Container maxWidth="sm">
-          <Logo />
           <Card
             sx={{
               mt: 3,
@@ -116,7 +109,7 @@ function RecoverPasswordBasic() {
                 {t('Recover Password')}
               </Typography>
               <Typography
-                variant="h4"
+                variant="h5"
                 color="text.secondary"
                 fontWeight="normal"
                 sx={{
@@ -131,7 +124,7 @@ function RecoverPasswordBasic() {
 
             <Formik
               initialValues={{
-                email: 'demo@example.com',
+                email: '',
                 submit: null
               }}
               validationSchema={Yup.object().shape({
@@ -173,6 +166,7 @@ function RecoverPasswordBasic() {
                   <TextField
                     error={Boolean(touched.email && errors.email)}
                     fullWidth
+                    autoFocus
                     helperText={touched.email && errors.email}
                     label={t('Email address')}
                     margin="normal"
@@ -185,9 +179,7 @@ function RecoverPasswordBasic() {
                   />
 
                   <Button
-                    sx={{
-                      mt: 3
-                    }}
+                    sx={ButtonStyleOverride}
                     color="primary"
                     disabled={Boolean(touched.email && errors.email)}
                     onClick={handleOpenDialog}
@@ -202,20 +194,17 @@ function RecoverPasswordBasic() {
               )}
             </Formik>
           </Card>
-          <Box mt={3} textAlign="right">
+          <Box mt={3} textAlign="center">
             <Typography
               component="span"
               variant="subtitle2"
-              color="text.primary"
-              fontWeight="bold"
+              color="text.secondary"
+              fontWeight="500"
+              mr={1}
             >
               {t('Want to try to sign in again?')}
-            </Typography>{' '}
-            <Link
-              href={
-                demo ? `/auth/login/basic?demo=${demo}` : '/auth/login/basic'
-              }
-            >
+            </Typography>
+            <Link href={'/auth/login'}>
               <b>Click here</b>
             </Link>
           </Box>
@@ -241,32 +230,10 @@ function RecoverPasswordBasic() {
             <CheckTwoToneIcon />
           </AvatarSuccess>
 
-          <Collapse in={openAlert}>
-            <Alert
-              action={
-                <IconButton
-                  aria-label="close"
-                  color="inherit"
-                  size="small"
-                  onClick={() => {
-                    setOpenAlert(false);
-                  }}
-                >
-                  <CloseIcon fontSize="inherit" />
-                </IconButton>
-              }
-              severity="info"
-            >
-              {t(
-                'The password reset instructions have been sent to your email'
-              )}
-            </Alert>
-          </Collapse>
-
           <Typography
             align="center"
             sx={{
-              py: 4,
+              py: 3,
               px: 10
             }}
             variant="h3"
@@ -280,7 +247,8 @@ function RecoverPasswordBasic() {
             size="large"
             variant="contained"
             onClick={handleCloseDialog}
-            href={demo ? `/auth/login/basic?demo=${demo}` : '/auth/login/basic'}
+            href={'/auth/login'}
+            sx={DialogButtonStyleOverride}
           >
             {t('Continue to login')}
           </Button>
@@ -290,10 +258,10 @@ function RecoverPasswordBasic() {
   );
 }
 
-RecoverPasswordBasic.getLayout = (page) => (
+RecoverPassword.getLayout = (page) => (
   <Guest>
     <BaseLayout>{page}</BaseLayout>
   </Guest>
 );
 
-export default RecoverPasswordBasic;
+export default RecoverPassword;
