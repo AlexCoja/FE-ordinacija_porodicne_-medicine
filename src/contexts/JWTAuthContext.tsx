@@ -114,7 +114,7 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
         const accessToken = window.localStorage.getItem('accessToken');
 
         if (accessToken) {
-          const user = await authApi.me(accessToken);
+          const user = await authApi.me(accessToken); /// TODO: handle check if user is existing in DB
 
           dispatch({
             type: 'INITIALIZE',
@@ -148,8 +148,8 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
   }, []);
 
   const login = async (email: string, password: string): Promise<void> => {
-    const accessToken = await authApi.login({ email, password });
-    const user = await authApi.me(accessToken);
+    const accessToken = await authApi.login({ email, password }); ///TODO: Handle access token
+    const user = await authApi.me(accessToken); // TODO: check if existing
 
     localStorage.setItem('accessToken', accessToken);
 
