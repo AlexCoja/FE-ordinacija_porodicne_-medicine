@@ -7,9 +7,6 @@ import {
   Link
 } from '@mui/material';
 
-export const LinearGradient =
-  'linear-gradient(90.6deg, #880AF2 6.51%, #DF1249 96.23%);';
-
 const EmailInput = styled(TextField)();
 const PasswordInput = styled(TextField)();
 const FormCheckWrapper = styled(Box)();
@@ -29,3 +26,13 @@ const LoginFormStyles = {
 };
 
 export default LoginFormStyles;
+
+const LinearGradient =
+  'linear-gradient(90.6deg, #880AF2 6.51%, #DF1249 96.23%);';
+
+export const SubmitButtonStyleOverride = {
+  mt: 4,
+  background: LinearGradient,
+  borderRadius: 0,
+  height: 56
+};

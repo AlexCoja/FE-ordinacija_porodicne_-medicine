@@ -30,7 +30,11 @@ const Subtitle = styled(Typography)();
 
 const CallToActionWrapper = styled(Box)();
 
-const CallToActionText1 = styled(Typography)();
+const CallToActionText1 = styled(Typography)(
+  () => `
+padding-right: 4px
+`
+);
 
 const LoginStyles = {
   MainContent,
@@ -45,3 +49,18 @@ const LoginStyles = {
 };
 
 export default LoginStyles;
+
+export const CardWrapperStyleOverride = {
+  mt: 3,
+  px: 4,
+  pt: 5,
+  pb: 3
+};
+
+export const MainTitleStyleOverride = {
+  mb: 1
+};
+
+export const SubtitleStyleOverride = {
+  mb: 3
+};

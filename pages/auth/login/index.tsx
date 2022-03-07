@@ -3,7 +3,7 @@ import Head from 'next/head';
 // Components //
 import BaseLayout from 'src/layouts/BaseLayout';
 import { Guest } from '@/components/ThemeComponents/Guest';
-import { LoginForm } from '@/components/LoginForm';
+import { LoginForm } from '@/components/AuthComponents/LoginForm';
 import Link from '@/components/ThemeComponents/Link';
 
 // Constants //
@@ -16,7 +16,11 @@ import {
 } from './login.constants';
 
 // Styles //
-import LoginStyles from './login.styles';
+import LoginStyles, {
+  CardWrapperStyleOverride,
+  MainTitleStyleOverride,
+  SubtitleStyleOverride
+} from './login.styles';
 
 function LoginBasic() {
   return (
@@ -28,38 +32,23 @@ function LoginBasic() {
       <LoginStyles.MainContent>
         <LoginStyles.TopWrapper>
           <LoginStyles.InnerWrapper maxWidth="sm">
-            <LoginStyles.CardWrapper
-              sx={{
-                mt: 3,
-                px: 4,
-                pt: 5,
-                pb: 3
-              }}
-            >
+            <LoginStyles.CardWrapper sx={CardWrapperStyleOverride}>
               <LoginStyles.TitleSection>
-                <LoginStyles.MainTitle
-                  variant="h2"
-                  sx={{
-                    mb: 1
-                  }}
-                >
+                <LoginStyles.MainTitle variant="h2" sx={MainTitleStyleOverride}>
                   {LOGIN_MAIN_TITLE}
                 </LoginStyles.MainTitle>
                 <LoginStyles.Subtitle
                   variant="h4"
                   color="text.secondary"
                   fontWeight="normal"
-                  sx={{
-                    mb: 3
-                  }}
+                  sx={SubtitleStyleOverride}
                 >
                   {LOGIN_SUBTITLE}
                 </LoginStyles.Subtitle>
               </LoginStyles.TitleSection>
               <LoginForm />
-              <LoginStyles.CallToActionWrapper my={4}>
+              <LoginStyles.CallToActionWrapper mt={5} mb={2}>
                 <LoginStyles.CallToActionText1
-                  sx={{ paddingRight: 1 }}
                   component="span"
                   variant="subtitle2"
                   color="text.secondary"

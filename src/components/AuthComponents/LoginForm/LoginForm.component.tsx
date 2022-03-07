@@ -5,8 +5,7 @@ import {
   FormControlLabel,
   Checkbox,
   FormHelperText,
-  CircularProgress,
-  FormControl
+  CircularProgress
 } from '@mui/material';
 
 // Components //
@@ -15,14 +14,25 @@ import Link from '@/components/ThemeComponents/Link';
 // Utility //
 import { useAuth } from 'src/hooks/useAuth';
 import { useRefMounted } from 'src/hooks/useRefMounted';
-import { useTranslation } from 'react-i18next';
+
+// Constants //
+import {
+  EMAIL_LABEL_PLACEHOLDER,
+  EMAIL_REQUIRED_MESSAGE,
+  EMAIL_VALIDATION_MESSAGE,
+  LOST_PASSWORD_TEXT,
+  PASSWORD_LABEL_PLACEHOLDER,
+  PASSWORD_REQUIRED_MESSAGE,
+  SIGN_IN_BUTTON,
+  TERMS_AND_CONDITION_REQUIRED_MESSAGE,
+  TERMS_AND_CONDITION_TEX1,
+  TERMS_AND_CONDITION_TEX2
+} from '../AuthComponents.constants';
 
 // Styles //
-import LoginFormStyles, { LinearGradient } from './loginForm.styles';
-import { borderRadius } from '@mui/system';
+import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
 
 export const LoginForm = (props) => {
-  const { t }: { t: any } = useTranslation();
   const { login } = useAuth() as any;
   const isMountedRef = useRefMounted();
   const router = useRouter();
@@ -36,24 +46,18 @@ export const LoginForm = (props) => {
     },
     validationSchema: Yup.object({
       email: Yup.string()
-        .email(t('The email provided should be a valid email address'))
+        .email(EMAIL_VALIDATION_MESSAGE)
         .max(255)
-        .required(t('The email field is required')),
-      password: Yup.string()
-        .max(255)
-        .required(t('The password field is required')),
-      terms: Yup.boolean().oneOf(
-        [true],
-        t('You must agree to our terms and conditions')
-      )
+        .required(EMAIL_REQUIRED_MESSAGE),
+      password: Yup.string().max(255).required(PASSWORD_REQUIRED_MESSAGE),
+      terms: Yup.boolean().oneOf([true], TERMS_AND_CONDITION_REQUIRED_MESSAGE)
     }),
     onSubmit: async (values, helpers): Promise<void> => {
       try {
         await login(values.email, values.password);
 
         if (isMountedRef()) {
-          const backTo =
-            (router.query.backTo as string) || '/dashboards/reports';
+          const backTo = (router.query.backTo as string) || '/dashboards/user';
           router.push(backTo);
         }
       } catch (err) {
@@ -70,13 +74,12 @@ export const LoginForm = (props) => {
   return (
     <form noValidate onSubmit={formik.handleSubmit} {...props}>
       <LoginFormStyles.EmailInput
-        sx={{ borderRadius: 0, borderColor: '#000' }}
         error={Boolean(formik.touched.email && formik.errors.email)}
         fullWidth
         margin="normal"
         autoFocus
         helperText={formik.touched.email && formik.errors.email}
-        label={t('Email address')}
+        label={EMAIL_LABEL_PLACEHOLDER}
         name="email"
         onBlur={formik.handleBlur}
         onChange={formik.handleChange}
@@ -89,7 +92,7 @@ export const LoginForm = (props) => {
         fullWidth
         margin="normal"
         helperText={formik.touched.password && formik.errors.password}
-        label={t('Password')}
+        label={PASSWORD_LABEL_PLACEHOLDER}
         name="password"
         onBlur={formik.handleBlur}
         onChange={formik.handleChange}
@@ -116,9 +119,9 @@ export const LoginForm = (props) => {
           label={
             <>
               <LoginFormStyles.TermsAndConditionText variant="body2">
-                {t('I accept the')}{' '}
+                {TERMS_AND_CONDITION_TEX1}
                 <LoginFormStyles.TermsAndConditionLink href="#">
-                  {t('terms and conditions')}
+                  {TERMS_AND_CONDITION_TEX2}
                 </LoginFormStyles.TermsAndConditionLink>
                 .
               </LoginFormStyles.TermsAndConditionText>
@@ -127,7 +130,7 @@ export const LoginForm = (props) => {
         />
         <Link href="/auth/recover-password">
           <LoginFormStyles.LostPasswordText variant="body2">
-            {t('Lost password?')}
+            {LOST_PASSWORD_TEXT}
           </LoginFormStyles.LostPasswordText>
         </Link>
       </LoginFormStyles.FormCheckWrapper>
@@ -137,12 +140,7 @@ export const LoginForm = (props) => {
       )}
 
       <LoginFormStyles.SubmitButton
-        sx={{
-          mt: 4,
-          background: LinearGradient,
-          borderRadius: 0,
-          height: 56
-        }}
+        sx={SubmitButtonStyleOverride}
         startIcon={
           formik.isSubmitting ? <CircularProgress size="1rem" /> : null
         }
@@ -152,7 +150,7 @@ export const LoginForm = (props) => {
         size="large"
         variant="contained"
       >
-        {t('Sign in')}
+        {SIGN_IN_BUTTON}
       </LoginFormStyles.SubmitButton>
     </form>
   );
