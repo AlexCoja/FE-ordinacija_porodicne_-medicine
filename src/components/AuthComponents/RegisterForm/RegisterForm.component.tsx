@@ -3,17 +3,11 @@ import { useRouter } from 'next/router';
 import { useFormik } from 'formik';
 
 import {
-  Button,
   Checkbox,
   FormHelperText,
-  TextField,
-  Typography,
   FormControlLabel,
   CircularProgress
 } from '@mui/material';
-
-// Components //
-import Link from '@/components/ThemeComponents/Link';
 
 // Constants //
 import {
@@ -33,7 +27,7 @@ import { useAuth } from 'src/hooks/useAuth';
 import { useRefMounted } from 'src/hooks/useRefMounted';
 
 // Styles //
-import { ButtonStyleOverride } from './registerForm.styles';
+import RegisterFormStyles, { ButtonStyleOverride } from './registerForm.styles';
 
 export const RegisterForm = (props) => {
   const { register } = useAuth() as any;
@@ -80,7 +74,7 @@ export const RegisterForm = (props) => {
 
   return (
     <form noValidate onSubmit={formik.handleSubmit} {...props}>
-      <TextField
+      <RegisterFormStyles.EmailInput
         error={Boolean(formik.touched.email && formik.errors.email)}
         fullWidth
         autoFocus
@@ -94,7 +88,7 @@ export const RegisterForm = (props) => {
         value={formik.values.email}
         variant="outlined"
       />
-      <TextField
+      <RegisterFormStyles.PasswordInput
         error={Boolean(formik.touched.password && formik.errors.password)}
         fullWidth
         margin="normal"
@@ -118,17 +112,20 @@ export const RegisterForm = (props) => {
         }
         label={
           <>
-            <Typography variant="body2">
+            <RegisterFormStyles.TermsAndConditionWrapper variant="body2">
               {TERMS_AND_CONDITION_TEX1}
-              <Link href="#">{TERMS_AND_CONDITION_TEX2}</Link>.
-            </Typography>
+              <RegisterFormStyles.TermsAndConditionLink href="#">
+                {TERMS_AND_CONDITION_TEX2}
+              </RegisterFormStyles.TermsAndConditionLink>
+              .
+            </RegisterFormStyles.TermsAndConditionWrapper>
           </>
         }
       />
       {Boolean(formik.touched.terms && formik.errors.terms) && (
         <FormHelperText error>{formik.errors.terms}</FormHelperText>
       )}
-      <Button
+      <RegisterFormStyles.SubmitButton
         sx={ButtonStyleOverride}
         color="primary"
         startIcon={
@@ -141,7 +138,7 @@ export const RegisterForm = (props) => {
         variant="contained"
       >
         {BUTTON_PLACEHOLDER}
-      </Button>
+      </RegisterFormStyles.SubmitButton>
     </form>
   );
 };

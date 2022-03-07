@@ -1,31 +1,48 @@
+import type { ReactElement } from 'react';
 import { useState, forwardRef, Ref } from 'react';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
-import {
-  Box,
-  Card,
-  TextField,
-  Typography,
-  Container,
-  Slide,
-  Dialog,
-  Button,
-  Avatar,
-  styled
-} from '@mui/material';
 import Head from 'next/head';
-import type { ReactElement } from 'react';
+
+import { Slide } from '@mui/material';
+
+// Components //
 import BaseLayout from 'src/layouts/BaseLayout';
 import { TransitionProps } from '@mui/material/transitions';
-import { useRefMounted } from 'src/hooks/useRefMounted';
 import { Guest } from '@/components/ThemeComponents/Guest';
 import Link from '@/components/ThemeComponents/Link';
 
-import { useTranslation } from 'react-i18next';
-import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
+// Constants //
 import {
+  DIALOG_BUTTON_TEXT,
+  DIALOG_MAIN_TITLE,
+  EMAIL_FIELD_REQUIRED_MESSAGE,
+  EMAIL_FIELD_VALIDATION_MESSAGE,
+  EMAIL_PLACEHOLDER,
+  FOOTER_TEXT_1,
+  FOOTER_TEXT_2,
+  HEADER_TITLE,
+  MAIN_TITLE,
+  RECOVERY_BUTTON_PLACEHOLDER,
+  SUBTITLE
+} from './recoverPassword.constants';
+
+// Assets //
+import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
+
+// Utility //
+import { useRefMounted } from 'src/hooks/useRefMounted';
+import { LoginRoute } from '@/common/routes';
+
+// Styles //
+import RecoverPasswordStyles, {
   ButtonStyleOverride,
-  DialogButtonStyleOverride
+  DialogButtonStyleOverride,
+  DialogMainTitleStyleOverride,
+  DialogWrapperStyleOverride,
+  FormWrapperStyleOverride,
+  MainTitleStyleOverride,
+  SubtitleStyleOverride
 } from './recoverPassword.styles';
 
 const Transition = forwardRef(function Transition(
@@ -35,45 +52,7 @@ const Transition = forwardRef(function Transition(
   return <Slide direction="down" ref={ref} {...props} />;
 });
 
-const MainContent = styled(Box)(
-  () => `
-    height: 100%;
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-`
-);
-
-const DialogWrapper = styled(Dialog)(
-  () => `
-      .MuiDialog-paper {
-        overflow: visible;
-      }
-`
-);
-
-const AvatarSuccess = styled(Avatar)(
-  ({ theme }) => `
-      background-color: ${theme.colors.success.main};
-      color: ${theme.palette.success.contrastText};
-      width: ${theme.spacing(12)};
-      height: ${theme.spacing(12)};
-      box-shadow: ${theme.colors.shadows.success};
-      top: -${theme.spacing(6)};
-      position: absolute;
-      left: 50%;
-      margin-left: -${theme.spacing(6)};
-
-      .MuiSvgIcon-root {
-        font-size: ${theme.typography.pxToRem(45)};
-      }
-`
-);
-
 function RecoverPassword() {
-  const { t }: { t: any } = useTranslation();
   const isMountedRef = useRefMounted();
 
   const [openDialog, setOpenDialog] = useState(false);
@@ -89,38 +68,27 @@ function RecoverPassword() {
   return (
     <>
       <Head>
-        <title>Recover Password</title>
+        <title>{HEADER_TITLE}</title>
       </Head>
-      <MainContent>
-        <Container maxWidth="sm">
-          <Card
-            sx={{
-              mt: 3,
-              p: 4
-            }}
-          >
-            <Box>
-              <Typography
+      <RecoverPasswordStyles.MainContent>
+        <RecoverPasswordStyles.MainWrapper maxWidth="sm">
+          <RecoverPasswordStyles.FormWrapper sx={FormWrapperStyleOverride}>
+            <RecoverPasswordStyles.MainTitleWrapper>
+              <RecoverPasswordStyles.MainTitle
                 variant="h2"
-                sx={{
-                  mb: 1
-                }}
+                sx={MainTitleStyleOverride}
               >
-                {t('Recover Password')}
-              </Typography>
-              <Typography
+                {MAIN_TITLE}
+              </RecoverPasswordStyles.MainTitle>
+              <RecoverPasswordStyles.Subtitle
                 variant="h5"
                 color="text.secondary"
                 fontWeight="normal"
-                sx={{
-                  mb: 3
-                }}
+                sx={SubtitleStyleOverride}
               >
-                {t(
-                  'Enter the email used for registration to reset your password.'
-                )}
-              </Typography>
-            </Box>
+                {SUBTITLE}
+              </RecoverPasswordStyles.Subtitle>
+            </RecoverPasswordStyles.MainTitleWrapper>
 
             <Formik
               initialValues={{
@@ -129,11 +97,9 @@ function RecoverPassword() {
               }}
               validationSchema={Yup.object().shape({
                 email: Yup.string()
-                  .email(
-                    t('The email provided should be a valid email address')
-                  )
+                  .email(EMAIL_FIELD_VALIDATION_MESSAGE)
                   .max(255)
-                  .required(t('The email field is required'))
+                  .required(EMAIL_FIELD_REQUIRED_MESSAGE)
               })}
               onSubmit={async (
                 _values,
@@ -141,6 +107,7 @@ function RecoverPassword() {
               ) => {
                 try {
                   if (isMountedRef()) {
+                    //TODO: Handle API call
                     setStatus({ success: true });
                     setSubmitting(false);
                   }
@@ -163,12 +130,12 @@ function RecoverPassword() {
                 values
               }) => (
                 <form noValidate onSubmit={handleSubmit}>
-                  <TextField
+                  <RecoverPasswordStyles.EmailInput
                     error={Boolean(touched.email && errors.email)}
                     fullWidth
                     autoFocus
                     helperText={touched.email && errors.email}
-                    label={t('Email address')}
+                    label={EMAIL_PLACEHOLDER}
                     margin="normal"
                     name="email"
                     onBlur={handleBlur}
@@ -178,7 +145,7 @@ function RecoverPassword() {
                     variant="outlined"
                   />
 
-                  <Button
+                  <RecoverPasswordStyles.RecoveryButton
                     sx={ButtonStyleOverride}
                     color="primary"
                     disabled={Boolean(touched.email && errors.email)}
@@ -188,30 +155,30 @@ function RecoverPassword() {
                     size="large"
                     variant="contained"
                   >
-                    {t('Send me a new password')}
-                  </Button>
+                    {RECOVERY_BUTTON_PLACEHOLDER}
+                  </RecoverPasswordStyles.RecoveryButton>
                 </form>
               )}
             </Formik>
-          </Card>
-          <Box mt={3} textAlign="center">
-            <Typography
+          </RecoverPasswordStyles.FormWrapper>
+          <RecoverPasswordStyles.FooterWrapper mt={3} textAlign="center">
+            <RecoverPasswordStyles.FooterText1
               component="span"
               variant="subtitle2"
               color="text.secondary"
               fontWeight="500"
               mr={1}
             >
-              {t('Want to try to sign in again?')}
-            </Typography>
-            <Link href={'/auth/login'}>
-              <b>Click here</b>
-            </Link>
-          </Box>
-        </Container>
-      </MainContent>
+              {FOOTER_TEXT_1}
+            </RecoverPasswordStyles.FooterText1>
+            <RecoverPasswordStyles.FooterLink href={LoginRoute}>
+              <b>{FOOTER_TEXT_2}</b>
+            </RecoverPasswordStyles.FooterLink>
+          </RecoverPasswordStyles.FooterWrapper>
+        </RecoverPasswordStyles.MainWrapper>
+      </RecoverPasswordStyles.MainContent>
 
-      <DialogWrapper
+      <RecoverPasswordStyles.DialogWrapper
         open={openDialog}
         maxWidth="sm"
         fullWidth
@@ -219,41 +186,34 @@ function RecoverPassword() {
         keepMounted
         onClose={handleCloseDialog}
       >
-        <Box
-          sx={{
-            px: 4,
-            pb: 4,
-            pt: 10
-          }}
+        <RecoverPasswordStyles.DialogInnerWrapper
+          sx={DialogWrapperStyleOverride}
         >
-          <AvatarSuccess>
+          <RecoverPasswordStyles.AvatarSuccess>
             <CheckTwoToneIcon />
-          </AvatarSuccess>
+          </RecoverPasswordStyles.AvatarSuccess>
 
-          <Typography
+          <RecoverPasswordStyles.DialogMainTitle
             align="center"
-            sx={{
-              py: 3,
-              px: 10
-            }}
+            sx={DialogMainTitleStyleOverride}
             variant="h3"
           >
-            {t('Check your email for further instructions')}
-          </Typography>
+            {DIALOG_MAIN_TITLE}
+          </RecoverPasswordStyles.DialogMainTitle>
 
-          <Button
+          <RecoverPasswordStyles.DialogButton
             fullWidth
             component={Link}
             size="large"
             variant="contained"
             onClick={handleCloseDialog}
-            href={'/auth/login'}
+            href={LoginRoute}
             sx={DialogButtonStyleOverride}
           >
-            {t('Continue to login')}
-          </Button>
-        </Box>
-      </DialogWrapper>
+            {DIALOG_BUTTON_TEXT}
+          </RecoverPasswordStyles.DialogButton>
+        </RecoverPasswordStyles.DialogInnerWrapper>
+      </RecoverPasswordStyles.DialogWrapper>
     </>
   );
 }

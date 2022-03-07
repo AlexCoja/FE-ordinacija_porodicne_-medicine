@@ -6,6 +6,9 @@ import { Guest } from '@/components/ThemeComponents/Guest';
 import { LoginForm } from '@/components/AuthComponents/LoginForm';
 import Link from '@/components/ThemeComponents/Link';
 
+// Routes //
+import { RegisterRoute } from '@/common/routes';
+
 // Constants //
 import {
   HEADER_TITLE,
@@ -56,7 +59,7 @@ function LoginBasic() {
                 >
                   {REGISTER_CALL_TO_ACTION_TEXT}
                 </LoginStyles.CallToActionText1>
-                <Link href={'/auth/register'}>
+                <Link href={RegisterRoute}>
                   <b>{REGISTER_LINK_TEXT}</b>
                 </Link>
               </LoginStyles.CallToActionWrapper>

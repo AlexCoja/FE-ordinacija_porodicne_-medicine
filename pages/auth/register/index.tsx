@@ -6,6 +6,9 @@ import { Guest } from '@/components/ThemeComponents/Guest';
 import { RegisterForm } from '@/components/AuthComponents/RegisterForm';
 import Link from '@/components/ThemeComponents/Link';
 
+// Routes //
+import { LoginRoute } from '@/common/routes';
+
 // Constants //
 import {
   FOOTER_CALL_TO_ACTION_TEXT,
@@ -59,7 +62,7 @@ function RegisterBasic() {
                 >
                   {FOOTER_SIGN_IN_TEXT}
                 </RegisterStyles.FooterSignInText>
-                <Link href={'/auth/login'}>
+                <Link href={LoginRoute}>
                   <b>{FOOTER_CALL_TO_ACTION_TEXT}</b>
                 </Link>
               </RegisterStyles.FooterWrapper>

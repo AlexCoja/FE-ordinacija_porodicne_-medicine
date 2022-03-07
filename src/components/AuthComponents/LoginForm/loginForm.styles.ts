@@ -12,7 +12,11 @@ const PasswordInput = styled(TextField)();
 const FormCheckWrapper = styled(Box)();
 const TermsAndConditionText = styled(Typography)();
 const LostPasswordText = styled(Typography)();
-const TermsAndConditionLink = styled(Link)();
+const TermsAndConditionLink = styled(Link)(
+  () => `
+    padding-left: 5px;
+`
+);
 const SubmitButton = styled(Button)();
 
 const LoginFormStyles = {

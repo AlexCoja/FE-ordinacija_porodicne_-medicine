@@ -123,7 +123,6 @@ export const LoginForm = (props) => {
                 <LoginFormStyles.TermsAndConditionLink href="#">
                   {TERMS_AND_CONDITION_TEX2}
                 </LoginFormStyles.TermsAndConditionLink>
-                .
               </LoginFormStyles.TermsAndConditionText>
             </>
           }
