@@ -1,0 +1,6 @@
+
+export type VerifcationComponentProps = {
+  icon: JSX.Element;
+  title: string;
+  bodyText: string;
+};
