@@ -5,6 +5,7 @@ import { Highlights } from '@/components/Highlights';
 import { Vission } from '@/components/Vission';
 import { Tokens } from '@/components/Tokens';
 import { Header } from '@/components/Header';
+import { Footer } from '@/components/Footer';
 
 function HeroSectionPage() {
   return (
@@ -16,6 +17,7 @@ function HeroSectionPage() {
       <Highlights />
       <Vission />
       <Tokens />
+      <Footer></Footer>
       {/* <h1>dasdsa</h1> */}
     </div>
   );
