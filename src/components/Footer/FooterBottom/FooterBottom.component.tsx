@@ -8,7 +8,7 @@ export const FooterBottom = () => {
   return (
     <FooterBottomStyles.Wrapper>
       <Paragraph as="p" size="xs">
-        © Dexstar 2020 | All right reserved
+        © Dexstar 2022 | All right reserved
       </Paragraph>
       <FooterBottomStyles.LinkList>
         {FOOTER_BOTTOM_LINKLIST.map((link) => (

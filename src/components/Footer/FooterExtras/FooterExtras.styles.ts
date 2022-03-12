@@ -1,10 +1,15 @@
 import styled from 'styled-components';
 
 const Wrapper = styled.div`
-  display: grid;
-  gap: 96px;
-  background-color: var(--primary10);
-  padding-left: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 72px;
+  padding-bottom: 72px;
+  @media (min-width: 700px) {
+    padding-left: 96px;
+    gap: 96px;
+    padding-bottom: 96px;
+  }
 `;
 
 const LinkList = styled.div`
