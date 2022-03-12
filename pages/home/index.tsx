@@ -6,10 +6,11 @@ import { Tokens } from '@/components/Tokens';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Roadmap } from '@/components/Roadmap';
+import { PageWrapper } from '@/components/UI/PageWrapper';
 
-function HeroSectionPage() {
+function Home() {
   return (
-    <div style={{ backgroundColor: 'var(--primary10)' }}>
+    <PageWrapper>
       <Header></Header>
       <HomeHeroSection />
       <Highlights />
@@ -17,8 +18,8 @@ function HeroSectionPage() {
       <Tokens />
       <Roadmap></Roadmap>
       <Footer></Footer>
-    </div>
+    </PageWrapper>
   );
 }
 
-export default HeroSectionPage;
+export default Home;

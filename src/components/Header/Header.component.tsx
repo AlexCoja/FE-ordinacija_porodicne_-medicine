@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { SectionWrapper } from '../UI/SectionWrapper';
 import { HeaderStyles } from './Header.styles';
 import logoPrimary from '@/public/static/images/logo/logo-primary.svg';
@@ -7,16 +7,21 @@ import { HeaderNav } from './HeaderNav/HeaderNav.component';
 import { HeaderAcc } from './HeaderAcc';
 import { HeaderMobileTrigger } from './HeaderMobileTrigger';
 import { HeaderProps } from './Header.types';
+
 import styled from 'styled-components';
 
 export const Header = ({ isThere }: HeaderProps) => {
   const [showMenu, setShowMenu] = useState(false);
+  const nextApp = document.querySelector('#__next');
+  useEffect(() => {});
 
   const showMenuHandler = function () {
     if (!showMenu) {
       setShowMenu(true);
+      nextApp.style.overflow = 'hidden';
     } else {
       setShowMenu(false);
+      nextApp.style.overflow = 'auto';
     }
   };
 

@@ -31,7 +31,7 @@ const Content = styled.div`
   &::before {
     content: '';
     position: absolute;
-    inset: -4px;
+    inset: -2px;
     background: var(--gradientRedToPurple);
     z-index: 2;
   }

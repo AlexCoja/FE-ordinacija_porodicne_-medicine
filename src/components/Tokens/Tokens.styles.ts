@@ -39,9 +39,31 @@ const Items = styled.div`
   }
 `;
 
+const GradLine = styled.div`
+  width: 2px;
+  height: 0px;
+  background: var(--gradientRedToPurple);
+  position: absolute;
+  left: -64px;
+  @media (orientation: portrait) {
+    left: 0;
+  }
+  &::before {
+    content: '';
+    width: 24px;
+    height: 100%;
+    position: absolute;
+    left: -12px;
+    top: 0;
+    filter: blur(24px);
+    background: var(--gradientRedToPurple);
+  }
+`;
+
 const TokensStyles = {
   Items,
-  Header
+  Header,
+  GradLine
 };
 
 export default TokensStyles;

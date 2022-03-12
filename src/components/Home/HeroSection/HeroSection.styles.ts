@@ -14,11 +14,6 @@ const Wrapper = styled.div`
   }
 `;
 
-const VisualImg = styled(Image)`
-  height: 35vh !important;
-  width: auto;
-`;
-
 const Content = styled.div`
   display: flex;
   align-items: flex-end;
@@ -33,6 +28,7 @@ const Content = styled.div`
 const Visual = styled.div`
   position: relative;
   background: rgb(223, 18, 71);
+  overflow: hidden;
   background: linear-gradient(
     260deg,
     rgba(223, 18, 71, 0.16) 0%,
@@ -45,11 +41,18 @@ const Visual = styled.div`
     width: 100%;
     bottom: 0;
     position: absolute;
+    transform-origin: bottom;
   }
   @media (orientation: portrait) {
     height: 70vh;
   }
 `;
+
+const VisualImg = styled(Image)`
+  height: 35vh !important;
+  width: auto;
+`;
+
 const HeroSectionStyles = {
   Wrapper,
   Content,
