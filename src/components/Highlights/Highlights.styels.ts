@@ -14,6 +14,7 @@ const HeadingWrapper = styled.div`
   padding-right: 56px;
   @media (orientation: portrait) {
     margin-bottom: 48px;
+    padding-right: 0;
   }
   .highlights__heading {
     margin-bottom: 16px;

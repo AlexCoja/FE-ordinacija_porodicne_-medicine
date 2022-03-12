@@ -23,6 +23,7 @@ const Icon = styled.div`
   height: 48px;
   position: relative;
   background: var(--gradientRedToTransparent);
+  background: var(--gradientRedToPurple);
   transform: translateX(0);
   display: grid;
   place-items: center;

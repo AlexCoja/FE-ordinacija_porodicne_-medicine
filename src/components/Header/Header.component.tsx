@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { SectionWrapper } from '../UI/SectionWrapper';
 import { HeaderStyles } from './Header.styles';
 import logoPrimary from '@/public/static/images/logo/logo-primary.svg';
+import menuSvg from '@/public/static/images/menu-svg.svg';
 import { HeaderNav } from './HeaderNav/HeaderNav.component';
 import { HeaderAcc } from './HeaderAcc';
 import { HeaderMobileTrigger } from './HeaderMobileTrigger';
@@ -20,10 +21,8 @@ export const Header = ({ test }: HeaderProps) => {
   };
 
   if (!showMenu) {
-    console.log('trenutno je falls');
     test = true;
   } else {
-    console.log('radi ovo smece');
     test = false;
   }
   const Nav = styled.nav`
@@ -37,7 +36,7 @@ export const Header = ({ test }: HeaderProps) => {
     opacity: 1;
     opacity: ${showMenu ? '1' : '0'};
     left: ${showMenu ? '0%' : '100%'};
-    padding: 48px;
+    padding: 24px;
     transition: all ease-out 0.35s;
     padding-top: calc(72px + 48px);
     display: flex;
@@ -66,6 +65,9 @@ export const Header = ({ test }: HeaderProps) => {
         <Nav isThere={test}>
           <HeaderNav></HeaderNav>
           <HeaderAcc></HeaderAcc>
+          <HeaderStyles.menuSvgWrap>
+            <img src={menuSvg}></img>
+          </HeaderStyles.menuSvgWrap>
         </Nav>
         <HeaderMobileTrigger
           showMenuFunction={showMenuHandler}

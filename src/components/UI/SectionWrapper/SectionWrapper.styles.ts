@@ -28,6 +28,15 @@ const SectionWrapper = styled.section<SectionWrapperProps>`
   position: ${(props) => (props.position ? props.position : '')};
   margin-bottom: ${(props) =>
     props.verticalGap ? verticalGaps[props.verticalGap] : ''};
+  &.roadmap-section {
+    contain: paint;
+    padding-top: 160px;
+    padding-bottom: 240px;
+    @media (orientation: portrait) {
+      padding-bottom: 160px;
+      padding-top: 0;
+    }
+  }
   @media (orientation: portrait) {
     margin-bottom: ${(props) =>
       props.verticalGap ? mobileVerticalGaps[props.verticalGap] : ''};

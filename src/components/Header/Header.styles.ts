@@ -17,8 +17,23 @@ const Logo = styled.div`
   }
 `;
 
+const menuSvgWrap = styled.div`
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  z-index: 10000;
+  height: 160px;
+  img {
+    height: 100%;
+  }
+  @media (min-width: 1100px) {
+    display: none;
+  }
+`;
+
 export const HeaderStyles = {
   Wrapper,
-  Logo
+  Logo,
+  menuSvgWrap
   // Nav
 };

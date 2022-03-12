@@ -3,7 +3,7 @@ import Image from 'next/image';
 
 const Wrapper = styled.div`
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - 72px);
   display: grid;
   grid-template: auto / 1fr 1fr;
   max-height: 900px;
