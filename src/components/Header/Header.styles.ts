@@ -17,6 +17,37 @@ const Logo = styled.div`
   }
 `;
 
+const Nav = styled.nav<HeaderProps>`
+position: fixed;
+width: 100%;
+height: 100%;
+background: rgba(0,0,0, 0.32);
+backdrop-filter: blur(24px);
+z-index: 9999;
+top: 0;
+opacity: 1;
+font-size:;
+opacity:  ${(props) => (props.isThere ? '1' : '0')};
+left:  ${(props) => (props.isThere ? '0%' : '100%')};
+padding: 24px;
+transition: all ease-out 0.35s;
+padding-top: calc(72px + 48px);
+display: flex;
+flex-direction: column;
+@media (min-width: 1100px) {
+  opacity: 1;
+  position: relative;
+  top: unset;
+  left: unset;
+  background: transparent;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  padding 0;
+}
+`;
+
 const menuSvgWrap = styled.div`
   position: fixed;
   right: 0;
@@ -34,6 +65,6 @@ const menuSvgWrap = styled.div`
 export const HeaderStyles = {
   Wrapper,
   Logo,
-  menuSvgWrap
-  // Nav
+  menuSvgWrap,
+  Nav
 };

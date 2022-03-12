@@ -1,3 +1,3 @@
 export type HeaderProps = {
-  test?: boolean;
+  isThere?: boolean;
 };
