@@ -6,21 +6,28 @@ import BaseLayout from 'src/layouts/BaseLayout';
 import { Guest } from '@/components/ThemeComponents/Guest';
 import { VerificationComponent } from '@/components/AuthComponents/VerificationComponent';
 
-// Assets //
-import SmileIcon from '@/assets/icons/smileIcon.svg';
+// Constants //
+import {
+  REGISTER_VERIFICATION_BODY_TEXT,
+  REGISTER_VERIFICATION_HEADER_TITLE,
+  REGISTER_VERIFICATION_TITLE
+} from './registerVerification.constants';
 
-// Styles //
-import RegisterVerificationStyles from './registerVerification.styles';
+// Assets //
+import EmojiEmotionsOutlined from '@mui/icons-material/EmojiEmotionsOutlined';
 
 function RegisterVerification() {
   return (
     <>
       <Head>
-        <title>{'HEADER_TITLE'}</title>
+        <title>{REGISTER_VERIFICATION_HEADER_TITLE}</title>
       </Head>
-      <RegisterVerificationStyles.Wrapper>
-        <VerificationComponent icon={SmileIcon} title="test" bodyText="test" />
-      </RegisterVerificationStyles.Wrapper>
+      <VerificationComponent
+        icon={<EmojiEmotionsOutlined />}
+        verificationType="info"
+        title={REGISTER_VERIFICATION_TITLE}
+        bodyText={REGISTER_VERIFICATION_BODY_TEXT}
+      />
     </>
   );
 }
