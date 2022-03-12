@@ -1,33 +1,14 @@
 import React from 'react';
 import Link from 'next/link';
 import { HeaderNavStyles } from './HeaderNav.styles';
+import { HEADER_NAV_LINKS } from './HeaderNav.constants';
 
 export const HeaderNav = () => {
-  const HeaderNavLinks = [
-    {
-      name: 'Home',
-      path: '/'
-    },
-
-    {
-      name: 'Our team',
-      path: '/our-team'
-    },
-
-    {
-      name: 'News and PR',
-      path: '/blog'
-    },
-    {
-      name: 'Whitepaper',
-      path: 'https://madebyigor.com/'
-    }
-  ];
   return (
     <HeaderNavStyles.Ul>
-      {HeaderNavLinks.map((link) => (
+      {HEADER_NAV_LINKS.map((link) => (
         <Link href={link.path}>
-          <a> {link.name}</a>
+          <a target={link.newTab ? '_blank' : '_self'}> {link.name} </a>
         </Link>
       ))}
     </HeaderNavStyles.Ul>

@@ -12,6 +12,23 @@ export const HomeHeroSection = () => {
   gsap.registerPlugin(ScrollTrigger);
 
   const HeroImageVisualRef = useRef();
+  const HeroSpace = useRef();
+  useEffect(() => {
+    window.addEventListener('mousemove', (e) => {
+      const x = `-${e.pageX * 0.2}`;
+
+      const y = e.pageY;
+      const yy = Math.min(e.pageY, 1000);
+      const yCap = yy * 0.0004;
+      //
+      // console.log(`${yy}`);
+      gsap.to(HeroImageVisualRef.current, {
+        x: x,
+        scaleY: 1 - yCap
+      });
+    });
+  });
+
   useEffect(() => {
     gsap.to(HeroImageVisualRef.current, {
       scrollTrigger: {
@@ -20,7 +37,6 @@ export const HomeHeroSection = () => {
         end: '100% top',
         endTrigger: HeroImageVisualRef.current
       },
-      scaleY: 0.7,
       yPercent: 10
     });
   });
@@ -28,7 +44,9 @@ export const HomeHeroSection = () => {
     <SectionWrapper
       style={{ borderBottom: '1px solid var(--primary9)' }}
       verticalGap="xxl"
+      ref={HeroSpace}
     >
+      <div className=""></div>
       <HeroSectionStyles.Wrapper>
         <HeroSectionStyles.Content>
           <Heading as="h1" size="l">

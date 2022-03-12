@@ -37,6 +37,11 @@ const SectionWrapper = styled.section<SectionWrapperProps>`
       padding-top: 0;
     }
   }
+  &.vgap-all > * {
+    display: grid;
+    gap: 56px;
+    padding: 144px 0;
+  }
   @media (orientation: portrait) {
     margin-bottom: ${(props) =>
       props.verticalGap ? mobileVerticalGaps[props.verticalGap] : ''};

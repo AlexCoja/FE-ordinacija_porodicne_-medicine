@@ -1,12 +1,12 @@
 export const FOOTER_EXTRAS_LINKLIST = [
   {
-    name: 'Telegram',
+    name: 'Whitepaper',
     path: '/'
   },
 
   {
-    name: 'Twitter',
-    path: '/our-team'
+    name: 'Contact us',
+    path: 'mailto:presales@dexstar.io'
   }
 
   // {

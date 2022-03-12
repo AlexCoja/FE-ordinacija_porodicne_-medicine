@@ -6,7 +6,7 @@ const Wrapper = styled.div`
   grid-template: 72px / auto 1fr;
 `;
 
-const Logo = styled.div`
+const Logo = styled.a`
   display: flex;
   justify-content: center;
   width: 200px;

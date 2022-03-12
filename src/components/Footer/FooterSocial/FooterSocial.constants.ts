@@ -1,24 +1,24 @@
 export const FOOTER_SOCIAL_LINKLIST = [
   {
     name: 'Telegram',
-    path: '/'
+    path: 'https://t.me/DexStarOfficial'
   },
 
   {
     name: 'Twitter',
-    path: '/our-team'
+    path: 'https://twitter.com/dexstardefi'
   },
 
   {
     name: 'Facebook',
-    path: '/blog'
+    path: 'https://www.facebook.com/Dexstar-DeFi-101193932294186'
   },
   {
     name: 'Instagram',
-    path: 'https://madebyigor.com/'
+    path: 'https://www.instagram.com/dexstardefi/'
   },
   {
     name: 'Pinterest',
-    path: '/'
+    path: 'https://www.pinterest.com/DexStarDeFi/'
   }
 ];

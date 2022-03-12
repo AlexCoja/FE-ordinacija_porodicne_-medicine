@@ -8,8 +8,6 @@ import { HeaderAcc } from './HeaderAcc';
 import { HeaderMobileTrigger } from './HeaderMobileTrigger';
 import { HeaderProps } from './Header.types';
 
-import styled from 'styled-components';
-
 export const Header = ({ isThere }: HeaderProps) => {
   const [showMenu, setShowMenu] = useState(false);
   const nextApp = document.querySelector('#__next');
@@ -29,7 +27,7 @@ export const Header = ({ isThere }: HeaderProps) => {
     // <SectionWrapper style={{ borderBottom: '1px solid var(--primary9);' }}>
     <SectionWrapper>
       <HeaderStyles.Wrapper>
-        <HeaderStyles.Logo>
+        <HeaderStyles.Logo href="/">
           <img src={logoPrimary} alt="" />
         </HeaderStyles.Logo>
         <HeaderStyles.Nav isThere={showMenu}>

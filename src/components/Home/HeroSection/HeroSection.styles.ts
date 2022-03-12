@@ -38,7 +38,7 @@ const Visual = styled.div`
   img {
     object-fit: cover;
     height: 85%;
-    width: 100%;
+    // width: 100%;
     bottom: 0;
     position: absolute;
     transform-origin: bottom;
