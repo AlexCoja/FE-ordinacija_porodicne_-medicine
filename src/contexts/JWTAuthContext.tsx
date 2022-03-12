@@ -2,6 +2,7 @@ import { FC, ReactNode, createContext, useEffect, useReducer } from 'react';
 import type { User } from 'src/models/user';
 import { authApi } from 'src/mocks/auth';
 import PropTypes from 'prop-types';
+import { resolve } from 'path';
 
 interface AuthState {
   isInitialized: boolean;
@@ -11,7 +12,7 @@ interface AuthState {
 
 interface AuthContextValue extends AuthState {
   method: 'JWT';
-  login: (email: string, password: string) => Promise<void>;
+  login: (user: User) => Promise<void>;
   logout: () => Promise<void>;
   register: (email: string, name: string, password: string) => Promise<void>;
 }
@@ -133,7 +134,6 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
           });
         }
       } catch (err) {
-        console.error(err);
         dispatch({
           type: 'INITIALIZE',
           payload: {
@@ -147,12 +147,7 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
     initialize();
   }, []);
 
-  const login = async (email: string, password: string): Promise<void> => {
-    const accessToken = await authApi.login({ email, password }); ///TODO: Handle access token
-    const user = await authApi.me(accessToken); // TODO: check if existing
-
-    localStorage.setItem('accessToken', accessToken);
-
+  const login = async (user: User): Promise<void> => {
     dispatch({
       type: 'LOGIN',
       payload: {

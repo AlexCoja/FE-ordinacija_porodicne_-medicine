@@ -12,6 +12,7 @@ import {
 import Link from '@/components/ThemeComponents/Link';
 
 // Utility //
+import { useLogin } from './hooks';
 import { useAuth } from 'src/hooks/useAuth';
 import { useRefMounted } from 'src/hooks/useRefMounted';
 
@@ -33,7 +34,7 @@ import {
 import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
 
 export const LoginForm = (props) => {
-  const { login } = useAuth() as any;
+  const [getUserLoginData, { data: loginData }] = useLogin();
   const isMountedRef = useRefMounted();
   const router = useRouter();
 
@@ -41,7 +42,7 @@ export const LoginForm = (props) => {
     initialValues: {
       email: '',
       password: '',
-      terms: true,
+      terms: false,
       submit: null
     },
     validationSchema: Yup.object({
@@ -54,10 +55,27 @@ export const LoginForm = (props) => {
     }),
     onSubmit: async (values, helpers): Promise<void> => {
       try {
-        await login(values.email, values.password);
+        const data = {
+          email: values.email,
+          password: values.password
+        };
+
+        await getUserLoginData(data);
+
+        if (loginData) {
+          if (loginData.is2FVEnabled) {
+            //TODO: Handle 2FV
+          } else {
+            if (loginData.role === 'Admin') {
+              router.push('/dashboard/admin');
+            } else {
+              router.push('/dashboard/user');
+            }
+          }
+        }
 
         if (isMountedRef()) {
-          const backTo = (router.query.backTo as string) || '/dashboards/user';
+          const backTo = router.query.backTo as string;
           router.push(backTo);
         }
       } catch (err) {
@@ -128,7 +146,7 @@ export const LoginForm = (props) => {
           }
         />
         <Link href="/auth/recover-password">
-          <LoginFormStyles.LostPasswordText variant="body2">
+          <LoginFormStyles.LostPasswordText variant="body2" fontWeight={600}>
             {LOST_PASSWORD_TEXT}
           </LoginFormStyles.LostPasswordText>
         </Link>
