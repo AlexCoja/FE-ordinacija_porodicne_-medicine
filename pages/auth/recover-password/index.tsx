@@ -44,6 +44,7 @@ import RecoverPasswordStyles, {
   MainTitleStyleOverride,
   SubtitleStyleOverride
 } from './recoverPassword.styles';
+import { useRecoverPassword } from './hooks';
 
 const Transition = forwardRef(function Transition(
   props: TransitionProps & { children: ReactElement<any, any> },
@@ -53,6 +54,7 @@ const Transition = forwardRef(function Transition(
 });
 
 function RecoverPassword() {
+  const [recoverPassword] = useRecoverPassword();
   const isMountedRef = useRefMounted();
 
   const [openDialog, setOpenDialog] = useState(false);
@@ -106,8 +108,10 @@ function RecoverPassword() {
                 { setErrors, setStatus, setSubmitting }
               ) => {
                 try {
+                  setSubmitting(true);
+                  recoverPassword(_values.email);
+
                   if (isMountedRef()) {
-                    //TODO: Handle API call
                     setStatus({ success: true });
                     setSubmitting(false);
                   }

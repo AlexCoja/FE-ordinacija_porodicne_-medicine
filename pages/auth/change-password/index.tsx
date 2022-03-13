@@ -30,6 +30,7 @@ import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
 // Utility //
 import { useRefMounted } from 'src/hooks/useRefMounted';
 import { LoginRoute } from '@/common/routes';
+import { useChnagePassword } from './hooks';
 
 // Styles //
 import ChangePasswordStyles, {
@@ -50,6 +51,7 @@ const Transition = forwardRef(function Transition(
 });
 
 function ChangePassword() {
+  const [changePassword] = useChnagePassword();
   const isMountedRef = useRefMounted();
 
   const [openDialog, setOpenDialog] = useState(false);
@@ -103,8 +105,10 @@ function ChangePassword() {
                 { setErrors, setStatus, setSubmitting }
               ) => {
                 try {
+                  setSubmitting(true);
+                  changePassword(_values.password); //TODO: Optionally add userId for BE validation
+
                   if (isMountedRef()) {
-                    //TODO: Handle API call
                     setStatus({ success: true });
                     setSubmitting(false);
                   }

@@ -5,7 +5,6 @@ import { useApi } from '@/hooks/useApi';
 
 /* Services */
 import { APIService } from 'src/services/api';
-import { decode } from '@/utils/jwt';
 
 // Types //
 import {

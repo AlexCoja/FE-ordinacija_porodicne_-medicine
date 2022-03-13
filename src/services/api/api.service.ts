@@ -32,4 +32,34 @@ export class APIService {
 
     return await response.json();
   };
+
+  public static recoverPassword = async (email: string) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(email)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.recoverPassword,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static changePassword = async (email: string) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(email)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.changePassword,
+      requestOptions
+    );
+
+    return await response.json();
+  };
 }

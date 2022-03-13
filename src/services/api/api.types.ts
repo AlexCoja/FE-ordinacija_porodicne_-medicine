@@ -19,3 +19,13 @@ export type RegisterDataParams = {
   email: string;
   password: string;
 };
+
+// Recover Password //
+export type RecoverPasswordResponse = {
+  userId: string;
+};
+
+// Change Password //
+export type ChangePasswordResponse = {
+  userId: string;
+};
