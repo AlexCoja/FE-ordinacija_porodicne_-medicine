@@ -23,14 +23,15 @@ import {
 } from '../AuthComponents.constants';
 
 // Utility //
-import { useAuth } from 'src/hooks/useAuth';
 import { useRefMounted } from 'src/hooks/useRefMounted';
+import { useRegister } from './hooks';
+import { RegisterVerificationRoute } from '@/common/routes';
 
 // Styles //
 import RegisterFormStyles, { ButtonStyleOverride } from './registerForm.styles';
 
 export const RegisterForm = (props) => {
-  const { register } = useAuth() as any;
+  const [userRegistration, { data: registerData }] = useRegister();
   const isMountedRef = useRefMounted();
   const router = useRouter();
 
@@ -54,11 +55,17 @@ export const RegisterForm = (props) => {
     }),
     onSubmit: async (values, helpers): Promise<void> => {
       try {
-        await register(values.email, values.password);
+        const data = {
+          email: values.email,
+          password: values.password
+        };
 
-        if (isMountedRef()) {
-          const backTo = (router.query.backTo as string) || '/dashboards/user';
-          router.push(backTo);
+        helpers.setSubmitting(true);
+        await userRegistration(data);
+
+        if (registerData) {
+          helpers.setSubmitting(false);
+          router.push(RegisterVerificationRoute);
         }
       } catch (err) {
         console.error(err);

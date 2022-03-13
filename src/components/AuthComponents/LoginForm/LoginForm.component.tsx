@@ -13,8 +13,12 @@ import Link from '@/components/ThemeComponents/Link';
 
 // Utility //
 import { useLogin } from './hooks';
-import { useAuth } from 'src/hooks/useAuth';
 import { useRefMounted } from 'src/hooks/useRefMounted';
+import {
+  AdminDashboardRoute,
+  RecoverPasswordRoute,
+  UserDashboardRoute
+} from '@/common/routes';
 
 // Constants //
 import {
@@ -34,7 +38,7 @@ import {
 import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
 
 export const LoginForm = (props) => {
-  const [getUserLoginData, { data: loginData }] = useLogin();
+  const [userLogin, { data: loginData }] = useLogin();
   const isMountedRef = useRefMounted();
   const router = useRouter();
 
@@ -60,16 +64,16 @@ export const LoginForm = (props) => {
           password: values.password
         };
 
-        await getUserLoginData(data);
+        await userLogin(data);
 
         if (loginData) {
           if (loginData.is2FVEnabled) {
             //TODO: Handle 2FV
           } else {
             if (loginData.role === 'Admin') {
-              router.push('/dashboard/admin');
+              router.push(AdminDashboardRoute);
             } else {
-              router.push('/dashboard/user');
+              router.push(UserDashboardRoute);
             }
           }
         }
@@ -145,7 +149,7 @@ export const LoginForm = (props) => {
             </>
           }
         />
-        <Link href="/auth/recover-password">
+        <Link href={RecoverPasswordRoute}>
           <LoginFormStyles.LostPasswordText variant="body2" fontWeight={600}>
             {LOST_PASSWORD_TEXT}
           </LoginFormStyles.LostPasswordText>

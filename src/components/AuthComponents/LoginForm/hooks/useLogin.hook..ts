@@ -6,27 +6,34 @@ import { useAuth } from '@/hooks/useAuth';
 
 /* Services */
 import { APIService } from 'src/services/api';
+import { decode } from '@/utils/jwt';
 
 // Types //
-import { GetLoginDataResult, LoginDataParams } from '@/services/api/api.types';
-import { JWT_EXPIRES_IN, JWT_SECRET, sign } from '@/utils/jwt';
+import { LoginResponseData, LoginDataParams } from '@/services/api/api.types';
 
 export const useLogin = () => {
   const { login } = useAuth() as any;
 
   const { data, setData, loading, setLoading, error, setError } =
-    useApi<GetLoginDataResult>();
+    useApi<LoginResponseData>();
 
-  const getUserLoginData = useCallback(
+  const userLogin = useCallback(
     async (LoginData: LoginDataParams) => {
       setLoading(true);
 
       try {
-        const result = await APIService.getLoginData(LoginData);
+        const result = await APIService.login(LoginData);
         if (result) {
+          // create JWT token and store in local storage
+          // const accessToken = sign(result, JWT_SECRET, {
+          //   expiresIn: JWT_EXPIRES_IN
+          // });
+
+          const loginResponseData = decode(result.token) as any;
+
           if (
-            !result ||
-            (result.password !== LoginData.password && !result.isVerified)
+            !loginResponseData ||
+            loginResponseData.password !== LoginData.password //&& !loginResponseData.isVerified
           ) {
             //TODO: Add isVerified to avoid enterence before confrming registration
             setError(
@@ -35,18 +42,14 @@ export const useLogin = () => {
             return;
           }
 
-          // create JWT token and store in local storage
-          const accessToken = sign(result, JWT_SECRET, {
-            expiresIn: JWT_EXPIRES_IN
-          });
-          localStorage.setItem('accessToken', accessToken);
+          // store JWT in LocalStorage
+          localStorage.setItem('accessToken', result.token);
 
-          
           // store in redux login result object (for deep user role usage)
-          login(result);
+          login(loginResponseData);
 
           // return data object as state for usage in parent component
-          setData(result);
+          setData(loginResponseData);
         } else {
           setData(undefined);
         }
@@ -62,5 +65,5 @@ export const useLogin = () => {
     [setError, setLoading, setData]
   );
 
-  return [getUserLoginData, { data, loading, error }] as const;
+  return [userLogin, { data, loading, error }] as const;
 };
