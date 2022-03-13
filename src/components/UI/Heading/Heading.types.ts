@@ -3,4 +3,5 @@ export type HeadingProps = {
   children: string;
   size?: string;
   className?: string;
+  style?: React.CSSProperties;
 };

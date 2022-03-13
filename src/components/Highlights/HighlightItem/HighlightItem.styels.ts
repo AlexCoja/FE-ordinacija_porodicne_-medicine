@@ -16,6 +16,7 @@ const Wrapper = styled.div`
 
 const Heading = styled.h5`
   font-size: 22px;
+  font-weight: 600;
 `;
 
 const Icon = styled.div`

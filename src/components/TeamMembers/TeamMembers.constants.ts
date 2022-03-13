@@ -1,15 +1,17 @@
+import markoBalac from '@/public/static/images/teammembers/marko-balac.png';
+// import icon4 from '@/public/static/images/highlights-icons/icon-4.svg';
 export const TEAM_MEMBERS = [
   {
     name: 'Marko Balac',
     title: 'CEO',
     desc: 'Avid Crypto enthusiast with extensive experience in Commodities, Investment Banking, IT startups. Held positions in publicly listed companies and government entities.',
-    image: ''
+    image: markoBalac
   },
   {
     name: 'Ignacio Quintana',
     title: 'CIO',
-    desc: 'Principal of Global Infrastructure Partners ($75Bn AUM Fund) with Board endorsement to help develop the DexStar project. Bringing notable institutional affirmation to the project.',
-    image: ''
+    desc: 'Principal of Global Infrastructure Partners ($75Bn AUM Fund) with Board endorsement to help develop the DexStar project. Bringing notable institutional affirmation to the project.'
+    // image: ''
   },
   {
     name: 'Badruz Jaman',
@@ -78,3 +80,7 @@ export const TEAM_MEMBERS = [
     image: ''
   }
 ];
+
+export const TeamMembersConstants = {
+  TEAM_MEMBERS
+};

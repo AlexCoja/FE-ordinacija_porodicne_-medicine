@@ -16,6 +16,7 @@ const SignIn = styled.a`
   font-weight: 700;
   padding: 8px 24px;
   cursor: pointer;
+  font-weight: 600;
 `;
 
 const SignUp = styled.a`
@@ -24,5 +25,6 @@ const SignUp = styled.a`
   font-weight: 700;
   margin-right: 16px;
   cursor: pointer;
+  font-weight: 600;
 `;
 export const HeaderAccStyles = { SignIn, SignUp, Wrapper };

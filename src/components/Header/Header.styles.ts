@@ -18,6 +18,7 @@ const Logo = styled.a`
 `;
 
 const Nav = styled.nav<HeaderProps>`
+overflow: hidden;
 position: fixed;
 width: 100%;
 height: 100%;

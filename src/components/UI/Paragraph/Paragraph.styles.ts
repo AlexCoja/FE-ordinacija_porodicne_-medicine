@@ -21,6 +21,7 @@ const Paragraph = styled.p<ParagraphProps>`
   color: white;
   color: ${(props) => (props.color ? props.color : 'var(--primary1)')};
   font-size: ${(props) => fontSizes[props.size]};
+  font-weight: 500;
   @media (orientation: portrait) {
     font-size: ${(props) => mobileFontSize[props.size]};
   }

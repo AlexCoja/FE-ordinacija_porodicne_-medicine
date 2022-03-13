@@ -7,6 +7,7 @@ import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { Roadmap } from '@/components/Roadmap';
 import { PageWrapper } from '@/components/UI/PageWrapper';
+import { TeamMembers } from '@/components/TeamMembers';
 
 function Home() {
   return (
@@ -15,6 +16,7 @@ function Home() {
       <HomeHeroSection />
       <Highlights />
       <Vission />
+      <TeamMembers />
       <Tokens />
       <Roadmap></Roadmap>
       <Footer></Footer>

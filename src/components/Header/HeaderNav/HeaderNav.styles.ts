@@ -16,7 +16,10 @@ const Ul = styled.ul`
   a {
     color: var(--primary1);
     font-size: 17px;
-    font-weight: 500;
+    font-weight: 600;
+    &.active {
+      color: var(--primary5);
+    }
   }
 
   @media (min-width: 1100px) {

@@ -3,4 +3,5 @@ export type ParagraphProps = {
   children: string;
   size?: string;
   color?: string;
+  className?: string;
 };

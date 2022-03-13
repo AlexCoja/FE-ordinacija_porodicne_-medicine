@@ -2,7 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import { HERO_SECTION_HEADING } from './HeroSection.constants';
 import HeroSectionStyles from './HeroSection.styles';
 import { SectionWrapper } from '../../UI/SectionWrapper';
-import heroVisual from '../../../assets/images/dexstar-hero.png';
 import waveGridImg from '@/public/static/images/dexstar-hero.png';
 import { Heading } from '@/components/UI/Heading';
 import { gsap } from 'gsap';
@@ -12,19 +11,18 @@ export const HomeHeroSection = () => {
   gsap.registerPlugin(ScrollTrigger);
 
   const HeroImageVisualRef = useRef();
-  const HeroSpace = useRef();
   useEffect(() => {
     window.addEventListener('mousemove', (e) => {
       const x = `-${e.pageX * 0.2}`;
 
-      const y = e.pageY;
       const yy = Math.min(e.pageY, 1000);
-      const yCap = yy * 0.0004;
-      //
-      // console.log(`${yy}`);
+      const yCap = yy * 0.0002;
+      const yMoveCap = Math.min(e.pageY * 0.2, 100);
+
       gsap.to(HeroImageVisualRef.current, {
         x: x,
-        scaleY: 1 - yCap
+        scaleY: 1 - yCap,
+        y: yMoveCap
       });
     });
   });
@@ -44,7 +42,6 @@ export const HomeHeroSection = () => {
     <SectionWrapper
       style={{ borderBottom: '1px solid var(--primary9)' }}
       verticalGap="xxl"
-      ref={HeroSpace}
     >
       <div className=""></div>
       <HeroSectionStyles.Wrapper>

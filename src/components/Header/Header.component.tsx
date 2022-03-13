@@ -25,7 +25,7 @@ export const Header = ({ isThere }: HeaderProps) => {
 
   return (
     // <SectionWrapper style={{ borderBottom: '1px solid var(--primary9);' }}>
-    <SectionWrapper>
+    <SectionWrapper style={{ borderBottom: '1px solid var(--primary9)' }}>
       <HeaderStyles.Wrapper>
         <HeaderStyles.Logo href="/">
           <img src={logoPrimary} alt="" />

@@ -2,13 +2,19 @@ import React from 'react';
 import Link from 'next/link';
 import { HeaderNavStyles } from './HeaderNav.styles';
 import { HEADER_NAV_LINKS } from './HeaderNav.constants';
+import router from 'next/router';
 
 export const HeaderNav = () => {
   return (
     <HeaderNavStyles.Ul>
       {HEADER_NAV_LINKS.map((link) => (
         <Link href={link.path}>
-          <a target={link.newTab ? '_blank' : '_self'}> {link.name} </a>
+          <a
+            className={router.pathname === link.path ? 'active' : ''}
+            target={link.newTab ? '_blank' : '_self'}
+          >
+            {link.name}
+          </a>
         </Link>
       ))}
     </HeaderNavStyles.Ul>

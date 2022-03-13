@@ -20,7 +20,7 @@ const LinkList = styled.div`
   a {
     color: var(--primary1);
     font-size: 18px;
-    font-weight: 700;
+    font-weight: 500;
     align-self: flex-start;
     @media (min-width: 700px) {
       font-size: 22px;

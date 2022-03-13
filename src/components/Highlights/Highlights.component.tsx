@@ -37,7 +37,7 @@ export const Highlights = () => {
             {HighlightsConstants.HIGHLIGHTS_HEADING}
           </Heading>
 
-          <Paragraph as="p" size="l">
+          <Paragraph as="p" size="l" color="var(--primary5)">
             {HighlightsConstants.HIGHLIGHTS_SUBHEADING}
           </Paragraph>
         </HighlightsStyle.HeadingWrapper>

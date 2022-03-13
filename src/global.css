@@ -26,6 +26,11 @@ html {
   color: var(--primary1);
 }
 
+body {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 500 !important;
+}
+
 @-webkit-keyframes AnimationName {
   0% {
     background-position: 43% 0%;

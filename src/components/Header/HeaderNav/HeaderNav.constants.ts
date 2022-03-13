@@ -1,7 +1,7 @@
 export const HEADER_NAV_LINKS = [
   {
     name: 'Home',
-    path: '/'
+    path: '/home'
   },
 
   {
