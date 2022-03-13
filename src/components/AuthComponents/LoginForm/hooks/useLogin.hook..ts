@@ -46,7 +46,7 @@ export const useLogin = () => {
           localStorage.setItem('accessToken', result.token);
 
           // store in redux login result object (for deep user role usage)
-          login(loginResponseData);
+          login(loginResponseData); 
 
           // return data object as state for usage in parent component
           setData(loginResponseData);
