@@ -26,8 +26,6 @@ module.exports = withImages({
   }
 });
 
-//
-
 // const calendarTranspile = require('next-transpile-modules')([
 //   '@fullcalendar/common',
 //   '@fullcalendar/react',
@@ -44,7 +42,7 @@ module.exports = withImages({
 //   },
 //   webpack: (config, options) => {
 //     config.module.rules.push({
-//       test: /\.(pdf)$/i,
+//       test: /\.(png|jpe?g|gif)$/i,
 //       use: [
 //         {
 //           loader: 'file-loader'
