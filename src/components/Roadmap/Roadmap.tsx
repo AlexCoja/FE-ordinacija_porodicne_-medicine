@@ -35,7 +35,7 @@ export const Roadmap = () => {
               {item.list && (
                 <ul>
                   {item.list.map((itemList) => (
-                    <li>{itemList}</li>
+                    <li key={itemList}>{itemList}</li>
                   ))}
                 </ul>
               )}

@@ -42,7 +42,7 @@ export const Tokens = () => {
       <TokensStyles.Items ref={endBoxRef}>
         <TokensStyles.GradLine ref={boxRef}></TokensStyles.GradLine>
         {TokensConstants.TOKENS_ITEMS_LIST.map((item) => (
-          <TokensItem title={item.title} text={item.text} />
+          <TokensItem key={item.title} title={item.title} text={item.text} />
         ))}
       </TokensStyles.Items>
     </SectionWrapper>

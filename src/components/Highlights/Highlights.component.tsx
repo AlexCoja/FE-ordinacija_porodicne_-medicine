@@ -45,6 +45,7 @@ export const Highlights = () => {
         <HighlightsStyle.Items>
           {HighlightsItems.map((item) => (
             <HighlightItem
+              key={item.title}
               title={item.title}
               iconURL={item.iconURL}
             ></HighlightItem>

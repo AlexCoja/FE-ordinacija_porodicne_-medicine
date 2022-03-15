@@ -12,7 +12,7 @@ export const FooterSocial = () => {
       </Heading>
       <FooterSocialStyles.LinkList>
         {FOOTER_SOCIAL_LINKLIST.map((link) => (
-          <Link href={link.path}>
+          <Link key={link.name} href={link.path}>
             <a target="_blank"> {link.name}</a>
           </Link>
         ))}

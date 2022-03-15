@@ -8,7 +8,7 @@ export const HeaderNav = () => {
   return (
     <HeaderNavStyles.Ul>
       {HEADER_NAV_LINKS.map((link) => (
-        <Link href={link.path}>
+        <Link key={link.name} href={link.path}>
           <a
             className={router.pathname === link.path ? 'active' : ''}
             target={link.newTab ? '_blank' : '_self'}

@@ -11,6 +11,8 @@ import { HeaderProps } from './Header.types';
 export const Header = ({ isThere }: HeaderProps) => {
   const [showMenu, setShowMenu] = useState(false);
   const nextApp = document.querySelector('#__next');
+  let wp =
+    'https://dexstar.io/wp-content/uploads/2021/09/Dexstar-Whitepaper-FINAL-2.pdf';
   useEffect(() => {});
 
   const showMenuHandler = function () {

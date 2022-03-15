@@ -27,6 +27,7 @@ export const OurTeam = () => {
         <OurTeamStyles.ListingInner>
           {TeamMembersConstants.TEAM_MEMBERS.map((member) => (
             <TeamMembersItem
+              key={member.name}
               name={member.name}
               title={member.title}
               desc={member.desc}

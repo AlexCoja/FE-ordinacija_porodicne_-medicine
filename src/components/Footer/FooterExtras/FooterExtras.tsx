@@ -12,7 +12,7 @@ export const FooterExtras = () => {
       </Heading>
       <FooterExtrasStyles.LinkList>
         {FOOTER_EXTRAS_LINKLIST.map((link) => (
-          <Link href={link.path}>
+          <Link key={link.name} href={link.path}>
             <a> {link.name}</a>
           </Link>
         ))}

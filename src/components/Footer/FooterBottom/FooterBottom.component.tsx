@@ -12,7 +12,7 @@ export const FooterBottom = () => {
       </Paragraph>
       <FooterBottomStyles.LinkList>
         {FOOTER_BOTTOM_LINKLIST.map((link) => (
-          <Link href={link.path}>
+          <Link key={link.name} href={link.path}>
             <a> {link.name}</a>
           </Link>
         ))}

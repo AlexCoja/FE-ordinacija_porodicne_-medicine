@@ -1,8 +1,10 @@
-// import whitepaper from '@/public/static/dexstar-whitepaper-lite.pdf';
+// import whitepaper2 from '@/public/static/dexstar-whitepaper-lite.pdf';
+import pdf from '@/assets/files/dexstar-whitepaper-lite.pdf';
+import pdf2 from '@/public/static/dexstar-whitepaper-lite.pdf';
 export const FOOTER_EXTRAS_LINKLIST = [
   {
     name: 'Whitepaper',
-    path: '/public/dexstar-whitepaper-lite.pdf'
+    path: pdf
   },
 
   {

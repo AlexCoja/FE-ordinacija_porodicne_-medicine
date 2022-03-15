@@ -19,6 +19,7 @@ export const TeamMembers = () => {
         <TeamMembersStyles.Items>
           {TeamMembersConstants.TEAM_MEMBERS.slice(0, 4).map((member) => (
             <TeamMembersItem
+              key={member.name}
               name={member.name}
               title={member.title}
               desc={member.desc}
