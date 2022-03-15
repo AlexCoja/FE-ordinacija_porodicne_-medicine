@@ -11,10 +11,6 @@ import { HeaderProps } from './Header.types';
 export const Header = ({ isThere }: HeaderProps) => {
   const [showMenu, setShowMenu] = useState(false);
   const nextApp = document.querySelector('#__next');
-  let wp =
-    'https://dexstar.io/wp-content/uploads/2021/09/Dexstar-Whitepaper-FINAL-2.pdf';
-  useEffect(() => {});
-
   const showMenuHandler = function () {
     if (!showMenu) {
       setShowMenu(true);
@@ -24,15 +20,17 @@ export const Header = ({ isThere }: HeaderProps) => {
       nextApp.style.overflow = 'auto';
     }
   };
+  useEffect(() => {
+    // setShowMenu(false);
+  });
 
   return (
-    // <SectionWrapper style={{ borderBottom: '1px solid var(--primary9);' }}>
     <SectionWrapper style={{ borderBottom: '1px solid var(--primary9)' }}>
       <HeaderStyles.Wrapper>
         <HeaderStyles.Logo href="/">
-          <img src={logoPrimary} alt="" />
+          <img src={logoPrimary} />
         </HeaderStyles.Logo>
-        <HeaderStyles.Nav isThere={showMenu}>
+        <HeaderStyles.Nav showMenuFunction={showMenuHandler} isOpen={showMenu}>
           <HeaderNav></HeaderNav>
           <HeaderAcc></HeaderAcc>
           <HeaderStyles.menuSvgWrap>

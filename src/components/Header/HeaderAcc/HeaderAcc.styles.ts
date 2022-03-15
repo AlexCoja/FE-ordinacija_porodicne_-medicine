@@ -9,22 +9,18 @@ const Wrapper = styled.div`
   }
 `;
 
-const SignIn = styled.a`
-  color: var(--primary1);
-  border: 1px solid var(--primary1);
-  font-size: 16px;
-  font-weight: 700;
-  padding: 8px 24px;
-  cursor: pointer;
-  font-weight: 600;
-`;
-
-const SignUp = styled.a`
+const SignBtn = styled.a`
   color: var(--primary1);
   font-size: 16px;
   font-weight: 700;
-  margin-right: 16px;
   cursor: pointer;
   font-weight: 600;
+  &:not(:last-child) {
+    margin-right: 16px;
+  }
+  &:nth-child(2) {
+    border: 1px solid var(--primary1);
+    padding: 8px 24px;
+  }
 `;
-export const HeaderAccStyles = { SignIn, SignUp, Wrapper };
+export const HeaderAccStyles = { SignBtn, Wrapper };

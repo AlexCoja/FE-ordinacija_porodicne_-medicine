@@ -5,30 +5,8 @@ import { HighlightItem } from './HighlightItem/HighlightItem.component';
 import HighlightsConstants from './Highlights.constants';
 import { Heading } from '../UI/Heading';
 import { Paragraph } from '../UI/Paragraph';
-import icon1 from '@/public/static/images/highlights-icons/icon-1.svg';
-import icon2 from '@/public/static/images/highlights-icons/icon-2.svg';
-import icon3 from '@/public/static/images/highlights-icons/icon-3.svg';
-import icon4 from '@/public/static/images/highlights-icons/icon-4.svg';
 
 export const Highlights = () => {
-  const HighlightsItems = [
-    {
-      title: `Sustainable DeFi`,
-      iconURL: icon1
-    },
-    {
-      title: `Price Stability`,
-      iconURL: icon2
-    },
-    {
-      title: `Real Yield Farming`,
-      iconURL: icon3
-    },
-    {
-      title: `Governance Driven`,
-      iconURL: icon4
-    }
-  ];
   return (
     <SectionWrapper verticalGap="xxl">
       <HighlightsStyle.Wrapper>
@@ -43,7 +21,7 @@ export const Highlights = () => {
         </HighlightsStyle.HeadingWrapper>
 
         <HighlightsStyle.Items>
-          {HighlightsItems.map((item) => (
+          {HighlightsConstants.HIGHLIGHTS_ITEMS.map((item) => (
             <HighlightItem
               key={item.title}
               title={item.title}

@@ -29,6 +29,7 @@ const Visual = styled.div`
   position: relative;
   background: rgb(223, 18, 71);
   overflow: hidden;
+
   background: linear-gradient(
     260deg,
     rgba(223, 18, 71, 0.16) 0%,
@@ -40,6 +41,7 @@ const Visual = styled.div`
     height: 85%;
     bottom: 0;
     position: absolute;
+    min-width: 150%;
     transform-origin: bottom;
   }
   @media (orientation: portrait) {

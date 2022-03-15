@@ -22,3 +22,5 @@ export const FOOTER_SOCIAL_LINKLIST = [
     path: 'https://www.pinterest.com/DexStarDeFi/'
   }
 ];
+
+export const FOOTER_SOCIAL_TITLE = 'Join the community';

@@ -8,3 +8,4 @@ export const FOOTER_BOTTOM_LINKLIST = [
     path: '/privacy-policy'
   }
 ];
+export const FOOTER_CREDITS = '© Dexstar 2022 | All right reserved';

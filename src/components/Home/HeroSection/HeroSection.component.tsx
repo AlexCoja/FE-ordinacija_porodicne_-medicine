@@ -53,7 +53,6 @@ export const HomeHeroSection = () => {
         <HeroSectionStyles.Visual>
           {/* <HeroSectionStyles.VisualImg layout="fill" src={heroVisual} /> */}
           <img ref={HeroImageVisualRef} src={waveGridImg} />
-          {/* <Image layout="fill" src={heroVisual} /> */}
         </HeroSectionStyles.Visual>
       </HeroSectionStyles.Wrapper>
     </SectionWrapper>

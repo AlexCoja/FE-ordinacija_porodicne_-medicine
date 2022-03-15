@@ -28,14 +28,15 @@ z-index: 9999;
 top: 0;
 opacity: 1;
 font-size:;
-opacity:  ${(props) => (props.isThere ? '1' : '0')};
-left:  ${(props) => (props.isThere ? '0%' : '100%')};
+opacity:  ${(props) => (props.isOpen ? '1' : '0')};
+left:  ${(props) => (props.isOpen ? '0%' : '100%')};
 padding: 24px;
 transition: all ease-out 0.35s;
 padding-top: calc(72px + 48px);
 display: flex;
 flex-direction: column;
 @media (min-width: 1100px) {
+  backdrop-filter: blur(0px);
   opacity: 1;
   position: relative;
   top: unset;
