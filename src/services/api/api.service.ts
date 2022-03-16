@@ -18,10 +18,6 @@ export class APIService {
   };
 
   public static registration = async (RegisterData: RegisterDataParams) => {
-    console.log(
-      '🚀 ~ file: api.service.ts ~ line 21 ~ APIService ~ registration= ~ RegisterData',
-      RegisterData
-    );
 
     const requestOptions = {
       method: 'POST',

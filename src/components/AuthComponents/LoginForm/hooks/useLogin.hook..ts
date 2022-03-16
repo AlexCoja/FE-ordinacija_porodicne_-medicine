@@ -55,7 +55,7 @@ export const useLogin = () => {
 
         setLoading(false);
       } catch (e: any) {
-        if (e.message !== 'HTTP_CALL_CANCELED_MESSAGE') {
+        if (e.message !== 'Login process failed') {
           setError(e);
           setLoading(false);
         }

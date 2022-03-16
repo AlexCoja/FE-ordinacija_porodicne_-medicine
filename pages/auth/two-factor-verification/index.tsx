@@ -1,10 +1,10 @@
-import type { ReactElement } from 'react';
+import { ReactElement, useEffect } from 'react';
 import { useState, forwardRef, Ref } from 'react';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
 import Head from 'next/head';
 
-import { Slide } from '@mui/material';
+import { CircularProgress, Slide } from '@mui/material';
 
 // Components //
 import BaseLayout from 'src/layouts/BaseLayout';
@@ -13,8 +13,11 @@ import { Guest } from '@/components/ThemeComponents/Guest';
 
 // Constants //
 import {
+  CODE_FIELD_REQUIRED_MESSAGE,
+  CODE_PLACEHOLDER,
   DIALOG_BUTTON_TEXT,
   DIALOG_MAIN_TITLE,
+  DIALOG_SUBTITLE,
   HEADER_TITLE,
   MAIN_TITLE,
   RECOVERY_BUTTON_PLACEHOLDER,
@@ -23,12 +26,14 @@ import {
 
 // Utility //
 import { useRefMounted } from 'src/hooks/useRefMounted';
+import { useTwoFactorValidation } from './hooks';
 
 // Styles //
-import RecoverPasswordStyles, {
+import TwoFactorVerificationStyles, {
   ButtonStyleOverride,
   DialogButtonStyleOverride,
   DialogMainTitleStyleOverride,
+  DialogSubtitleStyleOverride,
   DialogWrapperStyleOverride,
   FormWrapperStyleOverride,
   MainTitleStyleOverride,
@@ -42,43 +47,62 @@ const Transition = forwardRef(function Transition(
   return <Slide direction="down" ref={ref} {...props} />;
 });
 
-function RecoverPassword() {
+function TwoFactorVerification() {
   const isMountedRef = useRefMounted();
+  const [getQRCode, { data: qrCodeData }] = useTwoFactorValidation();
 
   const [openDialog, setOpenDialog] = useState(false);
+  const [isSubmited, setIsSubmited] = useState(false);
+  const [qrCodeBase64, setQrCodeBase64] = useState('');
 
   const handleOpenDialog = () => {
     setOpenDialog(true);
   };
 
   const handleCloseDialog = () => {
-    // setOpenDialog(false);
+    setIsSubmited(true);
   };
+
+  useEffect(() => {
+    getQRCode();
+  }, []);
+
+  useEffect(() => {
+    if (qrCodeData) {
+      setQrCodeBase64(qrCodeData);
+    }
+  }, [qrCodeData]);
 
   return (
     <>
       <Head>
         <title>{HEADER_TITLE}</title>
       </Head>
-      <RecoverPasswordStyles.MainContent>
-        <RecoverPasswordStyles.MainWrapper maxWidth="sm">
-          <RecoverPasswordStyles.FormWrapper sx={FormWrapperStyleOverride}>
-            <RecoverPasswordStyles.MainTitleWrapper textAlign={'center'}>
-              <RecoverPasswordStyles.MainTitle
+      <TwoFactorVerificationStyles.MainContent>
+        <TwoFactorVerificationStyles.MainWrapper maxWidth="sm">
+          <TwoFactorVerificationStyles.FormWrapper
+            sx={FormWrapperStyleOverride}
+          >
+            <TwoFactorVerificationStyles.MainTitleWrapper textAlign={'center'}>
+              <TwoFactorVerificationStyles.MainTitle
                 variant="h2"
                 sx={MainTitleStyleOverride}
               >
                 {MAIN_TITLE}
-              </RecoverPasswordStyles.MainTitle>
-              <RecoverPasswordStyles.Subtitle
-                variant="h5"
+              </TwoFactorVerificationStyles.MainTitle>
+              <TwoFactorVerificationStyles.Subtitle
+                variant="h4"
                 color="text.secondary"
                 fontWeight="normal"
                 sx={SubtitleStyleOverride}
               >
                 {SUBTITLE}
-              </RecoverPasswordStyles.Subtitle>
-            </RecoverPasswordStyles.MainTitleWrapper>
+              </TwoFactorVerificationStyles.Subtitle>
+            </TwoFactorVerificationStyles.MainTitleWrapper>
+            <TwoFactorVerificationStyles.QRCode
+              sx={{ mx: 15 }}
+              src={`data:image/jpeg;base64,${qrCodeBase64}`}
+            />
 
             <Formik
               initialValues={{
@@ -108,7 +132,7 @@ function RecoverPassword() {
             >
               {({ handleSubmit }) => (
                 <form noValidate onSubmit={handleSubmit}>
-                  <RecoverPasswordStyles.RecoveryButton
+                  <TwoFactorVerificationStyles.RecoveryButton
                     sx={ButtonStyleOverride}
                     color="primary"
                     onClick={handleOpenDialog}
@@ -118,15 +142,15 @@ function RecoverPassword() {
                     variant="contained"
                   >
                     {RECOVERY_BUTTON_PLACEHOLDER}
-                  </RecoverPasswordStyles.RecoveryButton>
+                  </TwoFactorVerificationStyles.RecoveryButton>
                 </form>
               )}
             </Formik>
-          </RecoverPasswordStyles.FormWrapper>
-        </RecoverPasswordStyles.MainWrapper>
-      </RecoverPasswordStyles.MainContent>
+          </TwoFactorVerificationStyles.FormWrapper>
+        </TwoFactorVerificationStyles.MainWrapper>
+      </TwoFactorVerificationStyles.MainContent>
 
-      <RecoverPasswordStyles.DialogWrapper
+      <TwoFactorVerificationStyles.DialogWrapper
         open={openDialog}
         maxWidth="sm"
         fullWidth
@@ -134,23 +158,30 @@ function RecoverPassword() {
         keepMounted
         onClose={handleCloseDialog}
       >
-        <RecoverPasswordStyles.DialogInnerWrapper
+        <TwoFactorVerificationStyles.DialogInnerWrapper
           sx={DialogWrapperStyleOverride}
         >
-          <RecoverPasswordStyles.DialogMainTitle
-            align="center"
+          <TwoFactorVerificationStyles.DialogMainTitle
             sx={DialogMainTitleStyleOverride}
-            variant="h3"
+            variant="h2"
           >
             {DIALOG_MAIN_TITLE}
-          </RecoverPasswordStyles.DialogMainTitle>
+          </TwoFactorVerificationStyles.DialogMainTitle>
+          <TwoFactorVerificationStyles.DialogSubtitle
+            variant="h4"
+            color="text.secondary"
+            fontWeight="normal"
+            sx={DialogSubtitleStyleOverride}
+          >
+            {DIALOG_SUBTITLE}
+          </TwoFactorVerificationStyles.DialogSubtitle>
           <Formik
             initialValues={{
               code: '',
               submit: null
             }}
             validationSchema={Yup.object().shape({
-              code: Yup.string().max(7).required("requiredText")
+              code: Yup.string().max(7).required(CODE_FIELD_REQUIRED_MESSAGE)
             })}
             onSubmit={async (
               _values,
@@ -183,11 +214,11 @@ function RecoverPassword() {
               values
             }) => (
               <form noValidate onSubmit={handleSubmit}>
-                <RecoverPasswordStyles.EmailInput
+                <TwoFactorVerificationStyles.CodeInput
                   error={Boolean(touched.code && errors.code)}
                   fullWidth
                   helperText={touched.code && errors.code}
-                  label={'code'}
+                  label={CODE_PLACEHOLDER}
                   margin="normal"
                   name="code"
                   onBlur={handleBlur}
@@ -196,8 +227,11 @@ function RecoverPassword() {
                   value={values.code}
                   variant="outlined"
                 />
-                <RecoverPasswordStyles.DialogButton
+                <TwoFactorVerificationStyles.DialogButton
                   fullWidth
+                  startIcon={
+                    isSubmited ? <CircularProgress size="1rem" /> : null
+                  }
                   size="large"
                   variant="contained"
                   type="submit"
@@ -205,20 +239,20 @@ function RecoverPassword() {
                   sx={DialogButtonStyleOverride}
                 >
                   {DIALOG_BUTTON_TEXT}
-                </RecoverPasswordStyles.DialogButton>
+                </TwoFactorVerificationStyles.DialogButton>
               </form>
             )}
           </Formik>
-        </RecoverPasswordStyles.DialogInnerWrapper>
-      </RecoverPasswordStyles.DialogWrapper>
+        </TwoFactorVerificationStyles.DialogInnerWrapper>
+      </TwoFactorVerificationStyles.DialogWrapper>
     </>
   );
 }
 
-RecoverPassword.getLayout = (page) => (
+TwoFactorVerification.getLayout = (page) => (
   <Guest>
     <BaseLayout>{page}</BaseLayout>
   </Guest>
 );
 
-export default RecoverPassword;
+export default TwoFactorVerification;
