@@ -18,6 +18,7 @@ import { useRefMounted } from 'src/hooks/useRefMounted';
 import {
   AdminDashboardRoute,
   RecoverPasswordRoute,
+  TwoFactorValidationRoute,
   UserDashboardRoute
 } from '@/common/routes';
 
@@ -86,8 +87,8 @@ export const LoginForm = (props) => {
 
   useEffect(() => {
     if (loginData) {
-      if (loginData.twoFactorAuth === 'True') {
-        //TODO: Handle 2FV
+      if (loginData.twoFactorAuth === 'True') { //TODO: revert to be equal to true
+        router.push(TwoFactorValidationRoute);
       } else {
         if (loginData.role === 'Admin') {
           router.push(AdminDashboardRoute);
@@ -167,9 +168,7 @@ export const LoginForm = (props) => {
 
       <LoginFormStyles.SubmitButton
         sx={SubmitButtonStyleOverride}
-        startIcon={
-          isSubmited ? <CircularProgress size="1rem" /> : null
-        }
+        startIcon={isSubmited ? <CircularProgress size="1rem" /> : null}
         disabled={formik.isSubmitting}
         type="submit"
         fullWidth

@@ -5,7 +5,8 @@ export const API_URL = {
   register: 'api/User/Register',
   recoverPassword: '',
   changePassword: '',
-  getQRCode: 'api/User/GenerateTotpQrCodeForUser'
+  getQRCode: 'api/User/GenerateTotpQrCodeForUser',
+  verifyQRCode: 'api/User/VerifyTotpCode'
 };
 
 export const BASE_URL = ENV.NEXT_PUBLIC_BASE_URL;

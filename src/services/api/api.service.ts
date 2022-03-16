@@ -5,6 +5,7 @@ import { LoginDataParams, RegisterDataParams } from './api.types';
 import { API_URL, BASE_URL } from './api.constants';
 
 export class APIService {
+  // Authorization services //
   public static login = async (LoginData: LoginDataParams) => {
     const requestOptions = {
       method: 'POST',
@@ -18,7 +19,6 @@ export class APIService {
   };
 
   public static registration = async (RegisterData: RegisterDataParams) => {
-
     const requestOptions = {
       method: 'POST',
       headers: {
@@ -60,6 +60,36 @@ export class APIService {
       requestOptions
     );
 
+    return await response.json();
+  };
+
+  public static getQrCode = async (jwtToken: string) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${jwtToken}`
+      }
+    };
+
+    const response = await fetch(BASE_URL + API_URL.getQRCode, requestOptions);
+    return await response.json();
+  };
+
+  public static verifyQRCode = async (jwtToken: string, code: string) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${jwtToken}`
+      },
+      body: JSON.stringify({ code: code })
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.verifyQRCode,
+      requestOptions
+    );
     return await response.json();
   };
 }

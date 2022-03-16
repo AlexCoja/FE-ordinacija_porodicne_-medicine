@@ -1,5 +1,4 @@
 import { useCallback } from 'react';
-import jwt_decode from 'jwt-decode';
 
 // Hooks //
 import { useApi } from '@/hooks/useApi';
@@ -9,53 +8,69 @@ import { useAuth } from '@/hooks/useAuth';
 import { APIService } from 'src/services/api';
 
 // Types //
-import { LoginResponseData, LoginDataParams } from '@/services/api/api.types';
+import { QRCodeResponse } from '@/services/api/api.types';
 
 export const useTwoFactorValidation = () => {
   const { login } = useAuth() as any;
 
   const { data, setData, loading, setLoading, error, setError } =
-    useApi<LoginResponseData>();
+    useApi<QRCodeResponse>();
 
-  const getQRCode = useCallback(
-    async (QECodeData: LoginDataParams) => {
+  const jwtToken = sessionStorage.getItem('accessToken');
+
+  const getQRCode = useCallback(async () => {
+    setLoading(true);
+
+    try {
+      const result = await APIService.getQrCode(jwtToken);
+      console.log(
+        '🚀 ~ file: useTwoFactorVerification.hook.ts ~ line 21 ~ getQRCode ~ result',
+        result
+      );
+      if (result) {
+        // return data object as state for usage in parent component
+        setData(result.base64Image);
+      } else {
+        setData(undefined);
+      }
+
+      setLoading(false);
+    } catch (e: any) {
+      if (e.message !== 'QR code base64 process failed') {
+        setError(e);
+        setLoading(false);
+      }
+    }
+  }, [setError, setLoading, setData]);
+
+  const verifyQRcode = useCallback(
+    async (code: string) => {
       setLoading(true);
 
       try {
-        const result = await APIService.login(LoginData);
-        if (result.accessToken) {
-          const userInfo: LoginResponseData = jwt_decode(result.accessToken);
+        const result = await APIService.verifyQRCode(jwtToken, code);
+        console.log(
+          '🚀 ~ file: useTwoFactorVerification.hook.ts ~ line 52 ~ result',
+          result
+        );
 
-          //TODO: Error handling. When BE returns error just write to user message that sign in atempt is invalid.
+        if (result) {
+          // Authorize user in system //
+          localStorage.setItem('accessToken', jwtToken);
+          login();
 
-          // if (
-          //   !loginResponseData ||
-          //   loginResponseData.password !== LoginData.password //&& !loginResponseData.isVerified
-          // ) {
-          //   //TODO: Add isVerified to avoid enterence before confrming registration
-          //   setError(
-          //     new Error('Email and password combination does not match')
-          //   );
-          //   return;
-          // }
-
-          // store JWT in LocalStorage
-          localStorage.setItem('accessToken', result.accessToken);
-
-          // store in redux login result object (for deep user role usage)
-          if (userInfo.twoFactorAuth === 'False') {
-            login();
-          }
+          // Remove from session storage unnecessary token
+          sessionStorage.removeItem('accessToken');
 
           // return data object as state for usage in parent component
-          setData(userInfo);
+          setData(result.validationResponse);
         } else {
           setData(undefined);
         }
 
         setLoading(false);
       } catch (e: any) {
-        if (e.message !== 'Login process failed') {
+        if (e.message !== 'QR code valdation failed') {
           setError(e);
           setLoading(false);
         }
@@ -64,5 +79,5 @@ export const useTwoFactorValidation = () => {
     [setError, setLoading, setData]
   );
 
-  return [getQRCode, { data, loading, error }] as const;
+  return [getQRCode, verifyQRcode, { data, loading, error }] as const;
 };

@@ -35,3 +35,22 @@ export type RecoverPasswordResponse = {
 export type ChangePasswordResponse = {
   userId: string;
 };
+
+// QR Code Section //
+export type QRCodeResponse = {
+  base64Image?: string;
+  validationResponse?: string;
+};
+
+// user info //
+export type CurrentUser = {
+  id: string;
+  role: string;
+  twoFactorAuth: string;
+  email: string;
+  state: string;
+  tokenDateIssued: string;
+  exp?: number;
+  iat?: number;
+  nbf?: number;
+};

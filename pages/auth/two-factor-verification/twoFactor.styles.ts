@@ -139,3 +139,7 @@ export const DialogWrapperStyleOverride = {
 export const DialogMainTitleStyleOverride = {
   py: 2
 };
+
+export const QRCodeStyleOverride = {
+  mx: 15
+};

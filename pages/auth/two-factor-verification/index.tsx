@@ -26,6 +26,7 @@ import {
 
 // Utility //
 import { useRefMounted } from 'src/hooks/useRefMounted';
+import { useSnackbar } from 'notistack';
 import { useTwoFactorValidation } from './hooks';
 
 // Styles //
@@ -37,6 +38,7 @@ import TwoFactorVerificationStyles, {
   DialogWrapperStyleOverride,
   FormWrapperStyleOverride,
   MainTitleStyleOverride,
+  QRCodeStyleOverride,
   SubtitleStyleOverride
 } from './twoFactor.styles';
 
@@ -49,7 +51,10 @@ const Transition = forwardRef(function Transition(
 
 function TwoFactorVerification() {
   const isMountedRef = useRefMounted();
-  const [getQRCode, { data: qrCodeData }] = useTwoFactorValidation();
+  const { enqueueSnackbar } = useSnackbar();
+
+  const [getQRCode, verifyQRcode, { data: qrCodeData }] =
+    useTwoFactorValidation();
 
   const [openDialog, setOpenDialog] = useState(false);
   const [isSubmited, setIsSubmited] = useState(false);
@@ -69,7 +74,19 @@ function TwoFactorVerification() {
 
   useEffect(() => {
     if (qrCodeData) {
-      setQrCodeBase64(qrCodeData);
+      setQrCodeBase64(qrCodeData.base64Image);
+
+      if (qrCodeData.validationResponse) {
+        enqueueSnackbar('Your token expired. Please eneter new one.', {
+          variant: 'warning',
+          anchorOrigin: {
+            vertical: 'top',
+            horizontal: 'right'
+          },
+          autoHideDuration: 2000,
+          TransitionComponent: Slide
+        });
+      }
     }
   }, [qrCodeData]);
 
@@ -100,7 +117,7 @@ function TwoFactorVerification() {
               </TwoFactorVerificationStyles.Subtitle>
             </TwoFactorVerificationStyles.MainTitleWrapper>
             <TwoFactorVerificationStyles.QRCode
-              sx={{ mx: 15 }}
+              sx={QRCodeStyleOverride}
               src={`data:image/jpeg;base64,${qrCodeBase64}`}
             />
 
@@ -114,8 +131,6 @@ function TwoFactorVerification() {
               ) => {
                 try {
                   setSubmitting(true);
-                  // recoverPassword(_values.email);
-
                   if (isMountedRef()) {
                     setStatus({ success: true });
                     setSubmitting(false);
@@ -189,7 +204,7 @@ function TwoFactorVerification() {
             ) => {
               try {
                 setSubmitting(true);
-                // recoverPassword(_values.email);
+                verifyQRcode(_values.code);
 
                 if (isMountedRef()) {
                   setStatus({ success: true });

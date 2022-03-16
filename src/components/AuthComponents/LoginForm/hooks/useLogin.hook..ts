@@ -12,7 +12,7 @@ import { APIService } from 'src/services/api';
 import { LoginResponseData, LoginDataParams } from '@/services/api/api.types';
 
 export const useLogin = () => {
-  const { login } = useAuth() as any;
+  const { login, initialize } = useAuth() as any;
 
   const { data, setData, loading, setLoading, error, setError } =
     useApi<LoginResponseData>();
@@ -39,12 +39,13 @@ export const useLogin = () => {
           //   return;
           // }
 
-          // store JWT in LocalStorage
-          localStorage.setItem('accessToken', result.accessToken);
-
-          // store in redux login result object (for deep user role usage)
-          if (userInfo.twoFactorAuth === 'False') {
+          // Authorize user in system
+          if (userInfo.twoFactorAuth === 'False') { //TODO: Revert to be equal to false
+            // store JWT in LocalStorage
+            localStorage.setItem('accessToken', result.accessToken);
             login();
+          } else {
+            sessionStorage.setItem('accessToken', result.accessToken);
           }
 
           // return data object as state for usage in parent component
