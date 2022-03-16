@@ -63,7 +63,7 @@ function RecoverPassword() {
       <RecoverPasswordStyles.MainContent>
         <RecoverPasswordStyles.MainWrapper maxWidth="sm">
           <RecoverPasswordStyles.FormWrapper sx={FormWrapperStyleOverride}>
-            <RecoverPasswordStyles.MainTitleWrapper>
+            <RecoverPasswordStyles.MainTitleWrapper textAlign={'center'}>
               <RecoverPasswordStyles.MainTitle
                 variant="h2"
                 sx={MainTitleStyleOverride}
@@ -146,11 +146,11 @@ function RecoverPassword() {
           </RecoverPasswordStyles.DialogMainTitle>
           <Formik
             initialValues={{
-              qrCode: '',
+              code: '',
               submit: null
             }}
             validationSchema={Yup.object().shape({
-              qrCode: Yup.number().max(7).required("requiredText")
+              code: Yup.string().max(7).required("requiredText")
             })}
             onSubmit={async (
               _values,
@@ -184,16 +184,16 @@ function RecoverPassword() {
             }) => (
               <form noValidate onSubmit={handleSubmit}>
                 <RecoverPasswordStyles.EmailInput
-                  error={Boolean(touched.qrCode && errors.qrCode)}
+                  error={Boolean(touched.code && errors.code)}
                   fullWidth
-                  helperText={touched.qrCode && errors.qrCode}
-                  label={'qr code'}
+                  helperText={touched.code && errors.code}
+                  label={'code'}
                   margin="normal"
-                  name="qrCode"
+                  name="code"
                   onBlur={handleBlur}
                   onChange={handleChange}
                   type="text"
-                  value={values.qrCode}
+                  value={values.code}
                   variant="outlined"
                 />
                 <RecoverPasswordStyles.DialogButton

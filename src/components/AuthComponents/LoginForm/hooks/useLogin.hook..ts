@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import jwt_decode from 'jwt-decode';
 
 // Hooks //
 import { useApi } from '@/hooks/useApi';
@@ -6,7 +7,6 @@ import { useAuth } from '@/hooks/useAuth';
 
 /* Services */
 import { APIService } from 'src/services/api';
-import { decode } from '@/utils/jwt';
 
 // Types //
 import { LoginResponseData, LoginDataParams } from '@/services/api/api.types';
@@ -23,33 +23,32 @@ export const useLogin = () => {
 
       try {
         const result = await APIService.login(LoginData);
-        if (result) {
-          // create JWT token and store in local storage
-          // const accessToken = sign(result, JWT_SECRET, {
-          //   expiresIn: JWT_EXPIRES_IN
-          // });
+        if (result.accessToken) {
+          const userInfo: LoginResponseData = jwt_decode(result.accessToken);
 
-          const loginResponseData = decode(result.token) as any;
+          //TODO: Error handling. When BE returns error just write to user message that sign in atempt is invalid.
 
-          if (
-            !loginResponseData ||
-            loginResponseData.password !== LoginData.password //&& !loginResponseData.isVerified
-          ) {
-            //TODO: Add isVerified to avoid enterence before confrming registration
-            setError(
-              new Error('Email and password combination does not match')
-            );
-            return;
-          }
+          // if (
+          //   !loginResponseData ||
+          //   loginResponseData.password !== LoginData.password //&& !loginResponseData.isVerified
+          // ) {
+          //   //TODO: Add isVerified to avoid enterence before confrming registration
+          //   setError(
+          //     new Error('Email and password combination does not match')
+          //   );
+          //   return;
+          // }
 
           // store JWT in LocalStorage
-          localStorage.setItem('accessToken', result.token);
+          localStorage.setItem('accessToken', result.accessToken);
 
           // store in redux login result object (for deep user role usage)
-          login(loginResponseData); 
+          if (userInfo.twoFactorAuth === 'False') {
+            login();
+          }
 
           // return data object as state for usage in parent component
-          setData(loginResponseData);
+          setData(userInfo);
         } else {
           setData(undefined);
         }

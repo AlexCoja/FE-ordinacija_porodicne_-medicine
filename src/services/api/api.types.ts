@@ -1,8 +1,14 @@
 // Login //
 export type LoginResponseData = {
+  id: string;
   role: string;
-  is2FVEnabled: boolean;
-  //TODO: Define when response come
+  twoFactorAuth: string;
+  email: string;
+  state: string;
+  tokenDateIssued: string;
+  exp?: number;
+  iat?: number;
+  nbf?: number;
 };
 
 export type LoginDataParams = {

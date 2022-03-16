@@ -1,11 +1,26 @@
+import { useEffect } from 'react';
+import jwtDecode from 'jwt-decode';
+
+import router from 'next/router';
 import Head from 'next/head';
 
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import AdminDashboardContent from '@/content/DashboardPages/adminDashboard';
+import { AccessTokenData } from '@/common/types';
 
 function AdminDashboard() {
+  useEffect(() => {
+    const accessToken = window.localStorage.getItem('accessToken');
+    const currentUser: AccessTokenData = jwtDecode(accessToken);
+    if (accessToken) {
+      if (currentUser.role !== 'Admin') {
+        router.push('/404')
+      }
+    }
+  }, []);
+
   return (
     <>
       <Head>

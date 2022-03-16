@@ -101,20 +101,20 @@ class AuthApi {
           return;
         }
 
-        resolve({
-          id: user.id,
-          avatar: user.avatar,
-          jobtitle: user.jobtitle,
-          email: user.email,
-          name: user.name,
-          location: user.location,
-          username: user.username,
-          role: user.role,
-          posts: user.posts,
-          coverImg: user.coverImg,
-          followers: user.followers,
-          description: user.description
-        });
+        // resolve({
+        //   id: user.id,
+        //   avatar: user.avatar,
+        //   jobtitle: user.jobtitle,
+        //   email: user.email,
+        //   name: user.name,
+        //   location: user.location,
+        //   username: user.username,
+        //   role: user.role,
+        //   posts: user.posts,
+        //   coverImg: user.coverImg,
+        //   followers: user.followers,
+        //   description: user.description
+        // });
       } catch (err) {
         console.error(err);
         reject(new Error('Internal server error'));

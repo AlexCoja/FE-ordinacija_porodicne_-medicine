@@ -3,6 +3,8 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { useAuth } from 'src/hooks/useAuth';
+import jwt_decode from 'jwt-decode';
+import { CurrentUserData } from './guest.types';
 
 interface GuestProps {
   children: ReactNode;
@@ -20,7 +22,15 @@ export const Guest: FC<GuestProps> = (props) => {
     }
 
     if (auth.isAuthenticated) {
-      router.push('/dashboards/user'); //TODO: handle to process to admin or user depends of user role.
+      const accessToken = window.localStorage.getItem('accessToken');
+      if (accessToken) {
+        const currentUser: CurrentUserData = jwt_decode(accessToken);
+        if (currentUser.role === 'Admin') {
+          router.push('/dashboards/admin');
+        } else {
+          router.push('/dashboards/user');
+        }
+      }
     } else {
       setVerified(true);
     }

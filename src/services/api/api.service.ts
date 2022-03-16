@@ -8,7 +8,7 @@ export class APIService {
   public static login = async (LoginData: LoginDataParams) => {
     const requestOptions = {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { Accept: '*/*', 'Content-Type': 'application/json' },
       body: JSON.stringify(LoginData)
     };
 
@@ -22,9 +22,13 @@ export class APIService {
       '🚀 ~ file: api.service.ts ~ line 21 ~ APIService ~ registration= ~ RegisterData',
       RegisterData
     );
+
     const requestOptions = {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*'
+      },
       body: JSON.stringify(RegisterData)
     };
 

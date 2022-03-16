@@ -22,7 +22,6 @@ export const useRegister = () => {
 
       try {
         const result = await APIService.registration(RegisterData);
-        console.log("🚀 ~ file: useRegister.hook.ts ~ line 26 ~ result", result)
         if (result) {
           setData(result);
         } else {

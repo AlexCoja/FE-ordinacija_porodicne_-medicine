@@ -1,10 +1,11 @@
 import ENV from '@/common/enviroment';
 
 export const API_URL = {
-  login: 'Auth/Login',
-  register: 'User/Register',
+  login: 'api/Auth/Login',
+  register: 'api/User/Register',
   recoverPassword: '',
-  changePassword: ''
+  changePassword: '',
+  getQRCode: 'api/User/GenerateTotpQrCodeForUser'
 };
 
 export const BASE_URL = ENV.NEXT_PUBLIC_BASE_URL;

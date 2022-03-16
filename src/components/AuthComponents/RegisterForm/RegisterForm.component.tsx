@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import * as Yup from 'yup';
 import { useRouter } from 'next/router';
 import { useFormik } from 'formik';
@@ -62,11 +63,6 @@ export const RegisterForm = (props) => {
 
         helpers.setSubmitting(true);
         await userRegistration(data);
-
-        if (registerData) {
-          helpers.setSubmitting(false);
-          router.push(RegisterVerificationRoute);
-        }
       } catch (err) {
         console.error(err);
 
@@ -78,6 +74,12 @@ export const RegisterForm = (props) => {
       }
     }
   });
+
+  useEffect(() => {
+    if (registerData) {
+      router.push(RegisterVerificationRoute);
+    }
+  }, [registerData]);
 
   return (
     <form noValidate onSubmit={formik.handleSubmit} {...props}>

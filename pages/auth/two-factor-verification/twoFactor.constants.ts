@@ -1,17 +1,15 @@
 export const HEADER_TITLE = 'Two Factor Verification | Dexstar';
-export const MAIN_TITLE = 'Recover Password';
+export const MAIN_TITLE = '2 factor verification';
 export const SUBTITLE =
-  'Enter the email used for registration to reset your password.';
+  'Please scan QR code with Google Authenticator and enter provided pin. ';
 
 export const EMAIL_FIELD_VALIDATION_MESSAGE =
   'The email provided should be a valid email address';
 
 export const EMAIL_FIELD_REQUIRED_MESSAGE = 'The email field is required';
 export const EMAIL_PLACEHOLDER = 'Email address';
-export const RECOVERY_BUTTON_PLACEHOLDER = 'Send me a new password';
+export const RECOVERY_BUTTON_PLACEHOLDER = 'I recieved pin';
 
-export const FOOTER_TEXT_1 = 'Want to try to sign in again?';
-export const FOOTER_TEXT_2 = 'Click here';
 
-export const DIALOG_MAIN_TITLE = 'Check your email for further instructions';
-export const DIALOG_BUTTON_TEXT = 'Continue to login';
+export const DIALOG_MAIN_TITLE = 'Confirm 2 factor verification';
+export const DIALOG_BUTTON_TEXT = 'Sign in';

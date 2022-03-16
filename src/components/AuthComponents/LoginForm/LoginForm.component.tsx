@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import { useRouter } from 'next/router';
 import { useFormik } from 'formik';
@@ -38,6 +39,7 @@ import {
 import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
 
 export const LoginForm = (props) => {
+  const [isSubmited, setIsSubmited] = useState(false);
   const [userLogin, { data: loginData }] = useLogin();
   const isMountedRef = useRefMounted();
   const router = useRouter();
@@ -66,18 +68,7 @@ export const LoginForm = (props) => {
 
         await userLogin(data);
 
-        if (loginData) {
-          if (loginData.is2FVEnabled) {
-            //TODO: Handle 2FV
-          } else {
-            if (loginData.role === 'Admin') {
-              router.push(AdminDashboardRoute);
-            } else {
-              router.push(UserDashboardRoute);
-            }
-          }
-        }
-
+        setIsSubmited(true);
         if (isMountedRef()) {
           const backTo = router.query.backTo as string;
           router.push(backTo);
@@ -92,6 +83,20 @@ export const LoginForm = (props) => {
       }
     }
   });
+
+  useEffect(() => {
+    if (loginData) {
+      if (loginData.twoFactorAuth === 'True') {
+        //TODO: Handle 2FV
+      } else {
+        if (loginData.role === 'Admin') {
+          router.push(AdminDashboardRoute);
+        } else {
+          router.push(UserDashboardRoute);
+        }
+      }
+    }
+  }, [loginData]);
 
   return (
     <form noValidate onSubmit={formik.handleSubmit} {...props}>
@@ -163,7 +168,7 @@ export const LoginForm = (props) => {
       <LoginFormStyles.SubmitButton
         sx={SubmitButtonStyleOverride}
         startIcon={
-          formik.isSubmitting ? <CircularProgress size="1rem" /> : null
+          isSubmited ? <CircularProgress size="1rem" /> : null
         }
         disabled={formik.isSubmitting}
         type="submit"
