@@ -5,6 +5,7 @@ import BaseLayout from 'src/layouts/BaseLayout';
 import { Guest } from '@/components/ThemeComponents/Guest';
 import { LoginForm } from '@/components/AuthComponents/LoginForm';
 import Link from '@/components/ThemeComponents/Link';
+import { Header } from '@/components/Header';
 
 // Routes //
 import { RegisterRoute } from '@/common/routes';
@@ -33,6 +34,7 @@ function LoginBasic() {
       </Head>
 
       <LoginStyles.MainContent>
+        <Header />
         <LoginStyles.TopWrapper>
           <LoginStyles.InnerWrapper maxWidth="sm">
             <LoginStyles.CardWrapper sx={CardWrapperStyleOverride}>

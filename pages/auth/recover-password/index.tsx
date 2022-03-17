@@ -11,6 +11,7 @@ import BaseLayout from 'src/layouts/BaseLayout';
 import { TransitionProps } from '@mui/material/transitions';
 import { Guest } from '@/components/ThemeComponents/Guest';
 import Link from '@/components/ThemeComponents/Link';
+import { Header } from '@/components/Header';
 
 // Constants //
 import {
@@ -73,6 +74,7 @@ function RecoverPassword() {
         <title>{HEADER_TITLE}</title>
       </Head>
       <RecoverPasswordStyles.MainContent>
+        <Header />
         <RecoverPasswordStyles.MainWrapper maxWidth="sm">
           <RecoverPasswordStyles.FormWrapper sx={FormWrapperStyleOverride}>
             <RecoverPasswordStyles.MainTitleWrapper>

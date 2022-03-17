@@ -14,7 +14,7 @@ const TopWrapper = styled(Box)(
       display: flex;
       width: 100%;
       flex: 1;
-      padding: 150px 20px 20px 20px;
+      padding: 125px 20px 20px 20px;
     `
 );
 
