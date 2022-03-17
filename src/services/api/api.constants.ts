@@ -1,4 +1,7 @@
-import ENV from '@/common/enviroment';
+import { env } from "process";
+
+env.NEXT_PUBLIC_BASE_URL = 'https://api.dev.dexstar.xyz/'
+
 
 export const API_URL = {
   login: 'api/Auth/Login',
@@ -10,4 +13,4 @@ export const API_URL = {
   enable2FV: ''
 };
 
-export const BASE_URL = ENV.NEXT_PUBLIC_BASE_URL;
+export const BASE_URL = env.NEXT_PUBLIC_BASE_URL;
