@@ -1,34 +1,50 @@
+import type { ReactElement } from 'react';
 import { useState, forwardRef, Ref } from 'react';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
-import {
-  Box,
-  Card,
-  TextField,
-  Typography,
-  Container,
-  Alert,
-  Slide,
-  Dialog,
-  Collapse,
-  Button,
-  Avatar,
-  IconButton,
-  styled
-} from '@mui/material';
 import Head from 'next/head';
-import type { ReactElement } from 'react';
+
+import { Slide } from '@mui/material';
+
+// Components //
 import BaseLayout from 'src/layouts/BaseLayout';
 import { TransitionProps } from '@mui/material/transitions';
-import { useRefMounted } from 'src/hooks/useRefMounted';
-import CloseIcon from '@mui/icons-material/Close';
 import { Guest } from '@/components/ThemeComponents/Guest';
 import Link from '@/components/ThemeComponents/Link';
-import { useRouter } from 'next/router';
 
-import { useTranslation } from 'react-i18next';
-import Logo from '@/components/ThemeComponents/LogoSign';
+// Constants //
+import {
+  DIALOG_BUTTON_TEXT,
+  DIALOG_MAIN_TITLE,
+  EMAIL_FIELD_REQUIRED_MESSAGE,
+  EMAIL_FIELD_VALIDATION_MESSAGE,
+  EMAIL_PLACEHOLDER,
+  FOOTER_TEXT_1,
+  FOOTER_TEXT_2,
+  HEADER_TITLE,
+  MAIN_TITLE,
+  RECOVERY_BUTTON_PLACEHOLDER,
+  SUBTITLE
+} from './recoverPassword.constants';
+
+// Assets //
 import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
+
+// Utility //
+import { useRefMounted } from 'src/hooks/useRefMounted';
+import { LoginRoute } from '@/common/routes';
+
+// Styles //
+import RecoverPasswordStyles, {
+  ButtonStyleOverride,
+  DialogButtonStyleOverride,
+  DialogMainTitleStyleOverride,
+  DialogWrapperStyleOverride,
+  FormWrapperStyleOverride,
+  MainTitleStyleOverride,
+  SubtitleStyleOverride
+} from './recoverPassword.styles';
+import { useRecoverPassword } from './hooks';
 
 const Transition = forwardRef(function Transition(
   props: TransitionProps & { children: ReactElement<any, any> },
@@ -37,50 +53,9 @@ const Transition = forwardRef(function Transition(
   return <Slide direction="down" ref={ref} {...props} />;
 });
 
-const MainContent = styled(Box)(
-  () => `
-    height: 100%;
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-`
-);
-
-const DialogWrapper = styled(Dialog)(
-  () => `
-      .MuiDialog-paper {
-        overflow: visible;
-      }
-`
-);
-
-const AvatarSuccess = styled(Avatar)(
-  ({ theme }) => `
-      background-color: ${theme.colors.success.main};
-      color: ${theme.palette.success.contrastText};
-      width: ${theme.spacing(12)};
-      height: ${theme.spacing(12)};
-      box-shadow: ${theme.colors.shadows.success};
-      top: -${theme.spacing(6)};
-      position: absolute;
-      left: 50%;
-      margin-left: -${theme.spacing(6)};
-
-      .MuiSvgIcon-root {
-        font-size: ${theme.typography.pxToRem(45)};
-      }
-`
-);
-
-function RecoverPasswordBasic() {
-  const { t }: { t: any } = useTranslation();
+function RecoverPassword() {
+  const [recoverPassword] = useRecoverPassword();
   const isMountedRef = useRefMounted();
-  const router = useRouter();
-  const { demo } = router.query;
-
-  const [openAlert, setOpenAlert] = useState(true);
 
   const [openDialog, setOpenDialog] = useState(false);
 
@@ -95,58 +70,47 @@ function RecoverPasswordBasic() {
   return (
     <>
       <Head>
-        <title>Recover Password</title>
+        <title>{HEADER_TITLE}</title>
       </Head>
-      <MainContent>
-        <Container maxWidth="sm">
-          <Logo />
-          <Card
-            sx={{
-              mt: 3,
-              p: 4
-            }}
-          >
-            <Box>
-              <Typography
+      <RecoverPasswordStyles.MainContent>
+        <RecoverPasswordStyles.MainWrapper maxWidth="sm">
+          <RecoverPasswordStyles.FormWrapper sx={FormWrapperStyleOverride}>
+            <RecoverPasswordStyles.MainTitleWrapper>
+              <RecoverPasswordStyles.MainTitle
                 variant="h2"
-                sx={{
-                  mb: 1
-                }}
+                sx={MainTitleStyleOverride}
               >
-                {t('Recover Password')}
-              </Typography>
-              <Typography
-                variant="h4"
+                {MAIN_TITLE}
+              </RecoverPasswordStyles.MainTitle>
+              <RecoverPasswordStyles.Subtitle
+                variant="h5"
                 color="text.secondary"
                 fontWeight="normal"
-                sx={{
-                  mb: 3
-                }}
+                sx={SubtitleStyleOverride}
               >
-                {t(
-                  'Enter the email used for registration to reset your password.'
-                )}
-              </Typography>
-            </Box>
+                {SUBTITLE}
+              </RecoverPasswordStyles.Subtitle>
+            </RecoverPasswordStyles.MainTitleWrapper>
 
             <Formik
               initialValues={{
-                email: 'demo@example.com',
+                email: '',
                 submit: null
               }}
               validationSchema={Yup.object().shape({
                 email: Yup.string()
-                  .email(
-                    t('The email provided should be a valid email address')
-                  )
+                  .email(EMAIL_FIELD_VALIDATION_MESSAGE)
                   .max(255)
-                  .required(t('The email field is required'))
+                  .required(EMAIL_FIELD_REQUIRED_MESSAGE)
               })}
               onSubmit={async (
                 _values,
                 { setErrors, setStatus, setSubmitting }
               ) => {
                 try {
+                  setSubmitting(true);
+                  recoverPassword(_values.email);
+
                   if (isMountedRef()) {
                     setStatus({ success: true });
                     setSubmitting(false);
@@ -170,11 +134,12 @@ function RecoverPasswordBasic() {
                 values
               }) => (
                 <form noValidate onSubmit={handleSubmit}>
-                  <TextField
+                  <RecoverPasswordStyles.EmailInput
                     error={Boolean(touched.email && errors.email)}
                     fullWidth
+                    autoFocus
                     helperText={touched.email && errors.email}
-                    label={t('Email address')}
+                    label={EMAIL_PLACEHOLDER}
                     margin="normal"
                     name="email"
                     onBlur={handleBlur}
@@ -184,10 +149,8 @@ function RecoverPasswordBasic() {
                     variant="outlined"
                   />
 
-                  <Button
-                    sx={{
-                      mt: 3
-                    }}
+                  <RecoverPasswordStyles.RecoveryButton
+                    sx={ButtonStyleOverride}
                     color="primary"
                     disabled={Boolean(touched.email && errors.email)}
                     onClick={handleOpenDialog}
@@ -196,33 +159,30 @@ function RecoverPasswordBasic() {
                     size="large"
                     variant="contained"
                   >
-                    {t('Send me a new password')}
-                  </Button>
+                    {RECOVERY_BUTTON_PLACEHOLDER}
+                  </RecoverPasswordStyles.RecoveryButton>
                 </form>
               )}
             </Formik>
-          </Card>
-          <Box mt={3} textAlign="right">
-            <Typography
+          </RecoverPasswordStyles.FormWrapper>
+          <RecoverPasswordStyles.FooterWrapper mt={3} textAlign="center">
+            <RecoverPasswordStyles.FooterText1
               component="span"
               variant="subtitle2"
-              color="text.primary"
-              fontWeight="bold"
+              color="text.secondary"
+              fontWeight="500"
+              mr={1}
             >
-              {t('Want to try to sign in again?')}
-            </Typography>{' '}
-            <Link
-              href={
-                demo ? `/auth/login/basic?demo=${demo}` : '/auth/login/basic'
-              }
-            >
-              <b>Click here</b>
-            </Link>
-          </Box>
-        </Container>
-      </MainContent>
+              {FOOTER_TEXT_1}
+            </RecoverPasswordStyles.FooterText1>
+            <RecoverPasswordStyles.FooterLink href={LoginRoute}>
+              <b>{FOOTER_TEXT_2}</b>
+            </RecoverPasswordStyles.FooterLink>
+          </RecoverPasswordStyles.FooterWrapper>
+        </RecoverPasswordStyles.MainWrapper>
+      </RecoverPasswordStyles.MainContent>
 
-      <DialogWrapper
+      <RecoverPasswordStyles.DialogWrapper
         open={openDialog}
         maxWidth="sm"
         fullWidth
@@ -230,70 +190,42 @@ function RecoverPasswordBasic() {
         keepMounted
         onClose={handleCloseDialog}
       >
-        <Box
-          sx={{
-            px: 4,
-            pb: 4,
-            pt: 10
-          }}
+        <RecoverPasswordStyles.DialogInnerWrapper
+          sx={DialogWrapperStyleOverride}
         >
-          <AvatarSuccess>
+          <RecoverPasswordStyles.AvatarSuccess>
             <CheckTwoToneIcon />
-          </AvatarSuccess>
+          </RecoverPasswordStyles.AvatarSuccess>
 
-          <Collapse in={openAlert}>
-            <Alert
-              action={
-                <IconButton
-                  aria-label="close"
-                  color="inherit"
-                  size="small"
-                  onClick={() => {
-                    setOpenAlert(false);
-                  }}
-                >
-                  <CloseIcon fontSize="inherit" />
-                </IconButton>
-              }
-              severity="info"
-            >
-              {t(
-                'The password reset instructions have been sent to your email'
-              )}
-            </Alert>
-          </Collapse>
-
-          <Typography
+          <RecoverPasswordStyles.DialogMainTitle
             align="center"
-            sx={{
-              py: 4,
-              px: 10
-            }}
+            sx={DialogMainTitleStyleOverride}
             variant="h3"
           >
-            {t('Check your email for further instructions')}
-          </Typography>
+            {DIALOG_MAIN_TITLE}
+          </RecoverPasswordStyles.DialogMainTitle>
 
-          <Button
+          <RecoverPasswordStyles.DialogButton
             fullWidth
             component={Link}
             size="large"
             variant="contained"
             onClick={handleCloseDialog}
-            href={demo ? `/auth/login/basic?demo=${demo}` : '/auth/login/basic'}
+            href={LoginRoute}
+            sx={DialogButtonStyleOverride}
           >
-            {t('Continue to login')}
-          </Button>
-        </Box>
-      </DialogWrapper>
+            {DIALOG_BUTTON_TEXT}
+          </RecoverPasswordStyles.DialogButton>
+        </RecoverPasswordStyles.DialogInnerWrapper>
+      </RecoverPasswordStyles.DialogWrapper>
     </>
   );
 }
 
-RecoverPasswordBasic.getLayout = (page) => (
+RecoverPassword.getLayout = (page) => (
   <Guest>
     <BaseLayout>{page}</BaseLayout>
   </Guest>
 );
 
-export default RecoverPasswordBasic;
+export default RecoverPassword;

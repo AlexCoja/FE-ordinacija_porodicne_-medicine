@@ -3,6 +3,7 @@ import { Box, alpha, lighten, useTheme } from '@mui/material';
 import PropTypes from 'prop-types';
 
 import Sidebar from './Sidebar';
+import Header from './Header';
 
 interface ExtendedSidebarLayoutProps {
   children?: ReactNode;
@@ -38,7 +39,7 @@ const ExtendedSidebarLayout: FC<ExtendedSidebarLayoutProps> = ({
           }
         }}
       >
-        {/* <Header /> */} //TODO: enable header section here
+        <Header />
         <Sidebar />
         <Box
           sx={{

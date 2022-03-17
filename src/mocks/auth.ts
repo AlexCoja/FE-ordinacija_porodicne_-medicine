@@ -27,9 +27,10 @@ class AuthApi {
 
     return new Promise((resolve, reject) => {
       try {
-        const user = users.find((_user) => _user.email === email);
+        const user = users.find((_user) => _user.email === email); //TODO: conect to BE and check if user is exsting {userID: string; role: string; isVerified: booleand}
 
         if (!user || user.password !== password) {
+          //TODO: Add isVerified to avoid enterence before confrming registration
           reject(new Error('Email and password combination does not match'));
           return;
         }
@@ -100,20 +101,20 @@ class AuthApi {
           return;
         }
 
-        resolve({
-          id: user.id,
-          avatar: user.avatar,
-          jobtitle: user.jobtitle,
-          email: user.email,
-          name: user.name,
-          location: user.location,
-          username: user.username,
-          role: user.role,
-          posts: user.posts,
-          coverImg: user.coverImg,
-          followers: user.followers,
-          description: user.description
-        });
+        // resolve({
+        //   id: user.id,
+        //   avatar: user.avatar,
+        //   jobtitle: user.jobtitle,
+        //   email: user.email,
+        //   name: user.name,
+        //   location: user.location,
+        //   username: user.username,
+        //   role: user.role,
+        //   posts: user.posts,
+        //   coverImg: user.coverImg,
+        //   followers: user.followers,
+        //   description: user.description
+        // });
       } catch (err) {
         console.error(err);
         reject(new Error('Internal server error'));
