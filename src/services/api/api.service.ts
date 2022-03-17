@@ -66,10 +66,12 @@ export class APIService {
   public static getQrCode = async (jwtToken: string) => {
     const requestOptions = {
       method: 'GET',
-      headers: new Headers({
+      headers: {
+        Accept: '*/*',
+        'Access-Control-Allow-Origin': '*',
         'Content-Type': 'application/json',
         Authorization: `Bearer ${jwtToken}`
-      })
+      }
     };
 
     const response = await fetch(BASE_URL + API_URL.getQRCode, requestOptions);
