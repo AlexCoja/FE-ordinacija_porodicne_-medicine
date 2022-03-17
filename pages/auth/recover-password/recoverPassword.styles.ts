@@ -16,12 +16,10 @@ const LinearGradient =
 
 const MainContent = styled(Box)(
   () => `
-      height: 100%;
-      display: flex;
-      flex: 1;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+        height: 100%;
+        display: flex;
+        flex: 1;
+        flex-direction: column;
   `
 );
 
@@ -51,7 +49,11 @@ const AvatarSuccess = styled(Avatar)(
   `
 );
 
-const MainWrapper = styled(Container)();
+const MainWrapper = styled(Container)(
+  () => `
+        padding-top: 125px
+`
+);
 const FormWrapper = styled(Card)();
 const MainTitleWrapper = styled(Box)();
 const MainTitle = styled(Typography)();

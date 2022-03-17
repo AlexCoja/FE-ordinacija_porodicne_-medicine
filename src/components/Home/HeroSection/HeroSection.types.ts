@@ -1,4 +1,4 @@
 export type HeroSectionProps = {
-  name: string;
+  name?: string;
   isVisible?: boolean;
 };

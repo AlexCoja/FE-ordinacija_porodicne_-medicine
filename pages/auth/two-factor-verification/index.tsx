@@ -10,6 +10,7 @@ import { CircularProgress, Slide } from '@mui/material';
 import BaseLayout from 'src/layouts/BaseLayout';
 import { TransitionProps } from '@mui/material/transitions';
 import { Guest } from '@/components/ThemeComponents/Guest';
+import { Header } from '@/components/Header';
 
 // Constants //
 import {
@@ -96,6 +97,7 @@ function TwoFactorVerification() {
         <title>{HEADER_TITLE}</title>
       </Head>
       <TwoFactorVerificationStyles.MainContent>
+        <Header />
         <TwoFactorVerificationStyles.MainWrapper maxWidth="sm">
           <TwoFactorVerificationStyles.FormWrapper
             sx={FormWrapperStyleOverride}
