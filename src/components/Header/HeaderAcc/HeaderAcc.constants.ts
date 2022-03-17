@@ -1,11 +1,11 @@
 export const HEADER_ACC_LINKS = [
   {
     name: 'Sign Up',
-    path: '/sign-up'
+    path: '/auth/register'
   },
 
   {
     name: 'Sign In',
-    path: '/sign-in'
+    path: '/auth/login'
   }
 ];
