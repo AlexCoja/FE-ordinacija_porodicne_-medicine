@@ -12,7 +12,8 @@ const themeColors = {
   info: '#33C2FF',
   black: '#223354',
   white: '#ffffff',
-  primaryAlt: '#000C57'
+  primaryAlt: '#000C57',
+  purplish: '#880AF2'
 };
 
 const colors = {
@@ -103,7 +104,8 @@ const colors = {
     lighter: lighten(themeColors.primary, 0.85),
     light: lighten(themeColors.primary, 0.3),
     main: themeColors.primary,
-    dark: darken(themeColors.primary, 0.2)
+    dark: darken(themeColors.primary, 0.2),
+    purplish: themeColors.purplish
   },
   success: {
     lighter: lighten(themeColors.success, 0.85),
@@ -464,11 +466,28 @@ export const PureLightTheme = createTheme({
             borderColor: colors.alpha.black[50]
           },
           '&.Mui-focused:hover .MuiOutlinedInput-notchedOutline': {
-            borderColor: colors.primary.main
+            borderColor: colors.primary.purplish
           }
         }
       }
     },
+
+    MuiInputBase: {
+      styleOverrides: {
+        root: {
+          borderRadius: ' 0 !important',
+          '&:focus': {
+            borderColor: colors.primary.purplish
+          }
+        },
+        input: {
+          '&:focus': {
+            borderColor: colors.primary.purplish
+          }
+        }
+      }
+    },
+
     MuiListSubheader: {
       styleOverrides: {
         colorPrimary: {
@@ -757,6 +776,11 @@ export const PureLightTheme = createTheme({
     MuiLink: {
       defaultProps: {
         underline: 'hover'
+      },
+      styleOverrides: {
+        root: {
+          color: colors.info.main
+        }
       }
     },
     MuiLinearProgress: {
@@ -1167,7 +1191,7 @@ export const PureLightTheme = createTheme({
   },
   typography: {
     fontFamily:
-      '"Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji"',
+      '"Montserrat"',
     h1: {
       fontWeight: 700,
       fontSize: 35
