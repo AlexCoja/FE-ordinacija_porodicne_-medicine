@@ -5,6 +5,7 @@ import BaseLayout from 'src/layouts/BaseLayout';
 import { Guest } from '@/components/ThemeComponents/Guest';
 import { RegisterForm } from '@/components/AuthComponents/RegisterForm';
 import Link from '@/components/ThemeComponents/Link';
+import { Header } from '@/components/Header';
 
 // Routes //
 import { LoginRoute } from '@/common/routes';
@@ -32,13 +33,14 @@ function RegisterBasic() {
         <title>{HEADER_TITLE}</title>
       </Head>
       <RegisterStyles.MainContent>
+        <Header />
         <RegisterStyles.TopWrapper>
           <RegisterStyles.MainWrapper maxWidth="sm">
             <RegisterStyles.InnerWrapper sx={InnerWrapperStyleOverride}>
               <RegisterStyles.MainTitleWrapper>
                 <RegisterStyles.MainTitle
                   variant="h2"
-                  sx={MainTitleStyleOverride}
+                  sx={MainTitleStyleOverride}x
                 >
                   {MAIN_TITLE}
                 </RegisterStyles.MainTitle>

@@ -20,8 +20,6 @@ const MainContent = styled(Box)(
         display: flex;
         flex: 1;
         flex-direction: column;
-        align-items: center;
-        justify-content: center;
     `
 );
 
@@ -51,7 +49,11 @@ const AvatarSuccess = styled(Avatar)(
     `
 );
 
-const MainWrapper = styled(Container)();
+const MainWrapper = styled(Container)(
+  () => `
+        padding-top: 125px
+`
+);
 const FormWrapper = styled(Card)();
 const MainTitleWrapper = styled(Box)();
 const MainTitle = styled(Typography)();

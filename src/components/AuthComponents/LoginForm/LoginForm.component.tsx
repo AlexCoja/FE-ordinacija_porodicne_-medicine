@@ -2,12 +2,7 @@ import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import { useRouter } from 'next/router';
 import { useFormik } from 'formik';
-import {
-  FormControlLabel,
-  Checkbox,
-  FormHelperText,
-  CircularProgress
-} from '@mui/material';
+import { CircularProgress } from '@mui/material';
 
 // Components //
 import Link from '@/components/ThemeComponents/Link';
@@ -31,10 +26,7 @@ import {
   LOST_PASSWORD_TEXT,
   PASSWORD_LABEL_PLACEHOLDER,
   PASSWORD_REQUIRED_MESSAGE,
-  SIGN_IN_BUTTON,
-  TERMS_AND_CONDITION_REQUIRED_MESSAGE,
-  TERMS_AND_CONDITION_TEX1,
-  TERMS_AND_CONDITION_TEX2
+  SIGN_IN_BUTTON
 } from '../AuthComponents.constants';
 
 // Styles //
@@ -58,8 +50,7 @@ export const LoginForm = (props) => {
         .email(EMAIL_VALIDATION_MESSAGE)
         .max(255)
         .required(EMAIL_REQUIRED_MESSAGE),
-      password: Yup.string().max(255).required(PASSWORD_REQUIRED_MESSAGE),
-      terms: Yup.boolean().oneOf([true], TERMS_AND_CONDITION_REQUIRED_MESSAGE)
+      password: Yup.string().max(255).required(PASSWORD_REQUIRED_MESSAGE)
     }),
     onSubmit: async (values, helpers): Promise<void> => {
       try {
@@ -137,40 +128,16 @@ export const LoginForm = (props) => {
 
       <LoginFormStyles.FormCheckWrapper
         mt={2}
-        alignItems="center"
+        alignItems="end"
         display="flex"
-        justifyContent="space-between"
+        justifyContent="flex-end"
       >
-        <FormControlLabel
-          control={
-            <Checkbox
-              checked={formik.values.terms}
-              name="terms"
-              color="info"
-              onChange={formik.handleChange}
-            />
-          }
-          label={
-            <>
-              <LoginFormStyles.TermsAndConditionText variant="body2">
-                {TERMS_AND_CONDITION_TEX1}
-                <LoginFormStyles.TermsAndConditionLink href="#">
-                  {TERMS_AND_CONDITION_TEX2}
-                </LoginFormStyles.TermsAndConditionLink>
-              </LoginFormStyles.TermsAndConditionText>
-            </>
-          }
-        />
         <Link href={RecoverPasswordRoute}>
-          <LoginFormStyles.LostPasswordText variant="body2" fontWeight={600}>
+          <LoginFormStyles.LostPasswordText variant="body2" fontWeight={500}>
             {LOST_PASSWORD_TEXT}
           </LoginFormStyles.LostPasswordText>
         </Link>
       </LoginFormStyles.FormCheckWrapper>
-
-      {Boolean(formik.touched.terms && formik.errors.terms) && (
-        <FormHelperText error>{formik.errors.terms}</FormHelperText>
-      )}
 
       <LoginFormStyles.SubmitButton
         sx={SubmitButtonStyleOverride}

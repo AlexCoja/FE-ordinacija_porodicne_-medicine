@@ -1,1 +1,0 @@
-export const HERO_SECTION_CONST = "Some example text"
