@@ -66,10 +66,10 @@ export class APIService {
   public static getQrCode = async (jwtToken: string) => {
     const requestOptions = {
       method: 'GET',
-      headers: {
+      headers: new Headers({
         'Content-Type': 'application/json',
         Authorization: `Bearer ${jwtToken}`
-      }
+      })
     };
 
     const response = await fetch(BASE_URL + API_URL.getQRCode, requestOptions);
@@ -90,6 +90,20 @@ export class APIService {
       BASE_URL + API_URL.verifyQRCode,
       requestOptions
     );
+    return await response.json();
+  };
+
+  // Dashboards section //
+  public static enable2FV = async (jwtToken: string) => {
+    const requestOptions = {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${jwtToken}`
+      }
+    };
+
+    const response = await fetch(BASE_URL + API_URL.enable2FV, requestOptions);
     return await response.json();
   };
 }

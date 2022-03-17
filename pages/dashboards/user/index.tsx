@@ -9,7 +9,7 @@ function UserDashboard() {
   return (
     <>
       <Head>
-        <title>User Dashboard</title>
+        <title>User Dashboard | Dexstar</title>
       </Head>
       <UserDashboardContent />
     </>

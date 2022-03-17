@@ -6,7 +6,8 @@ export const API_URL = {
   recoverPassword: '',
   changePassword: '',
   getQRCode: 'api/User/GenerateTotpQrCodeForUser',
-  verifyQRCode: 'api/User/VerifyTotpCode'
+  verifyQRCode: 'api/User/VerifyTotpCode',
+  enable2FV: ''
 };
 
 export const BASE_URL = ENV.NEXT_PUBLIC_BASE_URL;

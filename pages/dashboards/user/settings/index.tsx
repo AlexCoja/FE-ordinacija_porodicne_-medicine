@@ -3,7 +3,7 @@ import Head from 'next/head';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
-import AccountSecurity from '@/content/Dashboards/Crypto/AccountSecurity';
+import {SettingsContent} from '@/components/SettingsContent';
 
 function UserSettings() {
   return (
@@ -11,7 +11,7 @@ function UserSettings() {
       <Head>
         <title>User Settings | Dexstar</title>
       </Head>
-      <AccountSecurity />
+      <SettingsContent />
     </>
   );
 }

@@ -12,7 +12,7 @@ import { APIService } from 'src/services/api';
 import { LoginResponseData, LoginDataParams } from '@/services/api/api.types';
 
 export const useLogin = () => {
-  const { login, initialize } = useAuth() as any;
+  const { login } = useAuth() as any;
 
   const { data, setData, loading, setLoading, error, setError } =
     useApi<LoginResponseData>();
@@ -40,13 +40,16 @@ export const useLogin = () => {
           // }
 
           // Authorize user in system
-          if (userInfo.twoFactorAuth === 'False') { //TODO: Revert to be equal to false
+          // if (userInfo.state !== 'Created') {
+          if (userInfo.twoFactorAuth === 'False') {
+            //TODO: Revert to be equal to false
             // store JWT in LocalStorage
             localStorage.setItem('accessToken', result.accessToken);
-            login();
+            await login();
           } else {
             sessionStorage.setItem('accessToken', result.accessToken);
           }
+          // }
 
           // return data object as state for usage in parent component
           setData(userInfo);

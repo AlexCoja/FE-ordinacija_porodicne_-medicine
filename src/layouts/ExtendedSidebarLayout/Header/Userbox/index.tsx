@@ -7,11 +7,11 @@ import {
   Box,
   Button,
   Divider,
-  MenuList,
+  // MenuList,
   alpha,
   IconButton,
-  MenuItem,
-  ListItemText,
+  // MenuItem,
+  // ListItemText,
   Popover,
   Typography,
   styled,
@@ -19,21 +19,23 @@ import {
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import LockOpenTwoToneIcon from '@mui/icons-material/LockOpenTwoTone';
-import ChevronRightTwoToneIcon from '@mui/icons-material/ChevronRightTwoTone';
+// import ChevronRightTwoToneIcon from '@mui/icons-material/ChevronRightTwoTone';
 import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 import Text from '@/components/ThemeComponents/Text';
 import MonetizationOnTwoToneIcon from '@mui/icons-material/MonetizationOnTwoTone';
+import jwtDecode from 'jwt-decode';
+import { CurrentUser } from '@/services/api/api.types';
 
-const DotLegend = styled('span')(
-  ({ theme }) => `
-    border-radius: 22px;
-    width: ${theme.spacing(1.38)};
-    height: ${theme.spacing(1.4)};
-    display: inline-block;
-    border: ${theme.colors.alpha.white[100]} solid 2px;
-`
-);
+// const DotLegend = styled('span')(
+//   ({ theme }) => `
+//     border-radius: 22px;
+//     width: ${theme.spacing(1.38)};
+//     height: ${theme.spacing(1.4)};
+//     display: inline-block;
+//     border: ${theme.colors.alpha.white[100]} solid 2px;
+// `
+// );
 
 const UserBoxButton = styled(IconButton)(
   ({ theme }) => `
@@ -57,31 +59,31 @@ const UserAvatar = styled(Avatar)(
 `
 );
 
-const MenuListWrapperPrimary = styled(MenuList)(
-  ({ theme }) => `
-  padding: ${theme.spacing(2)};
+// const MenuListWrapperPrimary = styled(MenuList)(
+//   ({ theme }) => `
+//   padding: ${theme.spacing(2)};
 
-  & .MuiMenuItem-root {
-      border-radius: 50px;
-      padding: ${theme.spacing(1, 1, 1, 2.5)};
-      min-width: 200px;
-      margin-bottom: 2px;
-      position: relative;
-      color: ${theme.colors.alpha.black[100]};
+//   & .MuiMenuItem-root {
+//       border-radius: 50px;
+//       padding: ${theme.spacing(1, 1, 1, 2.5)};
+//       min-width: 200px;
+//       margin-bottom: 2px;
+//       position: relative;
+//       color: ${theme.colors.alpha.black[100]};
 
-      &.Mui-selected,
-      &:hover,
-      &.MuiButtonBase-root:active {
-          background: ${theme.colors.primary.lighter};
-          color: ${theme.colors.primary.main};
-      }
+//       &.Mui-selected,
+//       &:hover,
+//       &.MuiButtonBase-root:active {
+//           background: ${theme.colors.primary.lighter};
+//           color: ${theme.colors.primary.main};
+//       }
 
-      &:last-child {
-          margin-bottom: 0;
-      }
-    }
-`
-);
+//       &:last-child {
+//           margin-bottom: 0;
+//       }
+//     }
+// `
+// );
 
 const MenuUserBox = styled(Box)(
   ({ theme }) => `
@@ -118,10 +120,13 @@ function HeaderUserbox() {
 
   const { logout } = useAuth();
 
+  const jwtToken = localStorage.getItem('accessToken');
+  const currentUser: CurrentUser = jwtDecode(jwtToken);
+
   const user = {
     avatar: '/static/images/avatars/1.jpg',
-    name: 'Rachael Simons',
-    jobtitle: 'Lead Developer'
+    name: currentUser.email,
+    jobtitle: currentUser.role === 'Admin' ? 'Administrator' : 'User'
   };
 
   const ref = useRef<any>(null);
@@ -251,7 +256,7 @@ function HeaderUserbox() {
             mb: 0
           }}
         />
-        <MenuListWrapperPrimary disablePadding>
+        {/* <MenuListWrapperPrimary disablePadding>
           <MenuItem>
             <ListItemText
               primaryTypographyProps={{
@@ -302,7 +307,7 @@ function HeaderUserbox() {
               }}
             />
           </MenuItem>
-        </MenuListWrapperPrimary>
+        </MenuListWrapperPrimary> */}
         <Divider />
         <Box m={1}>
           <Box px={2} pt={1} pb={0.5} display="flex" alignItems="flex-start">

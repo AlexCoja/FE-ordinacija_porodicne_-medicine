@@ -171,7 +171,6 @@ function TwoFactorVerification() {
         fullWidth
         TransitionComponent={Transition}
         keepMounted
-        onClose={handleCloseDialog}
       >
         <TwoFactorVerificationStyles.DialogInnerWrapper
           sx={DialogWrapperStyleOverride}
