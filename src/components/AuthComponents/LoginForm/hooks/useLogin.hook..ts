@@ -59,10 +59,8 @@ export const useLogin = () => {
 
         setLoading(false);
       } catch (e: any) {
-        if (e.message !== 'Login process failed') {
-          setError(e);
-          setLoading(false);
-        }
+        setError(e.message);
+        setLoading(false);
       }
     },
     [setError, setLoading, setData]

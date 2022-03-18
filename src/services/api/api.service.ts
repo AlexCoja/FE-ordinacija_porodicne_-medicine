@@ -70,7 +70,8 @@ export class APIService {
         Accept: '*/*',
         'Access-Control-Allow-Origin': '*',
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${jwtToken}`
+        Authorization: `Bearer ${jwtToken}`,
+        'Access-Control-Allow-Headers ': 'Authorization'
       }
     };
 
@@ -101,11 +102,29 @@ export class APIService {
       method: 'PATCH',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: `Bearer ${jwtToken}`
+        Authorization: `Bearer ${jwtToken}`,
+        'Access-Control-Allow-Methods ': 'PATCH'
       }
     };
 
     const response = await fetch(BASE_URL + API_URL.enable2FV, requestOptions);
+    return await response.json();
+  };
+
+  public static getSumSubAccessToken = async (jwtToken: string) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        'Content-Type': 'text/plain',
+        Authorization: `Bearer ${jwtToken}`
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getSumSubAccessToken,
+      requestOptions
+    );
     return await response.json();
   };
 }

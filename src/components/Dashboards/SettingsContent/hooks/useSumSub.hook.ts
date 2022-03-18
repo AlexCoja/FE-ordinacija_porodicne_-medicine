@@ -6,16 +6,16 @@ import { useApi } from '@/hooks/useApi';
 /* Services */
 import { APIService } from 'src/services/api';
 
-export const useSettings = () => {
+export const useSumSub = () => {
   const { data, setData, loading, setLoading, error, setError } = useApi();
 
-  const enable2FV = useCallback(async () => {
+  const getSumSubAccessToken = useCallback(async () => {
     const jwtToken = localStorage.getItem('accessToken');
 
     setLoading(true);
 
     try {
-      const result = await APIService.enable2FV(jwtToken);
+      const result = await APIService.getSumSubAccessToken(jwtToken);
       if (result) {
         console.log(
           '🚀 ~ file: useRegister.hook.ts ~ line 26 ~ result',
@@ -28,12 +28,11 @@ export const useSettings = () => {
 
       setLoading(false);
     } catch (e: any) {
-      if (e.message !== '2FV enabiling failed!') {
-        setError(e);
-        setLoading(false);
-      }
+      setError(e.message);
+      setLoading(false);
+      setData('SumSub token invalid!');
     }
   }, [setError, setLoading, setData]);
 
-  return [enable2FV, { data, loading, error }] as const;
+  return [getSumSubAccessToken, { data, loading, error }] as const;
 };

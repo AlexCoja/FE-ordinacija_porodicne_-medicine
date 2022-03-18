@@ -1,15 +1,4 @@
-import {
-  Card,
-  CardHeader,
-  ListItemText,
-  List,
-  ListItem,
-  Divider,
-  Switch,
-  ListItemAvatar,
-  Avatar,
-  styled
-} from '@mui/material';
+import { Avatar, styled } from '@mui/material';
 
 const AvatarWrapperError = styled(Avatar)(
   ({ theme }) => `

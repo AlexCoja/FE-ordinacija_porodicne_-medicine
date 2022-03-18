@@ -5,7 +5,8 @@ export const API_URL = {
   changePassword: '',
   getQRCode: 'api/User/GenerateTotpQrCodeForUser',
   verifyQRCode: 'api/User/VerifyTotpCode',
-  enable2FV: ''
+  enable2FV: 'api/User/EnableTwoFactorAuthentication',
+  getSumSubAccessToken: 'api/Configuration/GenerateSumSubAccessToken'
 };
 
 export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;

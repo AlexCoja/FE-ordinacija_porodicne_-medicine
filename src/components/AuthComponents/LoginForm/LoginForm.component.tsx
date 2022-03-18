@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import * as Yup from 'yup';
 import { useRouter } from 'next/router';
 import { useFormik } from 'formik';
-import { CircularProgress } from '@mui/material';
+import { useSnackbar } from 'notistack';
 
 // Components //
 import Link from '@/components/ThemeComponents/Link';
@@ -30,13 +30,16 @@ import {
 } from '../AuthComponents.constants';
 
 // Styles //
+import { CircularProgress, Slide } from '@mui/material';
 import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
 
 export const LoginForm = (props) => {
   const [isSubmited, setIsSubmited] = useState(false);
-  const [userLogin, { data: loginData }] = useLogin();
+
+  const [userLogin, { data: loginData, error: loginError }] = useLogin();
   const isMountedRef = useRefMounted();
   const router = useRouter();
+  const { enqueueSnackbar } = useSnackbar();
 
   const formik = useFormik({
     initialValues: {
@@ -95,6 +98,20 @@ export const LoginForm = (props) => {
       // }
     }
   }, [loginData]);
+
+  useEffect(() => {
+    if (loginError) {
+      enqueueSnackbar('Entered credentials are not good. Please try again!', {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
+    }
+  }, [loginError]);
 
   return (
     <form noValidate onSubmit={formik.handleSubmit} {...props}>

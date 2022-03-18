@@ -44,7 +44,6 @@ export type QRCodeResponse = {
 
 // 2FV //
 
-
 // user info //
 export type CurrentUser = {
   id: string;
