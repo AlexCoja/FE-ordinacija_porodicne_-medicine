@@ -1,0 +1,11 @@
+version: '3'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile
+    ports:
+      - 81:3000
+    environment:
+      - NEXT_PUBLIC_BASE_URL="localhost:81"
