@@ -84,7 +84,6 @@ export const LoginForm = (props) => {
     if (loginData) {
       // if (loginData.state !== 'Created') {
       if (loginData.twoFactorAuth === 'True') {
-        //TODO: revert to be equal to true
         router.push(TwoFactorValidationRoute);
       } else {
         if (loginData.role === 'Admin') {

@@ -1,10 +1,9 @@
 import { ReactElement, useEffect } from 'react';
 import { useState, forwardRef, Ref } from 'react';
+import router from 'next/router';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
 import Head from 'next/head';
-
-import { CircularProgress, Slide } from '@mui/material';
 
 // Components //
 import BaseLayout from 'src/layouts/BaseLayout';
@@ -13,6 +12,7 @@ import { Guest } from '@/components/ThemeComponents/Guest';
 import { Header } from '@/components/Header';
 
 // Constants //
+import { AdminDashboardRoute, UserDashboardRoute } from '@/common/routes';
 import {
   CODE_FIELD_REQUIRED_MESSAGE,
   CODE_PLACEHOLDER,
@@ -28,9 +28,10 @@ import {
 // Utility //
 import { useRefMounted } from 'src/hooks/useRefMounted';
 import { useSnackbar } from 'notistack';
-import { useTwoFactorValidation } from './hooks';
+import { useTwoFactorValidation, useVerifyQRCode } from './hooks';
 
 // Styles //
+import { CircularProgress, Slide } from '@mui/material';
 import TwoFactorVerificationStyles, {
   ButtonStyleOverride,
   DialogButtonStyleOverride,
@@ -54,8 +55,9 @@ function TwoFactorVerification() {
   const isMountedRef = useRefMounted();
   const { enqueueSnackbar } = useSnackbar();
 
-  const [getQRCode, verifyQRcode, { data: qrCodeData }] =
-    useTwoFactorValidation();
+  const [getQRCode, { data: qrCodeData }] = useTwoFactorValidation();
+  const [verifyQRcode, { data: verifyData, error: verifyError }] =
+    useVerifyQRCode();
 
   const [openDialog, setOpenDialog] = useState(false);
   const [isSubmited, setIsSubmited] = useState(false);
@@ -75,21 +77,35 @@ function TwoFactorVerification() {
 
   useEffect(() => {
     if (qrCodeData) {
-      setQrCodeBase64(qrCodeData.base64Image);
-
-      if (qrCodeData.validationResponse) {
-        enqueueSnackbar('Your token expired. Please eneter new one.', {
-          variant: 'warning',
-          anchorOrigin: {
-            vertical: 'top',
-            horizontal: 'right'
-          },
-          autoHideDuration: 2000,
-          TransitionComponent: Slide
-        });
-      }
+      setQrCodeBase64(qrCodeData.qrImage);
     }
   }, [qrCodeData]);
+
+  useEffect(() => {
+    if (verifyError) {
+      enqueueSnackbar('Your token expired. Please eneter new one.', {
+        variant: 'warning',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 5000,
+        TransitionComponent: Slide
+      });
+    }
+  }, [verifyError]);
+
+  useEffect(() => {
+    if (verifyData) {
+      if (verifyData.isValid) {
+        if (verifyData.currentUser.role === 'Admin') {
+          router.push(AdminDashboardRoute);
+        } else {
+          router.push(UserDashboardRoute);
+        }
+      }
+    }
+  }, [verifyData]);
 
   return (
     <>
@@ -120,7 +136,7 @@ function TwoFactorVerification() {
             </TwoFactorVerificationStyles.MainTitleWrapper>
             <TwoFactorVerificationStyles.QRCode
               sx={QRCodeStyleOverride}
-              src={`data:image/jpeg;base64,${qrCodeBase64}`}
+              src={qrCodeBase64}
             />
 
             <Formik

@@ -23,26 +23,13 @@ export const useLogin = () => {
 
       try {
         const result = await APIService.login(LoginData);
+
         if (result.accessToken) {
           const userInfo: LoginResponseData = jwt_decode(result.accessToken);
-
-          //TODO: Error handling. When BE returns error just write to user message that sign in atempt is invalid.
-
-          // if (
-          //   !loginResponseData ||
-          //   loginResponseData.password !== LoginData.password //&& !loginResponseData.isVerified
-          // ) {
-          //   //TODO: Add isVerified to avoid enterence before confrming registration
-          //   setError(
-          //     new Error('Email and password combination does not match')
-          //   );
-          //   return;
-          // }
 
           // Authorize user in system
           // if (userInfo.state !== 'Created') {
           if (userInfo.twoFactorAuth === 'False') {
-            //TODO: Revert to be equal to false
             // store JWT in LocalStorage
             localStorage.setItem('accessToken', result.accessToken);
             await login();
@@ -54,7 +41,7 @@ export const useLogin = () => {
           // return data object as state for usage in parent component
           setData(userInfo);
         } else {
-          setData(undefined);
+          setError('Login failed!');
         }
 
         setLoading(false);

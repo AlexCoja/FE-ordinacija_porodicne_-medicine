@@ -8,6 +8,7 @@ import SumsubWebSdk from '@sumsub/websdk-react';
 
 // Hooks //
 import { use2FV, useSumSub } from './hooks';
+import { useTwoFactorAuthContext } from '@/contexts/TwoFactorAuthContext';
 
 // Types //
 import { CurrentUser } from '@/services/api/api.types';
@@ -31,7 +32,8 @@ import {
 } from '@mui/material';
 
 export const SettingsContent = () => {
-  const [update2FV, { data: twoFVResponse }] = use2FV();
+  const [update2FV, { data: isEnabled }] = use2FV();
+  const { is2FV } = useTwoFactorAuthContext();
   const [getSumSubAccessToken, { data: accessToken }] = useSumSub();
 
   const { t }: { t: any } = useTranslation();
@@ -53,12 +55,12 @@ export const SettingsContent = () => {
   };
 
   useEffect(() => {
-    //TODO: Add new JWT in localStorage in order to have always updated switch
-    if (jwtToken) {
-      const isEnabled = userInfo.twoFactorAuth === 'True' ? true : false;
-      setChecked(isEnabled);
+    if (is2FV && isEnabled) {
+      setChecked(true);
+    } else {
+      setChecked(false);
     }
-  }, []);
+  }, [is2FV, isEnabled]);
 
   useEffect(() => {
     getSumSubAccessToken();
@@ -66,6 +68,10 @@ export const SettingsContent = () => {
 
   useEffect(() => {
     if (accessToken) {
+      console.log(
+        '🚀 ~ file: SettingsContent.component.tsx ~ line 69 ~ useEffect ~ accessToken',
+        accessToken.token
+      );
       setSumSubAccessToken(accessToken.token);
     }
   }, [accessToken]);

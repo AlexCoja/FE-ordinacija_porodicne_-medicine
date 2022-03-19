@@ -13,6 +13,7 @@ export const useChnagePassword = () => {
   const { data, setData, loading, setLoading, error, setError } =
     useApi<ChangePasswordResponse>();
 
+
   const changePassword = useCallback(
     async (newPassword: string) => {
       setLoading(true);
@@ -27,10 +28,8 @@ export const useChnagePassword = () => {
 
         setLoading(false);
       } catch (e: any) {
-        if (e.message !== 'HTTP_CALL_CANCELED_MESSAGE') {
-          setError(e);
-          setLoading(false);
-        }
+        setError(e.message);
+        setLoading(false);
       }
     },
     [setError, setLoading, setData]

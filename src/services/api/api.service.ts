@@ -68,10 +68,8 @@ export class APIService {
       method: 'GET',
       headers: {
         Accept: '*/*',
-        'Access-Control-Allow-Origin': '*',
-        'Content-Type': 'application/json',
         Authorization: `Bearer ${jwtToken}`,
-        'Access-Control-Allow-Headers ': 'Authorization'
+        'Accept-Encoding': 'gzip, deflate, br'
       }
     };
 
@@ -83,14 +81,14 @@ export class APIService {
     const requestOptions = {
       method: 'GET',
       headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${jwtToken}`
-      },
-      body: JSON.stringify({ code: code })
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
     };
 
     const response = await fetch(
-      BASE_URL + API_URL.verifyQRCode,
+      BASE_URL + API_URL.verifyQRCode + `?code=${code}`,
       requestOptions
     );
     return await response.json();
@@ -101,13 +99,27 @@ export class APIService {
     const requestOptions = {
       method: 'PATCH',
       headers: {
-        'Content-Type': 'application/json',
+        Accept: '*/*',
         Authorization: `Bearer ${jwtToken}`,
-        'Access-Control-Allow-Methods ': 'PATCH'
+        'Accept-Encoding': 'gzip, deflate, br'
       }
     };
 
     const response = await fetch(BASE_URL + API_URL.enable2FV, requestOptions);
+    return await response.json();
+  };
+
+  public static disable2FV = async (jwtToken: string) => {
+    const requestOptions = {
+      method: 'PATCH',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(BASE_URL + API_URL.disable2FV, requestOptions);
     return await response.json();
   };
 
@@ -116,8 +128,8 @@ export class APIService {
       method: 'GET',
       headers: {
         Accept: '*/*',
-        'Content-Type': 'text/plain',
-        Authorization: `Bearer ${jwtToken}`
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
       }
     };
 

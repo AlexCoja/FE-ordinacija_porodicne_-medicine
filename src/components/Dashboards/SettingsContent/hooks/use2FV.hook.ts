@@ -2,12 +2,14 @@ import { useCallback } from 'react';
 
 // Hooks //
 import { useApi } from '@/hooks/useApi';
+import { useTwoFactorAuthContext } from '@/contexts/TwoFactorAuthContext';
 
 /* Services */
 import { APIService } from 'src/services/api';
 
 export const use2FV = () => {
   const { data, setData, loading, setLoading, error, setError } = useApi();
+  const { is2FV, set2FV } = useTwoFactorAuthContext();
 
   const update2FV = useCallback(async () => {
     const jwtToken = localStorage.getItem('accessToken');
@@ -15,12 +17,12 @@ export const use2FV = () => {
     setLoading(true);
 
     try {
-      const result = await APIService.enable2FV(jwtToken);
+      const result = is2FV
+        ? await APIService.disable2FV(jwtToken)
+        : await APIService.enable2FV(jwtToken);
+        
       if (result) {
-        console.log(
-          '🚀 ~ file: useRegister.hook.ts ~ line 26 ~ result',
-          result
-        );
+        set2FV(result);
         setData(result);
       } else {
         setData(undefined);

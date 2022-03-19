@@ -6,6 +6,7 @@ export const API_URL = {
   getQRCode: 'api/User/GenerateTotpQrCodeForUser',
   verifyQRCode: 'api/User/VerifyTotpCode',
   enable2FV: 'api/User/EnableTwoFactorAuthentication',
+  disable2FV: 'api/User/DisableTwoFactorAuthentication',
   getSumSubAccessToken: 'api/Configuration/GenerateSumSubAccessToken'
 };
 

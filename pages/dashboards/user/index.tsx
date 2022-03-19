@@ -1,18 +1,28 @@
+import { useState } from 'react';
 import Head from 'next/head';
 
+// Context //
+import { TwoFactorAuthContext } from '@/contexts/TwoFactorAuthContext';
+
+// Layouts //
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
+// Components //
 import UserDashboardContent from '@/content/DashboardPages/userDashboard';
 
 function UserDashboard() {
+  const [is2FV, set2FV] = useState(false);
+
   return (
-    <>
-      <Head>
-        <title>User Dashboard | Dexstar</title>
-      </Head>
-      <UserDashboardContent />
-    </>
+    <TwoFactorAuthContext.Provider value={{ is2FV, set2FV }}>
+      <>
+        <Head>
+          <title>User Dashboard | Dexstar</title>
+        </Head>
+        <UserDashboardContent />
+      </>
+    </TwoFactorAuthContext.Provider>
   );
 }
 
