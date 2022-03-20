@@ -1,9 +1,11 @@
 import { useCallback } from 'react';
+import { useDispatch } from '@/store';
 import jwt_decode from 'jwt-decode';
 
 // Hooks //
 import { useApi } from '@/hooks/useApi';
 import { useAuth } from '@/hooks/useAuth';
+import { updateUserInfo } from '@/slices/userInfo.slice';
 
 /* Services */
 import { APIService } from 'src/services/api';
@@ -13,6 +15,7 @@ import { LoginResponseData, LoginDataParams } from '@/services/api/api.types';
 
 export const useLogin = () => {
   const { login } = useAuth() as any;
+  const dispatch = useDispatch();
 
   const { data, setData, loading, setLoading, error, setError } =
     useApi<LoginResponseData>();
@@ -26,6 +29,9 @@ export const useLogin = () => {
 
         if (result.accessToken) {
           const userInfo: LoginResponseData = jwt_decode(result.accessToken);
+
+          // Update global state for user info //
+          dispatch(updateUserInfo(userInfo));
 
           // Authorize user in system
           // if (userInfo.state !== 'Created') {

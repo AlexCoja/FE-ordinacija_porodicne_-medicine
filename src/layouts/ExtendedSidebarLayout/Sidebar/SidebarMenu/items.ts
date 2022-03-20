@@ -3,10 +3,9 @@ import type { ReactNode } from 'react';
 import AnalyticsTwoToneIcon from '@mui/icons-material/AnalyticsTwoTone';
 
 import SmartToyTwoToneIcon from '@mui/icons-material/SmartToyTwoTone';
-import { Person, Settings } from '@mui/icons-material';
+import { Settings } from '@mui/icons-material';
 
-import jwtDecode from 'jwt-decode';
-import { CurrentUser } from '@/services/api/api.types';
+import { useSelector } from '@/store';
 export interface MenuItem {
   link?: string;
   icon?: ReactNode;
@@ -23,8 +22,7 @@ export interface MenuItems {
 }
 
 const menuItems = () => {
-  const jwtToken = localStorage.getItem('accessToken');
-  const currentUser: CurrentUser = jwtDecode(jwtToken);
+  const currentUserRole = useSelector((state) => state.userInfo.role);
 
   const sideBarItems: MenuItems[] = [
     {
@@ -34,7 +32,7 @@ const menuItems = () => {
           name: 'Dashboard',
           icon: SmartToyTwoToneIcon,
           link: `${
-            currentUser.role === 'Admin'
+            currentUserRole === 'Admin'
               ? '/dashboards/admin'
               : '/dashboards/user'
           }`
@@ -47,19 +45,10 @@ const menuItems = () => {
           icon: AnalyticsTwoToneIcon
         },
         {
-          name: 'Profile Settings',
-          link: `${
-            currentUser.role === 'Admin'
-              ? '/dashboards/admin/profileSettings'
-              : '/dashboards/user/profileSettings'
-          }`,
-          icon: Person
-        },
-        {
           name: 'Settings',
           icon: Settings,
           link: `${
-            currentUser.role === 'Admin'
+            currentUserRole === 'Admin'
               ? '/dashboards/admin/settings'
               : '/dashboards/user/settings'
           }`
