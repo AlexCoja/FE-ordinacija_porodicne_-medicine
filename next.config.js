@@ -15,13 +15,5 @@ module.exports = withImages({
   i18n: {
     defaultLocale: 'en',
     locales: ['en']
-  },
-  exportPathMap: async function (
-    defaultPathMap,
-    { dev, dir, outDir, distDir, buildId }
-  ) {
-    return {
-      '/': { page: '/home' }
-    };
   }
 });
