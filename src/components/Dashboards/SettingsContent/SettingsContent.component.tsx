@@ -28,7 +28,7 @@ import {
 
 export const SettingsContent = () => {
   const [updateTwoFV] = use2FV();
-  const [getSumSubAccessToken, { data: accessToken }] = useSumSub();
+  const [getSumSubAccessToken, { data: sumSubToken }] = useSumSub();
 
   const current2FValue = useSelector((state) => state.twoFactorAuth.is2FV);
   const currentUserRole = useSelector((state) => state.userInfo.role);
@@ -59,14 +59,14 @@ export const SettingsContent = () => {
   }, []);
 
   useEffect(() => {
-    if (accessToken) {
+    if (sumSubToken) {
       console.log(
         '🚀 ~ file: SettingsContent.component.tsx ~ line 69 ~ useEffect ~ accessToken',
-        accessToken.token
+        sumSubToken.token
       );
-      setSumSubAccessToken(accessToken.token);
+      setSumSubAccessToken(sumSubToken.token);
     }
-  }, [accessToken]);
+  }, [sumSubToken]);
 
   return (
     <Grid

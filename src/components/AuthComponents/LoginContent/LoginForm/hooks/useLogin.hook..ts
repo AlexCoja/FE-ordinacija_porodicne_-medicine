@@ -12,6 +12,7 @@ import { APIService } from 'src/services/api';
 
 // Types //
 import { LoginResponseData, LoginDataParams } from '@/services/api/api.types';
+import { update2FV } from '@/slices/twoFactorAuth.slice';
 
 export const useLogin = () => {
   const { login } = useAuth() as any;
@@ -32,6 +33,7 @@ export const useLogin = () => {
 
           // Update global state for user info //
           dispatch(updateUserInfo(userInfo));
+          dispatch(update2FV(userInfo.twoFactorAuth === 'True' ? true : false));
 
           // Authorize user in system
           // if (userInfo.state !== 'Created') {

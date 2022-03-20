@@ -21,8 +21,10 @@ export const use2FV = () => {
       try {
         if (isEnabled) {
           dispatch(update2FV(true));
+          sessionStorage.setItem('current2FV', 'true');
         } else {
           dispatch(update2FV(false));
+          sessionStorage.setItem('current2FV', 'false');
         }
 
         const result = isEnabled
