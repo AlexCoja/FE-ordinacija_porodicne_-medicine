@@ -9,7 +9,7 @@ function SidebarTopSection() {
   const user = {
     avatar: '/static/images/avatars/1.jpg',
     name: currentUserEmail,
-    jobtitle: 'Last Login: ' + lastLogin
+    jobtitle: lastLogin
   };
 
   return (
@@ -46,6 +46,7 @@ function SidebarTopSection() {
           color: `${theme.colors.alpha.trueWhite[70]}`
         }}
       >
+        Last Login: <br />
         {user.jobtitle}
       </Typography>
     </Box>

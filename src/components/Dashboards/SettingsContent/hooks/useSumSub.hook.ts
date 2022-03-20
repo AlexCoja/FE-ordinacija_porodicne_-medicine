@@ -17,10 +17,6 @@ export const useSumSub = () => {
     try {
       const result = await APIService.getSumSubAccessToken(jwtToken);
       if (result) {
-        console.log(
-          '🚀 ~ file: useRegister.hook.ts ~ line 26 ~ result',
-          result
-        );
         setData(result);
       } else {
         setData(undefined);
