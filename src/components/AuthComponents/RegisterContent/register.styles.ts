@@ -1,5 +1,21 @@
 import { Box, Container, Card, Typography, styled } from '@mui/material';
 
+
+export const InnerWrapperStyleOverride = {
+  mt: 3,
+  px: 4,
+  pt: 5,
+  pb: 3
+};
+
+export const MainTitleStyleOverride = {
+  mb: 1
+};
+
+export const SubtitleStyleOverride = {
+  mb: 3
+};
+
 const MainContent = styled(Box)(
   () => `
         height: 100%;
@@ -43,18 +59,3 @@ const RegisterStyles = {
 };
 
 export default RegisterStyles;
-
-export const InnerWrapperStyleOverride = {
-  mt: 3,
-  px: 4,
-  pt: 5,
-  pb: 3
-};
-
-export const MainTitleStyleOverride = {
-  mb: 1
-};
-
-export const SubtitleStyleOverride = {
-  mb: 3
-};

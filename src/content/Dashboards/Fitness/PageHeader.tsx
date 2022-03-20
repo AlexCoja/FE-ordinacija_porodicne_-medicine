@@ -1,11 +1,11 @@
 import { Grid, Typography, Avatar, useTheme } from '@mui/material';
-import { useAuth } from 'src/hooks/useAuth';
+// import { useAuth } from 'src/hooks/useAuth';
 import { useTranslation } from 'react-i18next';
 import { format } from 'date-fns';
 
 function PageHeader() {
   const { t }: { t: any } = useTranslation();
-  const { user } = useAuth();
+  // const { user } = useAuth();
   const theme = useTheme();
 
   return (
@@ -18,13 +18,13 @@ function PageHeader() {
             height: theme.spacing(8)
           }}
           variant="rounded"
-          alt={user.name}
-          src={user.avatar}
+          // alt={user.name}
+          // src={user.avatar}
         />
       </Grid>
       <Grid item>
         <Typography variant="h3" component="h3" gutterBottom>
-          {t('Welcome')}, {user.name}!
+          {t('Welcome')}!
         </Typography>
         <Typography variant="subtitle2">
           {t('These are your analytics stats for today')},{' '}

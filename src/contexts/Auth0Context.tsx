@@ -110,28 +110,28 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
         const isAuthenticated = await auth0Client.isAuthenticated();
 
         if (isAuthenticated) {
-          const user = await auth0Client.getUser();
+          // const user = await auth0Client.getUser();
 
-          dispatch({
-            type: 'INITIALIZE',
-            payload: {
-              isAuthenticated,
-              user: {
-                id: user.sub,
-                jobtitle: 'Lead Developer',
-                avatar: user.picture,
-                email: user.email,
-                name: user.name,
-                role: user.role,
-                location: user.location,
-                username: user.username,
-                posts: user.posts,
-                coverImg: user.coverImg,
-                followers: user.followers,
-                description: user.description
-              }
-            }
-          });
+          // dispatch({
+          //   type: 'INITIALIZE',
+          //   payload: {
+          //     isAuthenticated,
+          //     user: {
+          //       id: user.sub,
+          //       jobtitle: 'Lead Developer',
+          //       avatar: user.picture,
+          //       email: user.email,
+          //       name: user.name,
+          //       role: user.role,
+          //       location: user.location,
+          //       username: user.username,
+          //       posts: user.posts,
+          //       coverImg: user.coverImg,
+          //       followers: user.followers,
+          //       description: user.description
+          //     }
+          //   }
+          // });
         } else {
           dispatch({
             type: 'INITIALIZE',
@@ -162,27 +162,27 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
     const isAuthenticated = await auth0Client.isAuthenticated();
 
     if (isAuthenticated) {
-      const user = await auth0Client.getUser();
+      // const user = await auth0Client.getUser();
 
-      dispatch({
-        type: 'LOGIN',
-        payload: {
-          user: {
-            id: user.sub,
-            jobtitle: 'Lead Developer',
-            avatar: user.picture,
-            email: user.email,
-            name: user.name,
-            role: user.role,
-            location: user.location,
-            username: user.username,
-            posts: user.posts,
-            coverImg: user.coverImg,
-            followers: user.followers,
-            description: user.description
-          }
-        }
-      });
+      // dispatch({
+      //   type: 'LOGIN',
+      //   payload: {
+      //     user: {
+      //       id: user.sub,
+      //       jobtitle: 'Lead Developer',
+      //       avatar: user.picture,
+      //       email: user.email,
+      //       name: user.name,
+      //       role: user.role,
+      //       location: user.location,
+      //       username: user.username,
+      //       posts: user.posts,
+      //       coverImg: user.coverImg,
+      //       followers: user.followers,
+      //       description: user.description
+      //     }
+      //   }
+      // });
     }
   };
 

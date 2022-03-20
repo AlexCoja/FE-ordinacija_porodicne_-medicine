@@ -21,7 +21,7 @@ import {
   TERMS_AND_CONDITION_REQUIRED_MESSAGE,
   TERMS_AND_CONDITION_TEX1,
   TERMS_AND_CONDITION_TEX2
-} from '../AuthComponents.constants';
+} from '../../AuthComponents.constants';
 
 // Utility //
 import { useRefMounted } from 'src/hooks/useRefMounted';

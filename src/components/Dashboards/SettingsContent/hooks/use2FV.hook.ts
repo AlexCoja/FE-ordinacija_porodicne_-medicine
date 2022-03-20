@@ -20,7 +20,7 @@ export const use2FV = () => {
       const result = is2FV
         ? await APIService.disable2FV(jwtToken)
         : await APIService.enable2FV(jwtToken);
-        
+
       if (result) {
         set2FV(result);
         setData(result);
@@ -32,7 +32,7 @@ export const use2FV = () => {
     } catch (e: any) {
       setError(e.message);
       setLoading(false);
-      setData('2FV enabiling failed!');
+      setData('2FV update failed!');
     }
   }, [setError, setLoading, setData]);
 

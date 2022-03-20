@@ -3,8 +3,6 @@ import { Heading } from '@/components/UI/Heading';
 import { Paragraph } from '@/components/UI/Paragraph';
 import { TokensItemTypes } from './TokensItem.types';
 
-import TokensItemStyles from './TokensItem.styles';
-
 export const TokensItem = ({ title, text }: TokensItemTypes) => {
   return (
     <div>

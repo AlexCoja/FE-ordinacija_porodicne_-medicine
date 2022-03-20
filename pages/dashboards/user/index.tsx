@@ -10,9 +10,16 @@ import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 // Components //
 import UserDashboardContent from '@/content/DashboardPages/userDashboard';
+import jwtDecode from 'jwt-decode';
+import { CurrentUser } from '@/services/api/api.types';
 
 function UserDashboard() {
-  const [is2FV, set2FV] = useState(false);
+  const jwtToken = localStorage.getItem('accessToken');
+  const userInfo: CurrentUser = jwtDecode(jwtToken);
+
+  let isEnabled = userInfo.twoFactorAuth === 'True' ? true : false;
+
+  const [is2FV, set2FV] = useState(isEnabled);
 
   return (
     <TwoFactorAuthContext.Provider value={{ is2FV, set2FV }}>

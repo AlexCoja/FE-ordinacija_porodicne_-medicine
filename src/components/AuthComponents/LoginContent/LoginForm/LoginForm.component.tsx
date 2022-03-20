@@ -27,7 +27,7 @@ import {
   PASSWORD_LABEL_PLACEHOLDER,
   PASSWORD_REQUIRED_MESSAGE,
   SIGN_IN_BUTTON
-} from '../AuthComponents.constants';
+} from '../../AuthComponents.constants';
 
 // Styles //
 import { CircularProgress, Slide } from '@mui/material';

@@ -15,7 +15,7 @@ import { CurrentUser } from '@/services/api/api.types';
 
 // Assets //
 import LockTwoToneIcon from '@mui/icons-material/LockTwoTone';
-import { VerifiedUserTwoTone } from '@mui/icons-material';
+// import { VerifiedUserTwoTone } from '@mui/icons-material';
 
 // Styles //
 import SettingsContentStyles from './SettingsContent.styles';

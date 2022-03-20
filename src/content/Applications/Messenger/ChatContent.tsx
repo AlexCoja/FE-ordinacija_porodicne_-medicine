@@ -1,5 +1,5 @@
 import { Box, Avatar, Typography, Card, styled, Divider } from '@mui/material';
-import { useAuth } from 'src/hooks/useAuth';
+// import { useAuth } from 'src/hooks/useAuth';
 import { useTranslation } from 'react-i18next';
 import {
   formatDistance,
@@ -48,7 +48,7 @@ const CardWrapperSecondary = styled(Card)(
 
 function ChatContent() {
   const { t }: { t: any } = useTranslation();
-  const { user } = useAuth();
+  // const { user } = useAuth();
 
   return (
     <Box p={3}>
@@ -144,8 +144,8 @@ function ChatContent() {
             width: 50,
             height: 50
           }}
-          alt={user.name}
-          src={user.avatar}
+          // alt={user.name}
+          // src={user.avatar}
         />
       </Box>
       <DividerWrapper>
@@ -198,8 +198,8 @@ function ChatContent() {
             width: 50,
             height: 50
           }}
-          alt={user.name}
-          src={user.avatar}
+          // alt={user.name}
+          // src={user.avatar}
         />
       </Box>
       <DividerWrapper>{t('Today')}</DividerWrapper>
@@ -302,8 +302,8 @@ function ChatContent() {
             width: 50,
             height: 50
           }}
-          alt={user.name}
-          src={user.avatar}
+          // alt={user.name}
+          // src={user.avatar}
         />
       </Box>
     </Box>
