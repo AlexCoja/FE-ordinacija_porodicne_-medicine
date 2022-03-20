@@ -12,11 +12,11 @@ import { AccessTokenData } from '@/common/types';
 
 function AdminDashboard() {
   useEffect(() => {
-    const accessToken = window.localStorage.getItem('accessToken');
+    const accessToken = localStorage.getItem('accessToken');
     const currentUser: AccessTokenData = jwtDecode(accessToken);
     if (accessToken) {
       if (currentUser.role !== 'Admin') {
-        router.push('/404')
+        router.push('/404');
       }
     }
   }, []);

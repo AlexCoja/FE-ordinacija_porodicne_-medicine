@@ -27,10 +27,9 @@ class AuthApi {
 
     return new Promise((resolve, reject) => {
       try {
-        const user = users.find((_user) => _user.email === email); //TODO: conect to BE and check if user is exsting {userID: string; role: string; isVerified: booleand}
+        const user = users.find((_user) => _user.email === email); 
 
         if (!user || user.password !== password) {
-          //TODO: Add isVerified to avoid enterence before confrming registration
           reject(new Error('Email and password combination does not match'));
           return;
         }
@@ -90,14 +89,14 @@ class AuthApi {
   }
 
   me(accessToken): Promise<User> {
-    return new Promise((resolve, reject) => {
+    return new Promise(() => {
       try {
         const { userId } = decode(accessToken) as any;
 
         const user = users.find((_user) => _user.id === userId);
 
         if (!user) {
-          reject(new Error('Invalid authorization token'));
+          // reject(new Error('Invalid authorization token'));
           return;
         }
 
@@ -117,7 +116,7 @@ class AuthApi {
         // });
       } catch (err) {
         console.error(err);
-        reject(new Error('Internal server error'));
+        // reject(new Error('Internal server error'));
       }
     });
   }

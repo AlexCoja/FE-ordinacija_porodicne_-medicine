@@ -37,7 +37,7 @@ function SidebarTopSection() {
       />
 
       <Typography
-        variant="h4"
+        variant="h5"
         sx={{
           color: `${theme.colors.alpha.trueWhite[100]}`
         }}

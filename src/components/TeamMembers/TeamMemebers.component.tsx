@@ -4,7 +4,6 @@ import { TeamMembersConstants } from './TeamMembers.constants';
 import { TeamMembersStyles } from './TeamMemebers.styles';
 import { TeamMembersItem } from './TeamMembersItem';
 import { Heading } from '../UI/Heading';
-import { Paragraph } from '../UI/Paragraph';
 import { ButtonPrimary } from '../UI/ButtonPrimary';
 
 export const TeamMembers = () => {

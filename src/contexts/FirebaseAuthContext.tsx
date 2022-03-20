@@ -70,38 +70,38 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
 
   useEffect(
     () =>
-      firebase.auth().onAuthStateChanged((user) => {
-        if (user) {
-          dispatch({
-            type: 'AUTH_STATE_CHANGED',
-            payload: {
-              isAuthenticated: true,
-              user: {
-                id: user.uid,
-                jobtitle: 'Lead Developer',
-                avatar: user.photoURL,
-                email: user.email,
-                name: user.displayName || user.email,
-                role: 'admin',
-                location: 'San Francisco, USA',
-                username: 'admin',
-                posts: '4',
-                coverImg: '/static/images/placeholders/covers/1.jpg',
-                followers: '5684',
-                description:
-                  'Lorem ipsum is placeholder text commonly used in the graphic.'
-              }
-            }
-          });
-        } else {
-          dispatch({
-            type: 'AUTH_STATE_CHANGED',
-            payload: {
-              isAuthenticated: false,
-              user: null
-            }
-          });
-        }
+      firebase.auth().onAuthStateChanged(() => {
+        // if (user) {
+        //   dispatch({
+        //     type: 'AUTH_STATE_CHANGED',
+        //     payload: {
+        //       isAuthenticated: true,
+        //       user: {
+        //         id: user.uid,
+        //         jobtitle: 'Lead Developer',
+        //         avatar: user.photoURL,
+        //         email: user.email,
+        //         name: user.displayName || user.email,
+        //         role: 'admin',
+        //         location: 'San Francisco, USA',
+        //         username: 'admin',
+        //         posts: '4',
+        //         coverImg: '/static/images/placeholders/covers/1.jpg',
+        //         followers: '5684',
+        //         description:
+        //           'Lorem ipsum is placeholder text commonly used in the graphic.'
+        //       }
+        //     }
+        //   });
+        // } else {
+        //   dispatch({
+        //     type: 'AUTH_STATE_CHANGED',
+        //     payload: {
+        //       isAuthenticated: false,
+        //       user: null
+        //     }
+        //   });
+        // }
       }),
     [dispatch]
   );

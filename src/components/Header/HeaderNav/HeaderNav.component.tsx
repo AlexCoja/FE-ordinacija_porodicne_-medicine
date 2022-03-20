@@ -4,10 +4,10 @@ import { HeaderNavStyles } from './HeaderNav.styles';
 import { HEADER_NAV_LINKS } from './HeaderNav.constants';
 import router from 'next/router';
 
-export const HeaderNav = (props) => {
-  const activateNavHandler = function () {
-    props.showMenuFunction();
-  };
+export const HeaderNav = () => {
+  // const activateNavHandler = function () {
+  //   props.showMenuFunction();
+  // };
   return (
     <HeaderNavStyles.Ul>
       {HEADER_NAV_LINKS.map((link) => (

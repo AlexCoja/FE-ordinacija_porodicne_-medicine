@@ -3,7 +3,7 @@ import * as Yup from 'yup';
 import { Formik } from 'formik';
 import { useTranslation } from 'react-i18next';
 import { wait } from 'src/utils/wait';
-import { useAuth } from 'src/hooks/useAuth';
+// import { useAuth } from 'src/hooks/useAuth';
 
 import {
   styled,
@@ -78,7 +78,7 @@ function PageHeader() {
   const { t }: { t: any } = useTranslation();
   const [open, setOpen] = useState(false);
   const { enqueueSnackbar } = useSnackbar();
-  const { user } = useAuth();
+  // const { user } = useAuth();
 
   const [publicProfile, setPublicProfile] = useState({
     public: true
@@ -319,8 +319,8 @@ function PageHeader() {
                       <AvatarWrapper>
                         <Avatar
                           variant="rounded"
-                          alt={user.name}
-                          src={user.avatar}
+                          // alt={user.name}
+                          // src={user.avatar}
                         />
                         <ButtonUploadWrapper>
                           <Input
