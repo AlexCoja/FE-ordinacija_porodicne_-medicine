@@ -14,7 +14,7 @@ import {
   useTheme
 } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import { useAuth } from 'src/hooks/useAuth';
+// import { useAuth } from 'src/hooks/useAuth';
 import ExpandMoreTwoToneIcon from '@mui/icons-material/ExpandMoreTwoTone';
 import { buildStyles } from 'react-circular-progressbar';
 import Gauge from '@/components/ThemeComponents/Gauge';
@@ -23,7 +23,7 @@ function ProfileGoals() {
   const { t }: { t: any } = useTranslation();
   const actionRef1 = useRef<any>(null);
   const [openPeriod, setOpenMenuPeriod] = useState<boolean>(false);
-  const { user } = useAuth();
+  // const { user } = useAuth();
   const theme = useTheme();
 
   const data = {
@@ -94,8 +94,8 @@ function ProfileGoals() {
             height: theme.spacing(9)
           }}
           variant="rounded"
-          alt={user.name}
-          src={user.avatar}
+          // alt={user.name}
+          // src={user.avatar}
         />
         <Box>
           <Typography
@@ -105,7 +105,7 @@ function ProfileGoals() {
             }}
             gutterBottom
           >
-            {user.name}
+            {/* {user.name} */}
           </Typography>
           <Typography variant="subtitle2">San Francisco, USA</Typography>
         </Box>

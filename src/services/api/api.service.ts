@@ -68,9 +68,8 @@ export class APIService {
       method: 'GET',
       headers: {
         Accept: '*/*',
-        'Access-Control-Allow-Origin': '*',
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${jwtToken}`
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
       }
     };
 
@@ -82,14 +81,14 @@ export class APIService {
     const requestOptions = {
       method: 'GET',
       headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${jwtToken}`
-      },
-      body: JSON.stringify({ code: code })
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
     };
 
     const response = await fetch(
-      BASE_URL + API_URL.verifyQRCode,
+      BASE_URL + API_URL.verifyQRCode + `?code=${code}`,
       requestOptions
     );
     return await response.json();
@@ -100,12 +99,44 @@ export class APIService {
     const requestOptions = {
       method: 'PATCH',
       headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${jwtToken}`
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
       }
     };
 
     const response = await fetch(BASE_URL + API_URL.enable2FV, requestOptions);
+    return await response.json();
+  };
+
+  public static disable2FV = async (jwtToken: string) => {
+    const requestOptions = {
+      method: 'PATCH',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(BASE_URL + API_URL.disable2FV, requestOptions);
+    return await response.json();
+  };
+
+  public static getSumSubAccessToken = async (jwtToken: string) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getSumSubAccessToken,
+      requestOptions
+    );
     return await response.json();
   };
 }

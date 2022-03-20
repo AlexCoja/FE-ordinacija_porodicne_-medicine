@@ -38,12 +38,15 @@ export type ChangePasswordResponse = {
 
 // QR Code Section //
 export type QRCodeResponse = {
-  base64Image?: string;
-  validationResponse?: string;
+  qrImage: string;
+};
+
+export type VerifyQRCodeResponse = {
+  currentUser: CurrentUser;
+  isValid: boolean;
 };
 
 // 2FV //
-
 
 // user info //
 export type CurrentUser = {

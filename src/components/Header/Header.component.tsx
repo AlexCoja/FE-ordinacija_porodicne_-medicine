@@ -6,18 +6,18 @@ import menuSvg from '@/public/static/images/menu-svg.svg';
 import { HeaderNav } from './HeaderNav/HeaderNav.component';
 import { HeaderAcc } from './HeaderAcc';
 import { HeaderMobileTrigger } from './HeaderMobileTrigger';
-import { HeaderProps } from './Header.types';
+// import { HeaderProps } from './Header.types';
 
-export const Header = ({ isThere }: HeaderProps) => {
+export const Header = () => {
   const [showMenu, setShowMenu] = useState(false);
-  const nextApp = document.querySelector('#__next');
+  // const nextApp = document.querySelector('#__next');
   const showMenuHandler = function () {
     if (!showMenu) {
       setShowMenu(true);
-      nextApp.style.overflow = 'hidden';
+      // nextApp.style.overflow = 'hidden';
     } else {
       setShowMenu(false);
-      nextApp.style.overflow = 'auto';
+      // nextApp.style.overflow = 'auto';
     }
   };
   useEffect(() => {
