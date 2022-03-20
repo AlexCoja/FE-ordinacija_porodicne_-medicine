@@ -3,9 +3,10 @@ import Image from 'next/image';
 
 const Wrapper = styled.div`
   width: 100%;
-  height: 100vh;
+  height: calc(100vh - 72px);
   display: grid;
   grid-template: auto / 1fr 1fr;
+  max-height: 900px;
   @media (orientation: portrait) {
     display: flex;
     flex-direction: column;
@@ -13,21 +14,12 @@ const Wrapper = styled.div`
   }
 `;
 
-const VisualImg = styled(Image)`
-  // height: 35vh !important;
-  width: auto;
-`;
-
 const Content = styled.div`
   display: flex;
   align-items: flex-end;
   padding-bottom: 96px;
-  padding-right: 48px;
-  font-size: 56px;
-  letter-spacing: -0.03em;
-  line-height: 120%;
+  padding-right: 56px;
   @media (orientation: portrait) {
-    font-size: 40px;
     padding: 0;
     padding-top: 144px;
     padding-bottom: 48px;
@@ -35,12 +27,33 @@ const Content = styled.div`
 `;
 const Visual = styled.div`
   position: relative;
-  background-color: var(--primary9);
-  // height: 100px;
+  background: rgb(223, 18, 71);
+  overflow: hidden;
+
+  background: linear-gradient(
+    260deg,
+    rgba(223, 18, 71, 0.16) 0%,
+    rgba(180, 14, 157, 0) 50%,
+    rgba(136, 10, 242, 0.16) 100%
+  );
+  img {
+    object-fit: cover;
+    height: 85%;
+    bottom: 0;
+    position: absolute;
+    min-width: 150%;
+    transform-origin: bottom;
+  }
   @media (orientation: portrait) {
     height: 70vh;
   }
 `;
+
+const VisualImg = styled(Image)`
+  height: 35vh !important;
+  width: auto;
+`;
+
 const HeroSectionStyles = {
   Wrapper,
   Content,

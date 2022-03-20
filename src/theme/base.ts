@@ -74,6 +74,7 @@ declare module '@mui/material/styles' {
         light: string;
         main: string;
         dark: string;
+        purplish: string;
       };
       success: {
         lighter: string;

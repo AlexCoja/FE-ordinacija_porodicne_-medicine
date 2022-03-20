@@ -1,15 +1,12 @@
 export interface User {
   id: string;
-  avatar: string;
-  email: string;
-  name: string;
-  jobtitle: string;
-  username: string;
-  location: string;
   role: string;
-  posts: string;
-  coverImg: string;
-  followers: string;
-  description: string;
+  twoFactorAuth: string;
+  email: string;
+  state: string;
+  tokenDateIssued: string;
+  exp?: number;
+  iat?: number;
+  nbf?: number;
   [key: string]: any;
 }

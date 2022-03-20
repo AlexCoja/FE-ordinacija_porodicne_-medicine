@@ -1,0 +1,59 @@
+// Login //
+export type LoginResponseData = {
+  id: string;
+  role: string;
+  twoFactorAuth: string;
+  email: string;
+  state: string;
+  tokenDateIssued: string;
+  exp?: number;
+  iat?: number;
+  nbf?: number;
+};
+
+export type LoginDataParams = {
+  email: string;
+  password: string;
+};
+
+// Register //
+export type RegisterResponseData = {
+  userId: string;
+};
+
+export type RegisterDataParams = {
+  email: string;
+  password: string;
+};
+
+// Recover Password //
+export type RecoverPasswordResponse = {
+  userId: string;
+};
+
+// Change Password //
+export type ChangePasswordResponse = {
+  userId: string;
+};
+
+// QR Code Section //
+export type QRCodeResponse = {
+  base64Image?: string;
+  validationResponse?: string;
+};
+
+// 2FV //
+
+
+// user info //
+export type CurrentUser = {
+  id: string;
+  role: string;
+  twoFactorAuth: string;
+  email: string;
+  state: string;
+  tokenDateIssued: string;
+  exp?: number;
+  iat?: number;
+  nbf?: number;
+};

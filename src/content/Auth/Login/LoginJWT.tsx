@@ -26,8 +26,8 @@ export const LoginJWT: FC = (props) => {
 
   const formik = useFormik({
     initialValues: {
-      email: 'demo@example.com',
-      password: 'TokyoPass1@',
+      email: '',
+      password: '',
       terms: true,
       submit: null
     },
