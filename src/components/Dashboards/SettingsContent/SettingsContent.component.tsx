@@ -1,6 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import jwtDecode from 'jwt-decode';
 
 // Components //
 import Text from '@/components/ThemeComponents/Text';
@@ -8,10 +6,7 @@ import SumsubWebSdk from '@sumsub/websdk-react';
 
 // Hooks //
 import { use2FV, useSumSub } from './hooks';
-import { useTwoFactorAuthContext } from '@/contexts/TwoFactorAuthContext';
-
-// Types //
-import { CurrentUser } from '@/services/api/api.types';
+import { useSelector } from '@/store';
 
 // Assets //
 import LockTwoToneIcon from '@mui/icons-material/LockTwoTone';
@@ -32,35 +27,32 @@ import {
 } from '@mui/material';
 
 export const SettingsContent = () => {
-  const [update2FV, { data: isEnabled }] = use2FV();
-  const { is2FV } = useTwoFactorAuthContext();
+  const [updateTwoFV] = use2FV();
   const [getSumSubAccessToken, { data: accessToken }] = useSumSub();
 
-  const { t }: { t: any } = useTranslation();
+  const current2FValue = useSelector((state) => state.twoFactorAuth.is2FV);
+  const currentUserRole = useSelector((state) => state.userInfo.role);
 
   const [checked, setChecked] = useState(false);
   const [sumSubAccessToken, setSumSubAccessToken] = useState('');
 
-  const jwtToken = localStorage.getItem('accessToken');
-  const userInfo: CurrentUser = jwtDecode(jwtToken);
-
   const handleToggle = () => () => {
     if (!checked) {
       setChecked(true);
-      update2FV();
+      updateTwoFV(true);
     } else {
       setChecked(false);
-      update2FV();
+      updateTwoFV(false);
     }
   };
 
   useEffect(() => {
-    if (is2FV && isEnabled) {
+    if (current2FValue) {
       setChecked(true);
     } else {
       setChecked(false);
     }
-  }, [is2FV, isEnabled]);
+  }, [current2FValue]);
 
   useEffect(() => {
     getSumSubAccessToken();
@@ -87,7 +79,7 @@ export const SettingsContent = () => {
     >
       <Grid item lg={6} xs={12}>
         <Card>
-          <CardHeader title={t('Account Security')} />
+          <CardHeader title={'Account Security'} />
           <Divider />
           <List disablePadding>
             <ListItem
@@ -107,7 +99,7 @@ export const SettingsContent = () => {
                 )}
               </ListItemAvatar>
               <ListItemText
-                primary={<Text color="black">{t('2FA Authentication')}</Text>}
+                primary={<Text color="black">{'2FA Authentication'}</Text>}
                 primaryTypographyProps={{
                   variant: 'body1',
                   fontWeight: 'bold',
@@ -117,9 +109,9 @@ export const SettingsContent = () => {
                 }}
                 secondary={
                   checked ? (
-                    <Text color="success">{t('Enabled')}</Text>
+                    <Text color="success">{'Enabled'}</Text>
                   ) : (
-                    <Text color="error">{t('Disabled')}</Text>
+                    <Text color="error">{'Disabled'}</Text>
                   )
                 }
                 secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
@@ -132,7 +124,7 @@ export const SettingsContent = () => {
               />
             </ListItem>
             <Divider />
-            {userInfo.role === 'User' ? (
+            {currentUserRole === 'User' ? (
               // <ListItem
               //   sx={{
               //     py: 2

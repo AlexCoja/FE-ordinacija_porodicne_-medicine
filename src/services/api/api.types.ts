@@ -50,13 +50,14 @@ export type VerifyQRCodeResponse = {
 
 // user info //
 export type CurrentUser = {
-  id: string;
-  role: string;
-  twoFactorAuth: string;
-  email: string;
-  state: string;
-  tokenDateIssued: string;
+  id?: string;
+  role?: string;
+  twoFactorAuth?: string;
+  email?: string;
+  state?: string;
+  tokenDateIssued?: string;
   exp?: number;
   iat?: number;
   nbf?: number;
+  lastlogin?: string;
 };

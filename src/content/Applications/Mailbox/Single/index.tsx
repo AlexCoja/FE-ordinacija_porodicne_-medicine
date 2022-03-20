@@ -21,7 +21,7 @@ import {
 import NextLink from 'next/link';
 
 import { useDispatch, useSelector } from 'src/store';
-import { getMail } from 'src/slices/mailbox';
+import { getMail } from '@/slices/themeSlices/mailbox';
 import { useTranslation } from 'react-i18next';
 import ArrowBackTwoToneIcon from '@mui/icons-material/ArrowBackTwoTone';
 import ArchiveTwoToneIcon from '@mui/icons-material/ArchiveTwoTone';

@@ -16,7 +16,7 @@ import {
 } from '@mui/material';
 import { useDispatch, useSelector } from 'src/store';
 import type { RootState } from 'src/store';
-import { updateList } from 'src/slices/projects_board';
+import { updateList } from '@/slices/themeSlices/projects_board';
 import type { List as ListType } from 'src/models/projects_board';
 import Task from './Task';
 import Label from '@/components/ThemeComponents/Label';

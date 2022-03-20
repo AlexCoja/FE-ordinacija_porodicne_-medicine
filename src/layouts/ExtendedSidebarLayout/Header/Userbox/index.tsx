@@ -24,8 +24,7 @@ import { Chart } from '@/components/ThemeComponents/Chart';
 import type { ApexOptions } from 'apexcharts';
 import Text from '@/components/ThemeComponents/Text';
 import MonetizationOnTwoToneIcon from '@mui/icons-material/MonetizationOnTwoTone';
-import jwtDecode from 'jwt-decode';
-import { CurrentUser } from '@/services/api/api.types';
+import { useSelector } from '@/store';
 
 // const DotLegend = styled('span')(
 //   ({ theme }) => `
@@ -119,14 +118,13 @@ function HeaderUserbox() {
   const router = useRouter();
 
   const { logout } = useAuth();
-
-  const jwtToken = localStorage.getItem('accessToken');
-  const currentUser: CurrentUser = jwtDecode(jwtToken);
+  const currentUserEmail = useSelector((state) => state.userInfo.email);
+  const lastLogin = useSelector((state) => state.userInfo.lastLogin);
 
   const user = {
     avatar: '/static/images/avatars/1.jpg',
-    name: currentUser.email,
-    jobtitle: currentUser.role === 'Admin' ? 'Administrator' : 'User'
+    name: currentUserEmail,
+    jobtitle: lastLogin
   };
 
   const ref = useRef<any>(null);

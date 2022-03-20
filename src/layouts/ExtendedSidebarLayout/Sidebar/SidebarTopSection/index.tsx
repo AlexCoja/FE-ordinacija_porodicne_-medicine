@@ -1,19 +1,15 @@
+import { useSelector } from '@/store';
 import { Avatar, Box, Typography, useTheme } from '@mui/material';
-
-//
-import jwtDecode from 'jwt-decode';
-import { CurrentUser } from '@/services/api/api.types';
 
 function SidebarTopSection() {
   const theme = useTheme();
-
-  const jwtToken = localStorage.getItem('accessToken');
-  const currentUser: CurrentUser = jwtDecode(jwtToken);
+  const lastLogin = useSelector((state) => state.userInfo.lastLogin);
+  const currentUserEmail = useSelector((state) => state.userInfo.email);
 
   const user = {
-    avatar: '/static/images/avatars/1.jpg', //TODO: Handle user photo or empty avatar
-    name: currentUser.email,
-    jobtitle: currentUser.role === 'Admin' ? 'Administrator' : 'User'
+    avatar: '/static/images/avatars/1.jpg',
+    name: currentUserEmail,
+    jobtitle: 'Last Login: ' + lastLogin
   };
 
   return (
