@@ -1,7 +1,7 @@
 // import Footer from '@/components/ThemeComponents/Footer'
 
 import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
-import { KYCBanner } from '@/components/KYCBanner';
+import { KYCBanner } from '@/components/Dashboards/KYCBanner';
 
 function UserDashboardContent() {
   return (
