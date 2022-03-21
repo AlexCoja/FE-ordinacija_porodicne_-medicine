@@ -1,6 +1,6 @@
 import React from 'react';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { Header } from '@/components/Home/Header';
+import { Footer } from '@/components/Home/Footer';
 import { PageWrapper } from '@/components/UI/PageWrapper';
 import { Paragraph } from '@/components/UI/Paragraph';
 import { Heading } from '@/components/UI/Heading';

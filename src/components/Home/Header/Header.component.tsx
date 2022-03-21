@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { SectionWrapper } from '../UI/SectionWrapper';
+import { SectionWrapper } from '../../UI/SectionWrapper';
 import { HeaderStyles } from './Header.styles';
 import logoPrimary from '@/public/static/images/logo/logo-primary.svg';
 import menuSvg from '@/public/static/images/menu-svg.svg';

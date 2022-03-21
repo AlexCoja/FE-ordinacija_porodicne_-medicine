@@ -1,10 +1,10 @@
 import React from 'react';
-import { SectionWrapper } from '../UI/SectionWrapper';
+import { SectionWrapper } from '../../UI/SectionWrapper';
 import { TeamMembersConstants } from './TeamMembers.constants';
 import { TeamMembersStyles } from './TeamMemebers.styles';
 import { TeamMembersItem } from './TeamMembersItem';
-import { Heading } from '../UI/Heading';
-import { ButtonPrimary } from '../UI/ButtonPrimary';
+import { Heading } from '../../UI/Heading';
+import { ButtonPrimary } from '../../UI/ButtonPrimary';
 
 export const TeamMembers = () => {
   return (

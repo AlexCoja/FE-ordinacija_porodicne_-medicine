@@ -1,5 +1,5 @@
 import React from 'react';
-import { SectionWrapper } from '../UI/SectionWrapper';
+import { SectionWrapper } from '../../UI/SectionWrapper';
 import logoPrimary from '@/public/static/images/logo/logo-primary.svg';
 import { FooterSocial } from './FooterSocial';
 import { FooterStyles } from './Footer.styles';

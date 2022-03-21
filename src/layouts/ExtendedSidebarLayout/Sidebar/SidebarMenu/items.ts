@@ -47,11 +47,7 @@ const menuItems = () => {
         {
           name: 'Settings',
           icon: Settings,
-          link: `${
-            currentUserRole === 'Admin'
-              ? '/dashboards/admin/settings'
-              : '/dashboards/user/settings'
-          }`
+          link: '/dashboards/settings'
         }
       ]
     }
