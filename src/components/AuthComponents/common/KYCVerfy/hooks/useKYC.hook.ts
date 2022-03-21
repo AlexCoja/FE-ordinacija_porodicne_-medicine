@@ -13,7 +13,7 @@ import { KYCSumSubTypes } from '@/services/api/api.types';
 
 export const useKYC = () => {
   const {} = useApi<KYCSumSubTypes>();
-  const dispatch = useDispatch;
+  const dispatch = useDispatch();
 
   const updateKYCStatus = useCallback(async () => {
     try {
