@@ -7,7 +7,8 @@ export const API_URL = {
   verifyQRCode: 'api/User/VerifyTotpCode',
   enable2FV: 'api/User/EnableTwoFactorAuthentication',
   disable2FV: 'api/User/DisableTwoFactorAuthentication',
-  getSumSubAccessToken: 'api/Configuration/GenerateSumSubAccessToken'
+  getSumSubAccessToken: 'api/Configuration/GenerateSumSubAccessToken',
+  checkKYCStatus: ''
 };
 
 export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;

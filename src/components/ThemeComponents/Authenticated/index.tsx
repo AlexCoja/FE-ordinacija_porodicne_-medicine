@@ -10,6 +10,7 @@ import { useDispatch } from '@/store';
 import { updateUserInfo } from '@/slices/userInfo.slice';
 import { update2FV } from '@/slices/twoFactorAuth.slice';
 import { CurrentUser } from '@/services/api/api.types';
+import { updateKYC } from '@/slices/kycVerified.slice';
 
 interface AuthenticatedProps {
   children: ReactNode;
@@ -42,6 +43,7 @@ export const Authenticated: FC<AuthenticatedProps> = (props) => {
 
         dispatch(updateUserInfo(userInfo));
         dispatch(update2FV(current2FV === 'true' ? true : false));
+        dispatch(updateKYC(userInfo.state));
       }
       setVerified(true);
 

@@ -6,8 +6,12 @@ import { useApi } from '@/hooks/useApi';
 /* Services */
 import { APIService } from 'src/services/api';
 
+// Types //
+import { KYCResponseTypes } from '@/services/api/api.types';
+
 export const useSumSub = () => {
-  const { data, setData, loading, setLoading, error, setError } = useApi();
+  const { data, setData, loading, setLoading, error, setError } =
+    useApi<KYCResponseTypes>();
 
   const getSumSubAccessToken = useCallback(async () => {
     const jwtToken = localStorage.getItem('accessToken');
@@ -15,7 +19,10 @@ export const useSumSub = () => {
     setLoading(true);
 
     try {
-      const result = await APIService.getSumSubAccessToken(jwtToken);
+      const result: KYCResponseTypes = await APIService.getSumSubAccessToken(
+        jwtToken
+      );
+
       if (result) {
         setData(result);
       } else {
@@ -26,7 +33,7 @@ export const useSumSub = () => {
     } catch (e: any) {
       setError(e.message);
       setLoading(false);
-      setData('SumSub token invalid!');
+      // setData('SumSub token invalid!');
     }
   }, [setError, setLoading, setData]);
 

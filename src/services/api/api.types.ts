@@ -61,3 +61,14 @@ export type CurrentUser = {
   nbf?: number;
   lastlogin?: string;
 };
+
+// KYC //
+
+export type KYCResponseTypes = {
+  token: string;
+  userId: string;
+};
+
+export type KYCSumSubTypes = {
+  message: string;
+};
