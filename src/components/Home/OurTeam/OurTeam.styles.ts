@@ -28,25 +28,29 @@ const ListingInner = styled.div`
 `;
 
 const ListingGradient = styled.div`
-position: absolute;
-left: 0;
-top: 0;
-background: rgb(228, 4, 4);
-background: linear-gradient(
-  90deg,
-  rgba(228, 4, 4, 1) 0%,
-  rgba(110, 7, 240, 1) 33%,
-  rgba(189, 0, 255, 1) 66%,
-  rgba(38, 165, 192, 1) 100%
-);
-width: 100%;
-height: 500px;
-opacity: 0.24;
--webkit-mask-image: linear-gradient(rgba(0, 0, 0, 0) 0%, black 0%, black 0%, rgba(0, 0, 0, 0) 100%);
-@media (orientation: portrait) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  background: rgb(228, 4, 4);
+  background: linear-gradient(
+    90deg,
+    rgba(228, 4, 4, 1) 0%,
+    rgba(110, 7, 240, 1) 33%,
+    rgba(189, 0, 255, 1) 66%,
+    rgba(38, 165, 192, 1) 100%
+  );
+  width: 100%;
+  height: 500px;
+  opacity: 0.24;
+  -webkit-mask-image: linear-gradient(
+    rgba(0, 0, 0, 0) 0%,
+    black 0%,
+    black 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  /* @media (orientation: portrait) {
     // height: 60%;
-}
-}
+} */
 `;
 
 export const OurTeamStyles = {

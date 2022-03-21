@@ -1,8 +1,8 @@
 import React from 'react';
-import { Header } from '@/components/Header';
-import { Footer } from '@/components/Footer';
+import { Header } from '@/components/Home/Header';
+import { Footer } from '@/components/Home/Footer';
 import { PageWrapper } from '@/components/UI/PageWrapper';
-import { OurTeam } from '@/components/OurTeam';
+import { OurTeam } from '@/components/Home/OurTeam';
 
 function OurTeamPage() {
   return (

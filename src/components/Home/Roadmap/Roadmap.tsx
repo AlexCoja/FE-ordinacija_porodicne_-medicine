@@ -1,7 +1,7 @@
 import React from 'react';
-import { Heading } from '../UI/Heading';
-import { Paragraph } from '../UI/Paragraph';
-import { SectionWrapper } from '../UI/SectionWrapper';
+import { Heading } from '../../UI/Heading';
+import { Paragraph } from '../../UI/Paragraph';
+import { SectionWrapper } from '../../UI/SectionWrapper';
 import { RoadmapStyles } from './Roadmap.styles';
 import { RoadmapConstants } from './Roadmap.constants';
 

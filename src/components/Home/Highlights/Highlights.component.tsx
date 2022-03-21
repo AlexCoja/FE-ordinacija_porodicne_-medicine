@@ -1,10 +1,10 @@
 import React from 'react';
-import { SectionWrapper } from '../UI/SectionWrapper';
+import { SectionWrapper } from '../../UI/SectionWrapper';
 import { HighlightsStyle } from './Highlights.styels';
 import { HighlightItem } from './HighlightItem/HighlightItem.component';
 import HighlightsConstants from './Highlights.constants';
-import { Heading } from '../UI/Heading';
-import { Paragraph } from '../UI/Paragraph';
+import { Heading } from '../../UI/Heading';
+import { Paragraph } from '../../UI/Paragraph';
 
 export const Highlights = () => {
   return (

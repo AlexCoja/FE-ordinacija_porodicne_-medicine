@@ -398,7 +398,8 @@ export const PureLightTheme = createTheme({
             colors.primary.light
         },
         ':root': {
-          '--swiper-theme-color': colors.primary.main
+          '--swiper-theme-color': colors.primary.main,
+          '--primary10': colors.layout.general.bodyBg
         },
         code: {
           background: colors.info.lighter,
@@ -1190,8 +1191,7 @@ export const PureLightTheme = createTheme({
     borderRadius: 10
   },
   typography: {
-    fontFamily:
-      '"Montserrat"',
+    fontFamily: '"Montserrat"',
     h1: {
       fontWeight: 700,
       fontSize: 35

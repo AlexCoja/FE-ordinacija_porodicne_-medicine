@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import { Heading } from '../UI/Heading';
-import { Paragraph } from '../UI/Paragraph';
-import { SectionWrapper } from '../UI/SectionWrapper';
+import { Heading } from '../../UI/Heading';
+import { Paragraph } from '../../UI/Paragraph';
+import { SectionWrapper } from '../../UI/SectionWrapper';
 import TokensStyles from './Tokens.styles';
-import { TokensItem } from './TokensItem/';
+import { TokensItem } from './TokensItem';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { TokensConstants } from './Tokens.constants';

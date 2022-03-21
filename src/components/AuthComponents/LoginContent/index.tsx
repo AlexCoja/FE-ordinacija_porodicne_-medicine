@@ -5,7 +5,7 @@ import BaseLayout from 'src/layouts/BaseLayout';
 import { Guest } from '@/components/ThemeComponents/Guest';
 import { LoginForm } from '@/components/AuthComponents/LoginContent/LoginForm';
 import Link from '@/components/ThemeComponents/Link';
-import { Header } from '@/components/Header';
+import { Header } from '@/components/Home/Header';
 
 // Routes //
 import { RegisterRoute } from '@/common/routes';

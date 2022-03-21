@@ -1,12 +1,12 @@
 import React from 'react';
-import { ButtonPrimary } from '../UI/ButtonPrimary';
-import { SectionWrapper } from '../UI/SectionWrapper';
+import { ButtonPrimary } from '../../UI/ButtonPrimary';
+import { SectionWrapper } from '../../UI/SectionWrapper';
 import VissionConstants from './Vission.constants';
-import { Heading } from '../UI/Heading';
-import { Paragraph } from '../UI/Paragraph';
+import { Heading } from '../../UI/Heading';
+import { Paragraph } from '../../UI/Paragraph';
 import { VissionStyles } from './Vission.styles';
 import Image from 'next/image';
-import VissionImg from '../../assets/images/vission-image.png';
+import VissionImg from '@/assets/images/vission-image.png';
 
 export const Vission = () => {
   return (

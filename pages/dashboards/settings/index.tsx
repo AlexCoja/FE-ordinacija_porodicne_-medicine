@@ -3,23 +3,23 @@ import Head from 'next/head';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
-import DashboardCryptoContent from 'src/content/DashboardPages/crypto';
+import { SettingsContent } from '@/components/Dashboards/SettingsContent';
 
-function DashboardCrypto() {
+function Settings() {
   return (
     <>
       <Head>
-        <title>Crypto Dashboard</title>
+        <title> Settings | Dexstar</title>
       </Head>
-      <DashboardCryptoContent />
+      <SettingsContent />
     </>
   );
 }
 
-DashboardCrypto.getLayout = (page) => (
+Settings.getLayout = (page) => (
   <Authenticated>
     <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
   </Authenticated>
 );
 
-export default DashboardCrypto;
+export default Settings;
