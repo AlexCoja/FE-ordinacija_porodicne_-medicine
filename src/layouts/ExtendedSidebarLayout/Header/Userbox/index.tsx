@@ -20,10 +20,10 @@ import {
 import { useTranslation } from 'react-i18next';
 import LockOpenTwoToneIcon from '@mui/icons-material/LockOpenTwoTone';
 // import ChevronRightTwoToneIcon from '@mui/icons-material/ChevronRightTwoTone';
-import { Chart } from '@/components/ThemeComponents/Chart';
+
 import type { ApexOptions } from 'apexcharts';
-import Text from '@/components/ThemeComponents/Text';
-import MonetizationOnTwoToneIcon from '@mui/icons-material/MonetizationOnTwoTone';
+import { UserBoxStyles } from './UserBox.styles';
+
 import jwtDecode from 'jwt-decode';
 import { CurrentUser } from '@/services/api/api.types';
 
@@ -220,9 +220,13 @@ function HeaderUserbox() {
 
   return (
     <>
-      <UserBoxButton color="primary" ref={ref} onClick={handleOpen}>
-        <UserAvatar alt={user.name} src={user.avatar} />
-      </UserBoxButton>
+      <UserBoxStyles.Wrapper ref={ref} onClick={handleOpen}>
+        <p>{user.name}</p>
+        <UserBoxButton color="primary">
+          <UserAvatar alt={user.name} />
+        </UserBoxButton>
+      </UserBoxStyles.Wrapper>
+
       <Popover
         disableScrollLock
         anchorEl={ref.current}
@@ -256,60 +260,9 @@ function HeaderUserbox() {
             mb: 0
           }}
         />
-        {/* <MenuListWrapperPrimary disablePadding>
-          <MenuItem>
-            <ListItemText
-              primaryTypographyProps={{
-                variant: 'h5'
-              }}
-              primary={t('My account')}
-            />
-            <ChevronRightTwoToneIcon
-              sx={{
-                color: `${theme.colors.alpha.black[30]}`,
-                opacity: 0.8
-              }}
-            />
-          </MenuItem>
-          <MenuItem>
-            <ListItemText
-              primaryTypographyProps={{
-                variant: 'h5'
-              }}
-              primary={t('Profile settings')}
-            />
-            <Box display="flex" alignItems="center">
-              <DotLegend
-                style={{
-                  background: `${theme.colors.warning.main}`
-                }}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  ml: 1,
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </Box>
-          </MenuItem>
-          <MenuItem>
-            <ListItemText
-              primaryTypographyProps={{
-                variant: 'h5'
-              }}
-              primary={t('Active tasks')}
-            />
-            <ChevronRightTwoToneIcon
-              sx={{
-                color: `${theme.colors.alpha.black[30]}`,
-                opacity: 0.8
-              }}
-            />
-          </MenuItem>
-        </MenuListWrapperPrimary> */}
+
         <Divider />
-        <Box m={1}>
+        {/* <Box m={1}>
           <Box px={2} pt={1} pb={0.5} display="flex" alignItems="flex-start">
             <Text color="warning">
               <MonetizationOnTwoToneIcon fontSize="large" />
@@ -327,7 +280,7 @@ function HeaderUserbox() {
             type="line"
             height={60}
           />
-        </Box>
+        </Box> */}
         <Divider />
         <Box m={1}>
           <Button color="primary" fullWidth onClick={handleLogout}>

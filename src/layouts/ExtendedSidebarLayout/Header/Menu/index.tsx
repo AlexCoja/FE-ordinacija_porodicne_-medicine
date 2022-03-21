@@ -3,12 +3,9 @@ import {
   Box,
   Button,
   useTheme,
-  CardActionArea,
   Typography,
   MenuList,
-  Grid,
   Divider,
-  Card,
   MenuItem,
   ListItemText,
   alpha,
@@ -16,48 +13,24 @@ import {
   Stack,
   styled
 } from '@mui/material';
-import Link from '@/components/ThemeComponents/Link';
 
 import { useTranslation } from 'react-i18next';
 import KeyboardArrowDownTwoToneIcon from '@mui/icons-material/KeyboardArrowDownTwoTone';
 import ChevronRightTwoToneIcon from '@mui/icons-material/ChevronRightTwoTone';
-import Text from '@/components/ThemeComponents/Text';
-import AccountTreeTwoToneIcon from '@mui/icons-material/AccountTreeTwoTone';
-import PeopleOutlineTwoToneIcon from '@mui/icons-material/PeopleOutlineTwoTone';
-import DashboardCustomizeTwoToneIcon from '@mui/icons-material/DashboardCustomizeTwoTone';
-import ContactSupportTwoToneIcon from '@mui/icons-material/ContactSupportTwoTone';
-
-const LabelWrapper = styled(Box)(
-  ({ theme }) => `
-  font-size: ${theme.typography.pxToRem(10)};
-  font-weight: bold;
-  text-transform: uppercase;
-  border-radius: ${theme.general.borderRadiusSm};
-  padding: ${theme.spacing(0.5, 1, 0.4)};
-`
-);
-
-const CardActionAreaWrapper = styled(CardActionArea)(
-  ({ theme }) => `
-      .MuiTouchRipple-root {
-        opacity: .2;
-      }
-
-      .MuiCardActionArea-focusHighlight {
-        background: ${theme.colors.primary.main};
-      }
-
-      &:hover {
-        .MuiCardActionArea-focusHighlight {
-          opacity: .05;
-        }
-      }
-`
-);
+import { CONTRIBUTE_ITEMS } from './Menu.constants';
+import { MenuStyles } from './Menu.styles';
+import { MenuProps } from './Menu.types';
+import BackBtnIcon from '@/public/static/images/back-btn-icon.svg';
+import CopyBtnIcon from '@/public/static/images/copy-btn-icon.svg';
 
 const MenuListWrapperSecondary = styled(MenuList)(
   ({ theme }) => `
   padding: ${theme.spacing(3)};
+  display: grid;
+  grid-template: auto / 1fr;
+  @media (min-width: 500px){
+    grid-template: auto / 1fr 1fr;
+  }
 
   & .MuiMenuItem-root {
       border-radius: 50px;
@@ -81,69 +54,7 @@ const MenuListWrapperSecondary = styled(MenuList)(
 `
 );
 
-const MenuListWrapperSuccess = styled(MenuList)(
-  ({ theme }) => `
-  padding: ${theme.spacing(3)};
-
-  & .MuiMenuItem-root {
-      border-radius: 50px;
-      padding: ${theme.spacing(1, 1, 1, 2.5)};
-      min-width: 200px;
-      margin-bottom: 2px;
-      position: relative;
-      color: ${theme.colors.success.main};
-
-      &.Mui-selected,
-      &:hover,
-      &.MuiButtonBase-root:active {
-          background: ${theme.colors.success.lighter};
-          color: ${theme.colors.success.dark};
-      }
-
-      &:last-child {
-          margin-bottom: 0;
-      }
-    }
-`
-);
-
-const MenuListWrapperError = styled(MenuList)(
-  ({ theme }) => `
-  padding: ${theme.spacing(3)};
-
-  & .MuiMenuItem-root {
-      border-radius: 50px;
-      padding: ${theme.spacing(1, 1, 1, 2.5)};
-      min-width: 200px;
-      margin-bottom: 2px;
-      position: relative;
-      color: ${theme.colors.error.main};
-
-      &.Mui-selected,
-      &:hover,
-      &.MuiButtonBase-root:active {
-          background: ${theme.colors.error.lighter};
-          color: ${theme.colors.error.dark};
-      }
-
-      &:last-child {
-          margin-bottom: 0;
-      }
-    }
-`
-);
-
-const DotLegend = styled('span')(
-  ({ theme }) => `
-    border-radius: 22px;
-    width: ${theme.spacing(1.4)};
-    height: ${theme.spacing(1.45)};
-    display: inline-block;
-    border: ${theme.colors.alpha.white[100]} solid 2px;
-`
-);
-
-function HeaderMenu() {
+function HeaderMenu({ contributionKey }: MenuProps) {
   const { t }: { t: any } = useTranslation();
   const theme = useTheme();
 
@@ -158,22 +69,29 @@ function HeaderMenu() {
     setOpen(false);
   };
 
-  const ref2 = useRef<any>(null);
-  const [isOpen2, setOpen2] = useState<boolean>(false);
+  const [ShowCopyModal, setShowCopyModal] = useState(false);
+  const [CurrentAddress, setCurrentAddress] = useState('');
 
-  const handleOpen2 = (): void => {
-    setOpen2(true);
+  const showMenuCopyCode = function (e) {
+    if (!ShowCopyModal) {
+      setShowCopyModal(true);
+      setCurrentAddress(
+        CONTRIBUTE_ITEMS.find((item) => item.name === e.target.textContent).text
+      );
+    } else {
+      setShowCopyModal(false);
+    }
   };
 
-  const handleClose2 = (): void => {
-    setOpen2(false);
+  const CopyKeyHandler = function () {
+    console.log(CurrentAddress);
   };
 
   return (
     <>
       <Box
         sx={{
-          display: { xs: 'none', md: 'inline-flex' }
+          display: { xs: 'inline-flex', md: 'inline-flex' }
         }}
       >
         <Button
@@ -183,13 +101,14 @@ function HeaderMenu() {
           color="secondary"
           size="small"
           sx={{
-            mr: 1,
+            // mr: 1,
             px: 2,
-            backgroundColor: `${theme.colors.secondary.lighter}`,
-            color: `${theme.colors.secondary.dark}`,
-
+            py: '12px',
+            backgroundColor: '#3db505',
+            color: `white`,
+            fontSize: '16px',
             '.MuiSvgIcon-root': {
-              color: `${theme.colors.secondary.dark}`,
+              color: 'white',
               transition: `${theme.transitions.create(['color'])}`
             },
 
@@ -207,39 +126,7 @@ function HeaderMenu() {
             }
           }}
         >
-          {t('Mega menu')}
-        </Button>
-        <Button
-          ref={ref2}
-          onClick={handleOpen2}
-          endIcon={<KeyboardArrowDownTwoToneIcon />}
-          color="secondary"
-          size="small"
-          sx={{
-            px: 2,
-            backgroundColor: `${theme.colors.secondary.lighter}`,
-            color: `${theme.colors.secondary.dark}`,
-
-            '.MuiSvgIcon-root': {
-              color: `${theme.colors.secondary.dark}`,
-              transition: `${theme.transitions.create(['color'])}`
-            },
-
-            '&:hover': {
-              backgroundColor: `${theme.colors.secondary.main}`,
-              color: `${theme.palette.getContrastText(
-                theme.colors.secondary.main
-              )}`,
-
-              '.MuiSvgIcon-root': {
-                color: `${theme.palette.getContrastText(
-                  theme.colors.secondary.main
-                )}`
-              }
-            }
-          }}
-        >
-          {t('Dashboards')}
+          {t('Contribute')}
         </Button>
       </Box>
       <Popover
@@ -272,22 +159,12 @@ function HeaderMenu() {
               }}
               variant="h4"
             >
-              {t('Mega Menus')}
+              {t('Contribute with')}
             </Typography>
             <Typography noWrap variant="subtitle2">
-              {t('This is an example for custom menus')}
+              {t('Please choose what you want to use for contribution')}
             </Typography>
           </Box>
-          <Link
-            href="#"
-            variant="subtitle2"
-            sx={{
-              textTransform: 'none',
-              display: { xs: 'none', lg: 'inline-block' }
-            }}
-          >
-            {t('View all')}
-          </Link>
         </Box>
         <Divider />
         <Stack
@@ -297,385 +174,41 @@ function HeaderMenu() {
           alignItems="stretch"
           spacing={0}
         >
-          <MenuListWrapperSecondary disablePadding>
-            <MenuItem selected>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Automation')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-            <MenuItem>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Analytics')}
-              />
-              <Box display="flex" alignItems="center">
-                <DotLegend
-                  style={{
-                    background: `${theme.colors.success.main}`
-                  }}
-                />
-                <ChevronRightTwoToneIcon
-                  sx={{
-                    ml: 1,
-                    color: `${theme.colors.alpha.black[30]}`,
-                    opacity: 0.8
-                  }}
-                />
-              </Box>
-            </MenuItem>
-            <MenuItem disabled>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Banking')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-            <MenuItem>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Commerce')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-            <MenuItem>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Crypto')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-          </MenuListWrapperSecondary>
-          <MenuListWrapperSuccess disablePadding>
-            <MenuItem selected>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Finance')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-            <MenuItem>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Fitness')}
-              />
-              <Box display="flex" alignItems="center">
-                <LabelWrapper
-                  component="span"
-                  sx={{
-                    background: `${theme.colors.primary.main}`,
-                    color: `${theme.palette.getContrastText(
-                      theme.colors.primary.dark
-                    )}`
-                  }}
-                >
-                  {t('Hot')}
-                </LabelWrapper>
-                <ChevronRightTwoToneIcon
-                  sx={{
-                    ml: 1,
-                    color: `${theme.colors.alpha.black[30]}`,
-                    opacity: 0.8
-                  }}
-                />
-              </Box>
-            </MenuItem>
-            <MenuItem disabled>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Healthcare')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-            <MenuItem>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Helpdesk')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-            <MenuItem>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Learning')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-          </MenuListWrapperSuccess>
-          <MenuListWrapperError disablePadding>
-            <MenuItem selected>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Calendar')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-            <MenuItem>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('File Manager')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  ml: 1,
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-            <MenuItem disabled>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Jobs Platform')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-            <MenuItem>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Messenger')}
-              />
-              <Box display="flex" alignItems="center">
-                <DotLegend
-                  style={{
-                    background: `${theme.colors.primary.main}`
-                  }}
-                />
-                <ChevronRightTwoToneIcon
-                  sx={{
-                    color: `${theme.colors.alpha.black[30]}`,
-                    opacity: 0.8
-                  }}
-                />
-              </Box>
-            </MenuItem>
-            <MenuItem>
-              <ListItemText
-                primaryTypographyProps={{
-                  variant: 'h5'
-                }}
-                primary={t('Projects Board')}
-              />
-              <ChevronRightTwoToneIcon
-                sx={{
-                  color: `${theme.colors.alpha.black[30]}`,
-                  opacity: 0.8
-                }}
-              />
-            </MenuItem>
-          </MenuListWrapperError>
+          {ShowCopyModal ? (
+            <MenuStyles.ContributeCodeWrapper>
+              <MenuStyles.BackBtn onClick={showMenuCopyCode}>
+                <img src={BackBtnIcon} alt="" />
+              </MenuStyles.BackBtn>
+              <MenuStyles.ContributeCodeField>
+                {CurrentAddress}
+              </MenuStyles.ContributeCodeField>
+              <MenuStyles.ContributeCopyBtn onClick={CopyKeyHandler}>
+                Copy
+                <img src={CopyBtnIcon} alt="" />
+              </MenuStyles.ContributeCopyBtn>
+            </MenuStyles.ContributeCodeWrapper>
+          ) : (
+            <MenuListWrapperSecondary disablePadding>
+              {CONTRIBUTE_ITEMS.map((item) => (
+                <MenuItem onClick={showMenuCopyCode}>
+                  <ListItemText
+                    primaryTypographyProps={{
+                      variant: 'h5'
+                    }}
+                    primary={t(`${item.name}`)}
+                  />
+                  <ChevronRightTwoToneIcon
+                    sx={{
+                      color: `${theme.colors.alpha.black[30]}`,
+                      opacity: 0.8
+                    }}
+                  />
+                </MenuItem>
+              ))}
+            </MenuListWrapperSecondary>
+          )}
         </Stack>
         <Divider />
-        <Box
-          sx={{
-            m: 2,
-            textAlign: 'center'
-          }}
-        >
-          <Button size="small" color="primary">
-            {t('View more examples')}
-          </Button>
-        </Box>
-      </Popover>
-      <Popover
-        disableScrollLock
-        anchorEl={ref2.current}
-        onClose={handleClose2}
-        open={isOpen2}
-        anchorOrigin={{
-          vertical: 'top',
-          horizontal: 'left'
-        }}
-        transformOrigin={{
-          vertical: 'top',
-          horizontal: 'left'
-        }}
-        sx={{
-          '.MuiPopover-paper': {
-            background: theme.colors.gradients.blue3
-          }
-        }}
-      >
-        <Box
-          sx={{
-            maxWidth: 400
-          }}
-          p={3}
-        >
-          <Typography
-            variant="h4"
-            gutterBottom
-            textAlign="center"
-            sx={{
-              color: theme.colors.alpha.trueWhite[100],
-              fontSize: theme.typography.pxToRem(18)
-            }}
-          >
-            {t('Dashboards')}
-          </Typography>
-          <Typography
-            variant="subtitle2"
-            textAlign="center"
-            sx={{
-              color: theme.colors.alpha.trueWhite[70]
-            }}
-          >
-            {t("This is just a menu example we've created")}
-          </Typography>
-          <Grid container mt={1} spacing={2}>
-            <Grid item xs={12} sm={6}>
-              <Card>
-                <CardActionAreaWrapper
-                  sx={{
-                    p: 2
-                  }}
-                >
-                  <Text color="warning">
-                    <AccountTreeTwoToneIcon
-                      sx={{
-                        mb: 1
-                      }}
-                    />
-                  </Text>
-                  <Typography variant="h4">{t('Projects')}</Typography>
-                </CardActionAreaWrapper>
-              </Card>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Card>
-                <CardActionAreaWrapper
-                  sx={{
-                    p: 2
-                  }}
-                >
-                  <Text color="success">
-                    <ContactSupportTwoToneIcon
-                      sx={{
-                        mb: 1
-                      }}
-                    />
-                  </Text>
-                  <Typography variant="h4">{t('Helpdesk')}</Typography>
-                </CardActionAreaWrapper>
-              </Card>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Card>
-                <CardActionAreaWrapper
-                  sx={{
-                    p: 2
-                  }}
-                >
-                  <Text color="primary">
-                    <DashboardCustomizeTwoToneIcon
-                      sx={{
-                        mb: 1
-                      }}
-                    />
-                  </Text>
-                  <Typography variant="h4">{t('Dashboard')}</Typography>
-                </CardActionAreaWrapper>
-              </Card>
-            </Grid>
-            <Grid item xs={12} sm={6}>
-              <Card>
-                <CardActionAreaWrapper
-                  sx={{
-                    p: 2
-                  }}
-                >
-                  <Text color="error">
-                    <PeopleOutlineTwoToneIcon
-                      sx={{
-                        mb: 1
-                      }}
-                    />
-                  </Text>
-                  <Typography variant="h4">{t('Customers')}</Typography>
-                </CardActionAreaWrapper>
-              </Card>
-            </Grid>
-          </Grid>
-        </Box>
       </Popover>
     </>
   );

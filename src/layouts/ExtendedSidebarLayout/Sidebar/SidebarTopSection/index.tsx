@@ -11,7 +11,7 @@ function SidebarTopSection() {
   const currentUser: CurrentUser = jwtDecode(jwtToken);
 
   const user = {
-    avatar: '/static/images/avatars/1.jpg', //TODO: Handle user photo or empty avatar
+    // avatar: '/static/images/avatars/1.jpg',
     name: currentUser.email,
     jobtitle: currentUser.role === 'Admin' ? 'Administrator' : 'User'
   };
@@ -25,17 +25,6 @@ function SidebarTopSection() {
         position: 'relative'
       }}
     >
-      <Avatar
-        sx={{
-          width: 68,
-          height: 68,
-          mb: 2,
-          mx: 'auto'
-        }}
-        alt={user.name}
-        src={user.avatar}
-      />
-
       <Typography
         variant="h5"
         sx={{
