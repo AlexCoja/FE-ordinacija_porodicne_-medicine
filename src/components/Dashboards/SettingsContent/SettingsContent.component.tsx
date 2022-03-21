@@ -35,7 +35,6 @@ import {
   Grid,
   Slide
 } from '@mui/material';
-import { json } from 'envalid';
 
 export const SettingsContent = () => {
   const [updateTwoFV] = use2FV();
