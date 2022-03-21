@@ -399,7 +399,6 @@ export const PureLightTheme = createTheme({
         },
         ':root': {
           '--swiper-theme-color': colors.primary.main,
-          '--primary10': colors.layout.general.bodyBg
         },
         code: {
           background: colors.info.lighter,
