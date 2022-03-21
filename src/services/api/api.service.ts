@@ -139,4 +139,20 @@ export class APIService {
     );
     return await response.json();
   };
+
+  public static checkKYCStatus = async () => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.checkKYCStatus,
+      requestOptions
+    );
+    return await response.json();
+  };
 }

@@ -6,13 +6,14 @@ import jwt_decode from 'jwt-decode';
 import { useApi } from '@/hooks/useApi';
 import { useAuth } from '@/hooks/useAuth';
 import { updateUserInfo } from '@/slices/userInfo.slice';
+import { update2FV } from '@/slices/twoFactorAuth.slice';
+import { updateKYC } from '@/slices/kycVerified.slice';
 
 /* Services */
 import { APIService } from 'src/services/api';
 
 // Types //
 import { LoginResponseData, LoginDataParams } from '@/services/api/api.types';
-import { update2FV } from '@/slices/twoFactorAuth.slice';
 
 export const useLogin = () => {
   const { login } = useAuth() as any;
@@ -34,6 +35,7 @@ export const useLogin = () => {
           // Update global state for user info //
           dispatch(updateUserInfo(userInfo));
           dispatch(update2FV(userInfo.twoFactorAuth === 'True' ? true : false));
+          dispatch(updateKYC(userInfo.state));
 
           // Authorize user in system
           // if (userInfo.state !== 'Created') {
