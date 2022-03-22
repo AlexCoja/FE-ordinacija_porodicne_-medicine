@@ -1,5 +1,5 @@
 import { useSelector } from '@/store';
-import { Avatar, Box, Typography, useTheme } from '@mui/material';
+import { Box, Typography, useTheme } from '@mui/material';
 
 function SidebarTopSection() {
   const theme = useTheme();
@@ -21,17 +21,6 @@ function SidebarTopSection() {
         position: 'relative'
       }}
     >
-      <Avatar
-        sx={{
-          width: 68,
-          height: 68,
-          mb: 2,
-          mx: 'auto'
-        }}
-        alt={user.name}
-        src={user.avatar}
-      />
-
       <Typography
         variant="h5"
         sx={{

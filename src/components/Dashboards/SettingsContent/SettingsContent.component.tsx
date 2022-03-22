@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 // Components //
 import Text from '@/components/ThemeComponents/Text';
 import SumsubWebSdk from '@sumsub/websdk-react';
-import {ChangePassword} from '../ChangePassword';
+import { ChangePassword } from '../ChangePassword';
 
 // Hooks //
 import { use2FV, useSumSub } from './hooks';
@@ -103,7 +103,7 @@ export const SettingsContent = () => {
 
   return (
     <Grid
-      sx={isLargeScreen ? { px: 4, py: 6, mx: 4 } : { px: 2, py: 6}}
+      sx={isLargeScreen ? { px: 4, py: 6, mx: 4 } : { px: 2, py: 6 }}
       container
       direction="row"
       justifyContent="center"
