@@ -14,8 +14,12 @@ import {
 
 import { useTranslation } from 'react-i18next';
 import KeyboardArrowDownTwoToneIcon from '@mui/icons-material/KeyboardArrowDownTwoTone';
-import { CONTRIBUTE_ITEMS } from './Menu.constants';
-import { MenuStyles } from './Menu.styles';
+
+//Contribute
+import { CONTRIBUTE_ITEMS } from './Contribute.constants';
+import { ContributeStyles } from './Contribute.styles';
+
+//Icons
 import BackBtnIcon from '@/public/static/images/back-btn-icon.svg';
 import CopyBtnIcon from '@/public/static/images/copy-btn-icon.svg';
 import CloseBtnIcon from '@/public/static/images/close-x.svg';
@@ -51,7 +55,7 @@ const MenuListWrapperSecondary = styled(MenuList)(
 `
 );
 
-function HeaderMenu() {
+function Contribute() {
   const { t }: { t: any } = useTranslation();
   const theme = useTheme();
 
@@ -66,21 +70,21 @@ function HeaderMenu() {
     setOpen(false);
   };
 
-  const [ShowCopyModal, setShowCopyModal] = useState(false);
-  const [CurrentAddress, setCurrentAddress] = useState('');
-  const [CurrentName, setCurrenName] = useState('');
+  const [showContributeDropdown, setShowContributeDropdown] = useState(false);
+  const [ContributeKey, setContributeKey] = useState('');
+  const [ContributeName, setContributeName] = useState('');
 
-  const showMenuCopyCode = function (e) {
-    if (!ShowCopyModal) {
-      setShowCopyModal(true);
-      setCurrenName(
+  const ContributeDropdownHandler = function (e) {
+    if (!showContributeDropdown) {
+      setShowContributeDropdown(true);
+      setContributeName(
         CONTRIBUTE_ITEMS.find((item) => item.name === e.target.value).name
       );
-      setCurrentAddress(
+      setContributeKey(
         CONTRIBUTE_ITEMS.find((item) => item.name === e.target.value).text
       );
     } else {
-      setShowCopyModal(false);
+      setShowContributeDropdown(false);
     }
   };
   const copyBtnRef = useRef();
@@ -89,8 +93,8 @@ function HeaderMenu() {
       alert('Copy functionality not supported');
     }
     try {
-      await navigator.clipboard.writeText(CurrentAddress);
-      await alert(`Copied ${CurrentName} key!`);
+      await navigator.clipboard.writeText(ContributeKey);
+      await alert(`Copied ${ContributeName} key!`);
     } catch (err) {
       console.error('ERROR', err);
     }
@@ -161,9 +165,9 @@ function HeaderMenu() {
           justifyContent="space-between"
         >
           <Box>
-            <MenuStyles.ContributeClosePopup onClick={handleClose}>
+            <ContributeStyles.ContributeClosePopup onClick={handleClose}>
               <img src={CloseBtnIcon} />
-            </MenuStyles.ContributeClosePopup>
+            </ContributeStyles.ContributeClosePopup>
             <Typography
               sx={{
                 pb: 0.5
@@ -185,31 +189,33 @@ function HeaderMenu() {
           alignItems="stretch"
           spacing={0}
         >
-          {ShowCopyModal ? (
-            <MenuStyles.ContributeCodeWrapper>
-              <MenuStyles.BackBtn onClick={showMenuCopyCode}>
+          {showContributeDropdown ? (
+            <ContributeStyles.ContributeCodeWrapper>
+              <ContributeStyles.ContributeBackBtn
+                onClick={ContributeDropdownHandler}
+              >
                 <img src={BackBtnIcon} alt="" />
-              </MenuStyles.BackBtn>
-              <p>{CurrentName}</p>
-              <MenuStyles.ContributeCodeField>
-                {CurrentAddress}
-              </MenuStyles.ContributeCodeField>
-              <MenuStyles.ContributeCopyBtn
+              </ContributeStyles.ContributeBackBtn>
+              <p>{ContributeName}</p>
+              <ContributeStyles.ContributeCodeField>
+                {ContributeKey}
+              </ContributeStyles.ContributeCodeField>
+              <ContributeStyles.ContributeCopyBtn
                 ref={copyBtnRef}
                 onClick={CopyKeyHandler}
               >
                 Copy
                 <img src={CopyBtnIcon} alt="" />
-              </MenuStyles.ContributeCopyBtn>
-            </MenuStyles.ContributeCodeWrapper>
+              </ContributeStyles.ContributeCopyBtn>
+            </ContributeStyles.ContributeCodeWrapper>
           ) : (
             <MenuListWrapperSecondary disablePadding>
               {CONTRIBUTE_ITEMS.map((item) => (
                 <div key={item.text}>
-                  <MenuStyles.ContributeNameBtn
+                  <ContributeStyles.ContributeNameBtn
                     readOnly
                     value={item.name}
-                    onClick={showMenuCopyCode}
+                    onClick={ContributeDropdownHandler}
                   />
                 </div>
               ))}
@@ -222,4 +228,4 @@ function HeaderMenu() {
   );
 }
 
-export default HeaderMenu;
+export default Contribute;

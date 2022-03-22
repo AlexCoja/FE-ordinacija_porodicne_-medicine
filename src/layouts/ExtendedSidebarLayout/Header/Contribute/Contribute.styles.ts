@@ -36,7 +36,7 @@ const ContributeCopyBtn = styled.div`
   }
 `;
 
-const BackBtn = styled.div`
+const ContributeBackBtn = styled.div`
   width: 40px;
   height: 40px;
   display: grid;
@@ -74,9 +74,9 @@ const ContributeClosePopup = styled.div`
   cursor: pointer;
 `;
 
-export const MenuStyles = {
+export const ContributeStyles = {
   ContributeCodeWrapper,
-  BackBtn,
+  ContributeBackBtn,
   ContributeCodeField,
   ContributeCopyBtn,
   ContributeNameBtn,

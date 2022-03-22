@@ -15,7 +15,7 @@ import CloseTwoToneIcon from '@mui/icons-material/CloseTwoTone';
 
 import HeaderUserbox from './Userbox';
 
-import HeaderMenu from './Menu';
+import Contribute from './Contribute';
 
 const HeaderWrapper = styled(Box)(
   ({ theme }) => `
@@ -56,7 +56,7 @@ function Header() {
               alpha(theme.colors.alpha.black[100], 0.1)
       }}
     >
-      <HeaderMenu></HeaderMenu>
+      <Contribute />
       <Box display="flex" alignItems="center">
         <HeaderUserbox />
         <Box
@@ -67,7 +67,7 @@ function Header() {
           }}
         >
           <Tooltip arrow title="Toggle Menu">
-            <IconButton color="primary" onClick={toggleSidebar}>
+            <IconButton color="secondary" onClick={toggleSidebar}>
               {!sidebarToggle ? (
                 <MenuTwoToneIcon fontSize="small" />
               ) : (
