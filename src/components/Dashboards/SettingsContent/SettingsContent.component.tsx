@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 // Components //
 import Text from '@/components/ThemeComponents/Text';
 import SumsubWebSdk from '@sumsub/websdk-react';
-import ChangePassword from '../ChangePassword';
+import {ChangePassword} from '../ChangePassword';
 
 // Hooks //
 import { use2FV, useSumSub } from './hooks';
