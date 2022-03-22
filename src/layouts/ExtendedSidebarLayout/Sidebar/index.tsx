@@ -2,16 +2,7 @@ import { useContext } from 'react';
 import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 import { SidebarContext } from 'src/contexts/SidebarContext';
 
-import {
-  Box,
-  Drawer,
-  alpha,
-  styled,
-  Divider,
-  useTheme,
-  lighten,
-  darken
-} from '@mui/material';
+import { Box, Drawer, styled, Divider, useTheme } from '@mui/material';
 
 import SidebarTopSection from './SidebarTopSection';
 import SidebarMenu from './SidebarMenu';
