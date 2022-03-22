@@ -63,10 +63,22 @@ const ContributeNameBtn = styled.input`
   }
 `;
 
+const ContributeClosePopup = styled.div`
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  cursor: pointer;
+`;
+
 export const MenuStyles = {
   ContributeCodeWrapper,
   BackBtn,
   ContributeCodeField,
   ContributeCopyBtn,
-  ContributeNameBtn
+  ContributeNameBtn,
+  ContributeClosePopup
 };

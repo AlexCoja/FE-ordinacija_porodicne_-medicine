@@ -44,10 +44,6 @@ const UserBoxButton = styled(IconButton)(
   height: ${theme.spacing(4)};
   margin-left: ${theme.spacing(1)};
   border-radius: ${theme.general.borderRadiusLg};
-  
-  &:hover {
-    background: ${theme.colors.primary.main};
-  }
 `
 );
 
@@ -247,7 +243,6 @@ function HeaderUserbox() {
           }}
           display="flex"
         >
-          <Avatar variant="rounded" alt={user.name} src={user.avatar} />
           <UserBoxText>
             <UserBoxLabel variant="body1">{user.name}</UserBoxLabel>
             <UserBoxDescription variant="body2">
@@ -262,25 +257,7 @@ function HeaderUserbox() {
         />
 
         <Divider />
-        {/* <Box m={1}>
-          <Box px={2} pt={1} pb={0.5} display="flex" alignItems="flex-start">
-            <Text color="warning">
-              <MonetizationOnTwoToneIcon fontSize="large" />
-            </Text>
-            <Box ml={1}>
-              <Typography variant="h3">$14,264</Typography>
-              <Typography noWrap variant="subtitle2">
-                {t('total value')}
-              </Typography>
-            </Box>
-          </Box>
-          <Chart
-            options={Box1Options}
-            series={Box1Data}
-            type="line"
-            height={60}
-          />
-        </Box> */}
+
         <Divider />
         <Box m={1}>
           <Button color="primary" fullWidth onClick={handleLogout}>
