@@ -15,7 +15,7 @@ import CloseTwoToneIcon from '@mui/icons-material/CloseTwoTone';
 
 import HeaderUserbox from './Userbox';
 
-import Contribute from './Contribute';
+import { Contribute } from '@/components/Dashboards/UserDashboard';
 
 const HeaderWrapper = styled(Box)(
   ({ theme }) => `

@@ -1,3 +1,11 @@
+export const COPY_NOT_SUPPORTED = 'Copy functionality not supported';
+export const COPY_TEXT = 'Successfully copied!';
+export const CONTRIBUTE_BUTTON_TEXT = 'Contribute';
+export const CONTRIBUTE_MODAL_TITLE = 'Contribute with';
+export const CONTRIBUTE_MODAL_SUBTITLE =
+  'Please choose what you want to use for contribution';
+export const COPY_BUTTON_LABEL = 'Copy';
+
 export const CONTRIBUTE_ITEMS = [
   {
     name: 'This is long ass item',

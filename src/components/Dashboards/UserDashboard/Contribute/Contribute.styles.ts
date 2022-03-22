@@ -1,6 +1,37 @@
-import styled from 'styled-components';
+import { MenuList, styled } from '@mui/material';
 
-const ContributeCodeWrapper = styled.div`
+const MenuListWrapperSecondary = styled(MenuList)(
+  ({ theme }) => `
+  padding: ${theme.spacing(3)};
+  display: grid;
+  grid-template: auto / 1fr;
+  @media (min-width: 500px){
+    grid-template: auto / 1fr 1fr;
+  }
+
+  & .MuiMenuItem-root {
+      border-radius: 50px;
+      padding: ${theme.spacing(1, 1, 1, 2.5)};
+      min-width: 200px;
+      margin-bottom: 2px;
+      position: relative;
+      color: ${theme.colors.alpha.black[70]};
+
+      &.Mui-selected,
+      &:hover,
+      &.MuiButtonBase-root:active {
+          background: ${theme.colors.alpha.black[10]};
+          color: ${theme.colors.alpha.black[100]};
+      }
+
+      &:last-child {
+          margin-bottom: 0;
+      }
+    }
+`
+);
+
+const ContributeCodeWrapper = styled('div')`
   width: 100%;
   padding: 24px;
   display: flex;
@@ -10,7 +41,7 @@ const ContributeCodeWrapper = styled.div`
   }
 `;
 
-const ContributeCodeField = styled.div`
+const ContributeCodeField = styled('div')`
   width: 100%;
   height: auto;
   padding: 24px;
@@ -21,7 +52,7 @@ const ContributeCodeField = styled.div`
   max-width: 600px;
 `;
 
-const ContributeCopyBtn = styled.div`
+const ContributeCopyBtn = styled('div')`
   padding: 12px 16px;
   background: grey;
   font-size: 15px;
@@ -36,7 +67,7 @@ const ContributeCopyBtn = styled.div`
   }
 `;
 
-const ContributeBackBtn = styled.div`
+const ContributeBackBtn = styled('div')`
   width: 40px;
   height: 40px;
   display: grid;
@@ -47,7 +78,7 @@ const ContributeBackBtn = styled.div`
   cursor: pointer;
 `;
 
-const ContributeNameBtn = styled.input`
+const ContributeNameBtn = styled('input')`
   border: 0;
   padding: 12px 20px;
   border-radius: 50px;
@@ -63,7 +94,7 @@ const ContributeNameBtn = styled.input`
   }
 `;
 
-const ContributeClosePopup = styled.div`
+const ContributeClosePopup = styled('div')`
   width: 48px;
   height: 48px;
   display: grid;
@@ -80,5 +111,6 @@ export const ContributeStyles = {
   ContributeCodeField,
   ContributeCopyBtn,
   ContributeNameBtn,
-  ContributeClosePopup
+  ContributeClosePopup,
+  MenuListWrapperSecondary
 };
