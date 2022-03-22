@@ -1,3 +1,5 @@
+import { Header } from '@/components/Home/Header';
+
 // Types //
 import { VerifcationComponentProps } from './verification.types';
 
@@ -13,10 +15,12 @@ export const VerificationComponent = ({
   icon,
   title,
   bodyText,
-  verificationType
+  verificationType,
+  withHeader
 }: VerifcationComponentProps) => {
   return (
     <VerifcationComponentStyles.MainContent>
+      {withHeader ? <Header /> : null}
       <VerifcationComponentStyles.TopWrapper>
         <VerifcationComponentStyles.InnerWrapper maxWidth="lg">
           <VerifcationComponentStyles.CardWrapper sx={CardWrapperStyleOverride}>
@@ -31,7 +35,7 @@ export const VerificationComponent = ({
             </VerifcationComponentStyles.IconWrapper>
             <VerifcationComponentStyles.MainTitle
               align="center"
-              variant="h3"
+              variant="h2"
               fontWeight="bold"
               sx={MainTitleStyleOverride}
             >
@@ -41,7 +45,7 @@ export const VerificationComponent = ({
               align="center"
               variant="h4"
               fontWeight="normal"
-              maxWidth='sm'
+              maxWidth="sm"
               sx={BodyTextStyleOverride}
             >
               {bodyText}

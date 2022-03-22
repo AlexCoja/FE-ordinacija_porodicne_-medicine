@@ -1,5 +1,7 @@
 import type { ReactElement } from 'react';
 import { useState, forwardRef, Ref } from 'react';
+import { useRouter } from 'next/router';
+
 import * as Yup from 'yup';
 import { Formik } from 'formik';
 import Head from 'next/head';
@@ -7,9 +9,7 @@ import Head from 'next/head';
 import { Slide } from '@mui/material';
 
 // Components //
-import BaseLayout from 'src/layouts/BaseLayout';
 import { TransitionProps } from '@mui/material/transitions';
-import { Guest } from '@/components/ThemeComponents/Guest';
 
 // Constants //
 import {
@@ -20,7 +20,10 @@ import {
   HEADER_TITLE,
   MAIN_TITLE,
   RECOVERY_BUTTON_PLACEHOLDER,
-  SUBTITLE
+  SUBTITLE,
+  PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE,
+  PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE1,
+  CONFIRM_PASSWORD_PLACEHOLDER
 } from './changePassword.constants';
 
 // Assets //
@@ -52,6 +55,7 @@ const Transition = forwardRef(function Transition(
 function ChangePassword() {
   const [changePassword] = useChnagePassword();
   const isMountedRef = useRefMounted();
+  const { query } = useRouter();
 
   const [openDialog, setOpenDialog] = useState(false);
 
@@ -91,13 +95,20 @@ function ChangePassword() {
             <Formik
               initialValues={{
                 password: '',
+                passwordConfirm: '',
                 submit: null
               }}
-              validationSchema={Yup.object().shape({
+              validationSchema={Yup.object({
                 password: Yup.string()
                   .min(8)
                   .max(255)
-                  .required(PASSWORD_FIELD_VALIDATION_MESSAGE)
+                  .required(PASSWORD_FIELD_VALIDATION_MESSAGE),
+                passwordConfirm: Yup.string()
+                  .oneOf(
+                    [Yup.ref('password'), null],
+                    PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE
+                  )
+                  .required(PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE1)
               })}
               onSubmit={async (
                 _values,
@@ -105,7 +116,11 @@ function ChangePassword() {
               ) => {
                 try {
                   setSubmitting(true);
-                  changePassword(_values.password); //TODO: Optionally add userId for BE validation
+                  changePassword(
+                    _values.password,
+                    _values.passwordConfirm,
+                    query.id //TODO: djust per query param to collect right value
+                  );
 
                   if (isMountedRef()) {
                     setStatus({ success: true });
@@ -144,11 +159,31 @@ function ChangePassword() {
                     value={values.password}
                     variant="outlined"
                   />
+                  <ChangePasswordStyles.PasswordConfirm
+                    error={Boolean(
+                      touched.passwordConfirm && errors.passwordConfirm
+                    )}
+                    fullWidth
+                    margin="normal"
+                    helperText={
+                      touched.passwordConfirm && errors.passwordConfirm
+                    }
+                    label={CONFIRM_PASSWORD_PLACEHOLDER}
+                    name="passwordConfirm"
+                    onBlur={handleBlur}
+                    onChange={handleChange}
+                    type="password"
+                    value={values.passwordConfirm}
+                    variant="outlined"
+                  />
 
                   <ChangePasswordStyles.RecoveryButton
                     sx={ButtonStyleOverride}
                     color="primary"
-                    disabled={Boolean(touched.password && errors.password)}
+                    disabled={Boolean(
+                      (touched.password && errors.password) ||
+                        (touched.passwordConfirm && errors.passwordConfirm)
+                    )}
                     onClick={handleOpenDialog}
                     type="submit"
                     fullWidth
@@ -202,11 +237,5 @@ function ChangePassword() {
     </>
   );
 }
-
-ChangePassword.getLayout = (page) => (
-  <Guest>
-    <BaseLayout>{page}</BaseLayout>
-  </Guest>
-);
 
 export default ChangePassword;

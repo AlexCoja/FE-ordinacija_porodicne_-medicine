@@ -6,6 +6,7 @@ import { API_URL, BASE_URL } from './api.constants';
 
 export class APIService {
   // Authorization services //
+
   public static login = async (LoginData: LoginDataParams) => {
     const requestOptions = {
       method: 'POST',
@@ -48,11 +49,19 @@ export class APIService {
     return await response.json();
   };
 
-  public static changePassword = async (email: string) => {
+  public static changePassword = async (
+    password: string,
+    confirmedPassword: string,
+    userID: string | string[]
+  ) => {
     const requestOptions = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(email)
+      body: JSON.stringify({
+        id: userID,
+        newPassword: password,
+        newPasswordConfirmed: confirmedPassword
+      })
     };
 
     const response = await fetch(
@@ -89,6 +98,22 @@ export class APIService {
 
     const response = await fetch(
       BASE_URL + API_URL.verifyQRCode + `?code=${code}`,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static activateUser = async (code: string | string[]) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.confirmEmail + `?id=${code}`,
       requestOptions
     );
     return await response.json();
@@ -153,6 +178,35 @@ export class APIService {
       BASE_URL + API_URL.checkKYCStatus,
       requestOptions
     );
+    return await response.json();
+  };
+
+  public static changeOldPassword = async (
+    oldPassword: string,
+    password: string,
+    confirmedPassword: string,
+    jwtToken: string
+  ) => {
+    const requestOptions = {
+      method: 'PATCH',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      },
+      body: JSON.stringify({
+        oldPassword: oldPassword,
+        newPassword: password,
+        newPasswordConfirmed: confirmedPassword
+      })
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.changeOldPassword,
+      requestOptions
+    );
+
     return await response.json();
   };
 }

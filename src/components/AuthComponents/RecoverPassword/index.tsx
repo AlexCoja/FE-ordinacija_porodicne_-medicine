@@ -7,9 +7,7 @@ import Head from 'next/head';
 import { Slide } from '@mui/material';
 
 // Components //
-import BaseLayout from 'src/layouts/BaseLayout';
 import { TransitionProps } from '@mui/material/transitions';
-import { Guest } from '@/components/ThemeComponents/Guest';
 import { Header } from '@/components/Home/Header';
 
 // Constants //
@@ -220,11 +218,5 @@ function RecoverPassword() {
     </>
   );
 }
-
-RecoverPassword.getLayout = (page) => (
-  <Guest>
-    <BaseLayout>{page}</BaseLayout>
-  </Guest>
-);
 
 export default RecoverPassword;

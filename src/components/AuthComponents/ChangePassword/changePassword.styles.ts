@@ -56,6 +56,7 @@ const MainTitleWrapper = styled(Box)();
 const MainTitle = styled(Typography)();
 const Subtitle = styled(Typography)();
 const PasswordInput = styled(TextField)();
+const PasswordConfirm = styled(TextField)();
 const RecoveryButton = styled(Button)();
 
 const DialogInnerWrapper = styled(Box)();
@@ -72,6 +73,7 @@ const ChangePasswordStyles = {
   MainTitle,
   Subtitle,
   PasswordInput,
+  PasswordConfirm,
   RecoveryButton,
   DialogInnerWrapper,
   DialogMainTitle,
