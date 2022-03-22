@@ -3,4 +3,5 @@ export type VerifcationComponentProps = {
   title?: string;
   bodyText?: string;
   verificationType?: string;
+  withHeader?: boolean;
 };

@@ -6,3 +6,5 @@ export const AdminDashboardRoute = '/dashboards/admin';
 export const UserDashboardRoute = '/dashboards/user';
 export const RecoverPasswordRoute = '/auth/recover-password';
 export const TwoFactorValidationRoute = '/auth/two-factor-verification';
+export const DashboardSettingsRoute = '/dashboards/settings';
+

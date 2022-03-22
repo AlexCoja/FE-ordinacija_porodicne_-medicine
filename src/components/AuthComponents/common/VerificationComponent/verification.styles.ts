@@ -4,9 +4,13 @@ import {
   Container,
   Card,
   styled,
-  Typography
+  Typography,
+  Button
 } from '@mui/material';
 import { VerifcationComponentProps } from './verification.types';
+
+const LinearGradient =
+  'linear-gradient(90.6deg, #880AF2 6.51%, #DF1249 96.23%);';
 
 const MainContent = styled(Box)(
   () => `
@@ -40,8 +44,16 @@ const IconWrapper = styled(Box)();
 
 const AvatarWrapper = styled(Avatar)<VerifcationComponentProps>(
   ({ theme, verificationType }) => `
-        background-color: ${verificationType === 'info' ? theme.colors.info.lighter : theme.colors.success.lighter};
-        color: ${verificationType === 'info' ? theme.palette.info.main : theme.palette.success.main};
+        background-color: ${
+          verificationType === 'info'
+            ? theme.colors.info.lighter
+            : theme.colors.success.lighter
+        };
+        color: ${
+          verificationType === 'info'
+            ? theme.palette.info.main
+            : theme.palette.success.main
+        };
         width: ${theme.spacing(6)};
         height: ${theme.spacing(6)};
   
@@ -52,8 +64,11 @@ const AvatarWrapper = styled(Avatar)<VerifcationComponentProps>(
   `
 );
 
+const LogInButtons = styled(Button)();
+
 const VerifcationComponentStyles = {
   MainContent,
+  LogInButtons,
   TopWrapper,
   InnerWrapper,
   CardWrapper,
@@ -83,4 +98,12 @@ export const BodyTextStyleOverride = {
 export const IconWrapperStyleOverride = {
   px: 4,
   pb: 4
+};
+
+export const ButtonStyleOverride = {
+  mt: 3,
+  mb: 1,
+  background: LinearGradient,
+  borderRadius: 0,
+  height: 56
 };

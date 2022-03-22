@@ -13,13 +13,20 @@ export const useChnagePassword = () => {
   const { data, setData, loading, setLoading, error, setError } =
     useApi<ChangePasswordResponse>();
 
-
   const changePassword = useCallback(
-    async (newPassword: string) => {
+    async (
+      newPassword: string,
+      confirmedPassword: string,
+      userID: string | string[]
+    ) => {
       setLoading(true);
 
       try {
-        const result = await APIService.changePassword(newPassword);
+        const result = await APIService.changePassword(
+          newPassword,
+          confirmedPassword,
+          userID
+        );
         if (result) {
           setData(result);
         } else {

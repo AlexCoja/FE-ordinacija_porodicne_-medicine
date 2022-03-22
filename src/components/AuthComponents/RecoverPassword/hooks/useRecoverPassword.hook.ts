@@ -27,10 +27,8 @@ export const useRecoverPassword = () => {
 
         setLoading(false);
       } catch (e: any) {
-        if (e.message !== 'HTTP_CALL_CANCELED_MESSAGE') {
-          setError(e);
-          setLoading(false);
-        }
+        setError(e.message);
+        setLoading(false);
       }
     },
     [setError, setLoading, setData]

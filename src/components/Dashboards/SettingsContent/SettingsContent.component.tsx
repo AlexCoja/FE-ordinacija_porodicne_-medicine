@@ -3,11 +3,13 @@ import { useEffect, useState } from 'react';
 // Components //
 import Text from '@/components/ThemeComponents/Text';
 import SumsubWebSdk from '@sumsub/websdk-react';
+import ChangePassword from '../ChangePassword';
 
 // Hooks //
 import { use2FV, useSumSub } from './hooks';
 import { useSelector } from '@/store';
 import { useSnackbar } from 'notistack';
+import { useMediaQuery } from 'react-responsive';
 
 // Constants //
 import {
@@ -49,6 +51,9 @@ export const SettingsContent = () => {
   const kycStatus = useSelector((state) => state.kycVerified.kycStatus);
 
   const [checked, setChecked] = useState(false);
+  const isLargeScreen = useMediaQuery({
+    query: '(min-width: 1200px)'
+  });
 
   const handleToggle = () => () => {
     if (!checked) {
@@ -98,7 +103,7 @@ export const SettingsContent = () => {
 
   return (
     <Grid
-      sx={{ px: 4, py: 6 }}
+      sx={isLargeScreen ? { px: 4, py: 6, mx: 4 } : { px: 2, py: 6}}
       container
       direction="row"
       justifyContent="center"
@@ -175,7 +180,10 @@ export const SettingsContent = () => {
                     noWrap: true
                   }}
                   secondary={<Text color="success">{KYC_ACTIVATED_LABEL}</Text>}
-                  secondaryTypographyProps={{ variant: 'body2', noWrap: true }}
+                  secondaryTypographyProps={{
+                    variant: 'body2',
+                    noWrap: true
+                  }}
                 />
               </ListItem>
             ) : currentUserRole === 'User' && sumSubToken ? (
@@ -238,6 +246,7 @@ export const SettingsContent = () => {
           </List>
         </Card>
       </Grid>
+      <ChangePassword />
     </Grid>
   );
 };
