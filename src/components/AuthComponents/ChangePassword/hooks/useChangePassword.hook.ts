@@ -13,7 +13,6 @@ export const useChnagePassword = () => {
   const { data, setData, loading, setLoading, error, setError } =
     useApi<ChangePasswordResponse>();
 
-
   const changePassword = useCallback(
     async (
       newPassword: string,
