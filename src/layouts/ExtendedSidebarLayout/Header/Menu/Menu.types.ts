@@ -1,3 +1,3 @@
 export type MenuProps = {
-  contributionKey?: string;
+  contributionKey?: number;
 };

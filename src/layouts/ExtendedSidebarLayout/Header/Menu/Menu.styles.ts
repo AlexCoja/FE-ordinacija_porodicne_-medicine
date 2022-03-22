@@ -5,6 +5,9 @@ const ContributeCodeWrapper = styled.div`
   padding: 24px;
   display: flex;
   flex-direction: column;
+  p {
+    margin-bottom: 16px;
+  }
 `;
 
 const ContributeCodeField = styled.div`
@@ -44,9 +47,26 @@ const BackBtn = styled.div`
   cursor: pointer;
 `;
 
+const ContributeNameBtn = styled.input`
+  border: 0;
+  padding: 12px 20px;
+  border-radius: 50px;
+  outline: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary5);
+  cursor: pointer;
+  display: block;
+  width: 100%;
+  &:hover {
+    background: rgba(0, 0, 0, 0.1);
+  }
+`;
+
 export const MenuStyles = {
   ContributeCodeWrapper,
   BackBtn,
   ContributeCodeField,
-  ContributeCopyBtn
+  ContributeCopyBtn,
+  ContributeNameBtn
 };

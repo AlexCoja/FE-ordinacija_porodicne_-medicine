@@ -71,12 +71,16 @@ function HeaderMenu({ contributionKey }: MenuProps) {
 
   const [ShowCopyModal, setShowCopyModal] = useState(false);
   const [CurrentAddress, setCurrentAddress] = useState('');
+  const [CurrentName, setCurrenName] = useState('');
 
   const showMenuCopyCode = function (e) {
     if (!ShowCopyModal) {
       setShowCopyModal(true);
+      console.log(e.target);
+      console.log(e.currentTarget);
+      setCurrenName(e.target.value);
       setCurrentAddress(
-        CONTRIBUTE_ITEMS.find((item) => item.name === e.target.textContent).text
+        CONTRIBUTE_ITEMS.find((item) => item.name === e.target.value).text
       );
     } else {
       setShowCopyModal(false);
@@ -84,7 +88,7 @@ function HeaderMenu({ contributionKey }: MenuProps) {
   };
 
   const CopyKeyHandler = function () {
-    console.log(CurrentAddress);
+    navigator.clipboard.writeText(CurrentAddress);
   };
 
   return (
@@ -179,6 +183,7 @@ function HeaderMenu({ contributionKey }: MenuProps) {
               <MenuStyles.BackBtn onClick={showMenuCopyCode}>
                 <img src={BackBtnIcon} alt="" />
               </MenuStyles.BackBtn>
+              <p>{CurrentName}</p>
               <MenuStyles.ContributeCodeField>
                 {CurrentAddress}
               </MenuStyles.ContributeCodeField>
@@ -190,20 +195,36 @@ function HeaderMenu({ contributionKey }: MenuProps) {
           ) : (
             <MenuListWrapperSecondary disablePadding>
               {CONTRIBUTE_ITEMS.map((item) => (
-                <MenuItem onClick={showMenuCopyCode}>
-                  <ListItemText
-                    primaryTypographyProps={{
-                      variant: 'h5'
-                    }}
-                    primary={t(`${item.name}`)}
+                <div key={item.text}>
+                  {/* <input readOnly value={item.text} /> */}
+                  <MenuStyles.ContributeNameBtn
+                    type="text"
+                    readOnly
+                    value={item.name}
+                    onClick={showMenuCopyCode}
                   />
-                  <ChevronRightTwoToneIcon
+
+                  {/* <MenuItem onClick={showMenuCopyCode}>
+                    <ListItemText
+                      primaryTypographyProps={{
+                        variant: 'h5'
+                      }}
+                      primary={t(`${item.name}`)}
+                    />
+                    <ChevronRightTwoToneIcon
+                      sx={{
+                        color: `${theme.colors.alpha.black[30]}`,
+                        opacity: 0.8
+                      }}
+                    />
+                  </MenuItem> */}
+                  {/* <ChevronRightTwoToneIcon
                     sx={{
                       color: `${theme.colors.alpha.black[30]}`,
                       opacity: 0.8
                     }}
-                  />
-                </MenuItem>
+                  /> */}
+                </div>
               ))}
             </MenuListWrapperSecondary>
           )}
