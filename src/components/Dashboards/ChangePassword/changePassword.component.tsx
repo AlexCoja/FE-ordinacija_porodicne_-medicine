@@ -52,7 +52,7 @@ const Transition = forwardRef(function Transition(
   return <Slide direction="down" ref={ref} {...props} />;
 });
 
-function ChangePassword() {
+export const ChangePassword = () => {
   const [changeOldPassword] = useChnagePassword();
   const isMountedRef = useRefMounted();
 
@@ -150,7 +150,6 @@ function ChangePassword() {
               }) => (
                 <form noValidate onSubmit={handleSubmit}>
                   <ChangePasswordStyles.OldPassword
-                    autoFocus
                     error={Boolean(touched.oldPassword && errors.oldPassword)}
                     fullWidth
                     margin="normal"
@@ -254,6 +253,4 @@ function ChangePassword() {
       </ChangePasswordStyles.DialogWrapper>
     </>
   );
-}
-
-export default ChangePassword;
+};

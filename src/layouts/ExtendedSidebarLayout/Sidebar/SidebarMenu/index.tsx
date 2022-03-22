@@ -80,7 +80,7 @@ const SubMenuWrapper = styled(Box)(
 
           &.Mui-active,
           &:hover {
-            background-color: ${alpha(theme.colors.alpha.trueWhite[100], 0.06)};
+            background-color: ${alpha(theme.colors.alpha.trueWhite[100], 0.16)};
             color: ${theme.colors.alpha.trueWhite[100]};
 
             .MuiButton-startIcon,

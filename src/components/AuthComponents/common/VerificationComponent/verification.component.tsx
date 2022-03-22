@@ -35,7 +35,7 @@ export const VerificationComponent = ({
             </VerifcationComponentStyles.IconWrapper>
             <VerifcationComponentStyles.MainTitle
               align="center"
-              variant="h2"
+              variant="h1"
               fontWeight="bold"
               sx={MainTitleStyleOverride}
             >
@@ -43,7 +43,7 @@ export const VerificationComponent = ({
             </VerifcationComponentStyles.MainTitle>
             <VerifcationComponentStyles.BodyText
               align="center"
-              variant="h4"
+              variant="h3"
               fontWeight="normal"
               maxWidth="sm"
               sx={BodyTextStyleOverride}
