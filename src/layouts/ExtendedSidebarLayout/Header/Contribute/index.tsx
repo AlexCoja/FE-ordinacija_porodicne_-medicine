@@ -9,7 +9,8 @@ import {
   alpha,
   Popover,
   Stack,
-  styled
+  styled,
+  Slide
 } from '@mui/material';
 
 import { useTranslation } from 'react-i18next';
@@ -23,6 +24,7 @@ import { ContributeStyles } from './Contribute.styles';
 import BackBtnIcon from '@/public/static/images/back-btn-icon.svg';
 import CopyBtnIcon from '@/public/static/images/copy-btn-icon.svg';
 import CloseBtnIcon from '@/public/static/images/close-x.svg';
+import { useSnackbar } from 'notistack';
 
 const MenuListWrapperSecondary = styled(MenuList)(
   ({ theme }) => `
@@ -70,6 +72,8 @@ function Contribute() {
     setOpen(false);
   };
 
+  const { enqueueSnackbar } = useSnackbar();
+
   const [showContributeDropdown, setShowContributeDropdown] = useState(false);
   const [ContributeKey, setContributeKey] = useState('');
   const [ContributeName, setContributeName] = useState('');
@@ -94,7 +98,19 @@ function Contribute() {
     }
     try {
       await navigator.clipboard.writeText(ContributeKey);
-      await alert(`Copied ${ContributeName} key!`);
+
+      await enqueueSnackbar(
+        'Entered credentials are not good. Please try again!',
+        {
+          variant: 'success',
+          anchorOrigin: {
+            vertical: 'bottom',
+            horizontal: 'right'
+          },
+          autoHideDuration: 3000,
+          TransitionComponent: Slide
+        }
+      );
     } catch (err) {
       console.error('ERROR', err);
     }
