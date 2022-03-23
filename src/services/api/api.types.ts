@@ -9,6 +9,7 @@ export type LoginResponseData = {
   exp?: number;
   iat?: number;
   nbf?: number;
+  banned: string;
 };
 
 export type LoginDataParams = {

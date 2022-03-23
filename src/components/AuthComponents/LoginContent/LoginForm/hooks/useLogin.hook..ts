@@ -38,15 +38,17 @@ export const useLogin = () => {
           dispatch(updateKYC(userInfo.state));
 
           // Authorize user in system
-          // if (userInfo.state !== 'Created') {
-          if (userInfo.twoFactorAuth === 'False') {
-            // store JWT in LocalStorage
-            localStorage.setItem('accessToken', result.accessToken);
-            await login();
-          } else {
-            sessionStorage.setItem('accessToken', result.accessToken);
+          if (userInfo.banned === 'False') {
+            // if (userInfo.state !== 'Created') {
+            if (userInfo.twoFactorAuth === 'False') {
+              // store JWT in LocalStorage
+              localStorage.setItem('accessToken', result.accessToken);
+              await login();
+            } else {
+              sessionStorage.setItem('accessToken', result.accessToken);
+            }
+            // }
           }
-          // }
 
           // return data object as state for usage in parent component
           setData(userInfo);
