@@ -43,19 +43,23 @@ const BodyText = styled(Typography)();
 const IconWrapper = styled(Box)();
 
 const AvatarWrapper = styled(Avatar)<VerifcationComponentProps>(
-  ({ theme, verificationType }) => `
+  ({ theme, verificationtype }) => `
         background-color: ${
-          verificationType === 'info'
+          verificationtype === 'info'
             ? theme.colors.info.lighter
+            : verificationtype === 'error'
+            ? theme.colors.error.lighter
             : theme.colors.success.lighter
         };
         color: ${
-          verificationType === 'info'
+          verificationtype === 'info'
             ? theme.palette.info.main
+            : verificationtype === 'error'
+            ? theme.colors.error.main
             : theme.palette.success.main
         };
-        width: ${theme.spacing(6)};
-        height: ${theme.spacing(6)};
+        width: ${theme.spacing(7)};
+        height: ${theme.spacing(7)};
   
         .MuiSvgIcon-root {
           font-size: ${theme.typography.pxToRem(30)};
@@ -64,11 +68,11 @@ const AvatarWrapper = styled(Avatar)<VerifcationComponentProps>(
   `
 );
 
-const LogInButtons = styled(Button)();
+const CustomButton = styled(Button)();
 
 const VerifcationComponentStyles = {
   MainContent,
-  LogInButtons,
+  CustomButton,
   TopWrapper,
   InnerWrapper,
   CardWrapper,

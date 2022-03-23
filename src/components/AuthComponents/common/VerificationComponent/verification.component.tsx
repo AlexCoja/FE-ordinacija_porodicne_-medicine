@@ -15,8 +15,12 @@ export const VerificationComponent = ({
   icon,
   title,
   bodyText,
-  verificationType,
-  withHeader
+  verificationtype,
+  withHeader,
+  withButton,
+  buttonText,
+  buttonType,
+  buttonLink
 }: VerifcationComponentProps) => {
   return (
     <VerifcationComponentStyles.MainContent>
@@ -28,7 +32,7 @@ export const VerificationComponent = ({
               sx={IconWrapperStyleOverride}
             >
               <VerifcationComponentStyles.AvatarWrapper
-                verificationType={verificationType}
+                verificationtype={verificationtype}
               >
                 {icon}
               </VerifcationComponentStyles.AvatarWrapper>
@@ -50,6 +54,17 @@ export const VerificationComponent = ({
             >
               {bodyText}
             </VerifcationComponentStyles.BodyText>
+            {withButton ? (
+              <VerifcationComponentStyles.CustomButton
+                sx={{ mb: 2 }}
+                color={buttonType}
+                size="large"
+                variant="outlined"
+                href={buttonLink}
+              >
+                {buttonText}
+              </VerifcationComponentStyles.CustomButton>
+            ) : null}
           </VerifcationComponentStyles.CardWrapper>
         </VerifcationComponentStyles.InnerWrapper>
       </VerifcationComponentStyles.TopWrapper>
