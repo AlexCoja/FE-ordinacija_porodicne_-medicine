@@ -12,6 +12,7 @@ import { useLogin } from './hooks';
 import { useRefMounted } from 'src/hooks/useRefMounted';
 import {
   AdminDashboardRoute,
+  BannedUserRoute,
   RecoverPasswordRoute,
   // RegisterVerificationRoute,
   TwoFactorValidationRoute,
@@ -82,19 +83,23 @@ export const LoginForm = (props) => {
 
   useEffect(() => {
     if (loginData) {
-      // if (loginData.state !== 'Created') {
-      if (loginData.twoFactorAuth === 'True') {
-        router.push(TwoFactorValidationRoute);
-      } else {
-        if (loginData.role === 'Admin') {
-          router.push(AdminDashboardRoute);
+      if (loginData.banned === 'False') {
+        // if (loginData.state !== 'Created') {
+        if (loginData.twoFactorAuth === 'True') {
+          router.push(TwoFactorValidationRoute);
         } else {
-          router.push(UserDashboardRoute);
+          if (loginData.role === 'Admin') {
+            router.push(AdminDashboardRoute);
+          } else {
+            router.push(UserDashboardRoute);
+          }
         }
+        // } else {
+        //   router.push(RegisterVerificationRoute);
+        // }
+      } else {
+        router.push(BannedUserRoute);
       }
-      // } else {
-      //   router.push(RegisterVerificationRoute);
-      // }
     }
   }, [loginData]);
 

@@ -23,6 +23,7 @@ function RegisterVerification() {
         <title>{REGISTER_VERIFICATION_HEADER_TITLE}</title>
       </Head>
       <VerificationComponent
+        withHeader
         icon={<EmojiEmotionsOutlined />}
         verificationType="info"
         title={REGISTER_VERIFICATION_TITLE}
