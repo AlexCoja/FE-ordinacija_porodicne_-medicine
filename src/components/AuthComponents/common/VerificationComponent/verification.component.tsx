@@ -47,7 +47,7 @@ export const VerificationComponent = ({
             </VerifcationComponentStyles.MainTitle>
             <VerifcationComponentStyles.BodyText
               align="center"
-              variant="h3"
+              variant="h4"
               fontWeight="normal"
               maxWidth="sm"
               sx={BodyTextStyleOverride}

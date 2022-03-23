@@ -68,9 +68,6 @@ export const ChangePassword = () => {
 
   return (
     <>
-      <Head>
-        <title>{HEADER_TITLE}</title>
-      </Head>
       <ChangePasswordStyles.MainContent>
         <ChangePasswordStyles.MainWrapper maxWidth="sm">
           <ChangePasswordStyles.FormWrapper sx={FormWrapperStyleOverride}>
