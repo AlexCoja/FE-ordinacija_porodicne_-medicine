@@ -34,7 +34,7 @@ function RegisterEmailConfirm() {
       <VerificationComponent
         withHeader
         icon={<CheckBox />}
-        verificationType="success"
+        verificationtype="success"
         title={REGISTER_EMAIL_CONFIRMED_TITLE}
         bodyText={REGISTER_EMAIL_CONFIRMED_BODY_TEXT}
       />
