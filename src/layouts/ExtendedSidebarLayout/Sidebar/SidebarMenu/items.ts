@@ -40,8 +40,8 @@ const menuItems = () => {
           // badgeTooltip: 'View Dashboard content'
         },
         {
-          name: 'User Management',
-          link: '/dashboards/userManagement',
+          name: 'My transactions',
+          link: '/dashboards/user/transactions',
           icon: AnalyticsTwoToneIcon
         },
         {
