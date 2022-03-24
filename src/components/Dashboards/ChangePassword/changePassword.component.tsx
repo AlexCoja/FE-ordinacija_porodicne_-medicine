@@ -15,9 +15,7 @@ import {
   DIALOG_MAIN_TITLE,
   PASSWORD_FIELD_VALIDATION_MESSAGE,
   PASSWORD_PLACEHOLDER,
-  MAIN_TITLE,
   RECOVERY_BUTTON_PLACEHOLDER,
-  SUBTITLE,
   PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE,
   PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE1,
   CONFIRM_PASSWORD_PLACEHOLDER,
@@ -37,10 +35,7 @@ import ChangePasswordStyles, {
   ButtonStyleOverride,
   DialogButtonStyleOverride,
   DialogMainTitleStyleOverride,
-  DialogWrapperStyleOverride,
-  FormWrapperStyleOverride,
-  MainTitleStyleOverride,
-  SubtitleStyleOverride
+  DialogWrapperStyleOverride
 } from './changePassword.styles';
 
 const Transition = forwardRef(function Transition(
@@ -67,148 +62,125 @@ export const ChangePassword = () => {
   return (
     <>
       <ChangePasswordStyles.MainContent>
-        <ChangePasswordStyles.MainWrapper maxWidth="sm">
-          <ChangePasswordStyles.FormWrapper sx={FormWrapperStyleOverride}>
-            <ChangePasswordStyles.MainTitleWrapper>
-              <ChangePasswordStyles.MainTitle
-                variant="h2"
-                sx={MainTitleStyleOverride}
+        <Formik
+          initialValues={{
+            oldPassword: '',
+            password: '',
+            passwordConfirm: '',
+            submit: null
+          }}
+          validationSchema={Yup.object({
+            oldPassword: Yup.string()
+              .min(8)
+              .max(255)
+              .required(PASSWORD_FIELD_VALIDATION_MESSAGE),
+            password: Yup.string()
+              .min(8)
+              .max(255)
+              .required(PASSWORD_FIELD_VALIDATION_MESSAGE),
+            passwordConfirm: Yup.string()
+              .oneOf(
+                [Yup.ref('password'), null],
+                PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE
+              )
+              .required(PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE1)
+          })}
+          onSubmit={async (
+            _values,
+            { setErrors, setStatus, setSubmitting }
+          ) => {
+            try {
+              setSubmitting(true);
+              changeOldPassword(
+                _values.oldPassword,
+                _values.password,
+                _values.passwordConfirm
+              );
+
+              if (isMountedRef()) {
+                setStatus({ success: true });
+                setSubmitting(false);
+              }
+            } catch (err) {
+              console.error(err);
+              if (isMountedRef()) {
+                setStatus({ success: false });
+                setErrors({ submit: err.message });
+                setSubmitting(false);
+              }
+            }
+          }}
+        >
+          {({
+            errors,
+            handleBlur,
+            handleChange,
+            handleSubmit,
+            touched,
+            values
+          }) => (
+            <form noValidate onSubmit={handleSubmit}>
+              <ChangePasswordStyles.OldPassword
+                autoFocus
+                error={Boolean(touched.oldPassword && errors.oldPassword)}
+                fullWidth
+                margin="normal"
+                helperText={touched.oldPassword && errors.oldPassword}
+                label={OLD_PASSWORD_PLACEHOLDER}
+                name="oldPassword"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="password"
+                value={values.oldPassword}
+                variant="outlined"
+              />
+              <ChangePasswordStyles.PasswordInput
+                error={Boolean(touched.password && errors.password)}
+                fullWidth
+                margin="normal"
+                helperText={touched.password && errors.password}
+                label={PASSWORD_PLACEHOLDER}
+                name="password"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="password"
+                value={values.password}
+                variant="outlined"
+              />
+              <ChangePasswordStyles.PasswordConfirm
+                error={Boolean(
+                  touched.passwordConfirm && errors.passwordConfirm
+                )}
+                fullWidth
+                margin="normal"
+                helperText={touched.passwordConfirm && errors.passwordConfirm}
+                label={CONFIRM_PASSWORD_PLACEHOLDER}
+                name="passwordConfirm"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="password"
+                value={values.passwordConfirm}
+                variant="outlined"
+              />
+
+              <ChangePasswordStyles.RecoveryButton
+                sx={ButtonStyleOverride}
+                color="primary"
+                disabled={Boolean(
+                  (touched.password && errors.password) ||
+                    (touched.passwordConfirm && errors.passwordConfirm) ||
+                    (touched.oldPassword && errors.oldPassword)
+                )}
+                onClick={handleOpenDialog}
+                type="submit"
+                size="large"
+                variant="contained"
               >
-                {MAIN_TITLE}
-              </ChangePasswordStyles.MainTitle>
-              <ChangePasswordStyles.Subtitle
-                variant="h5"
-                color="text.secondary"
-                fontWeight="normal"
-                sx={SubtitleStyleOverride}
-              >
-                {SUBTITLE}
-              </ChangePasswordStyles.Subtitle>
-            </ChangePasswordStyles.MainTitleWrapper>
-
-            <Formik
-              initialValues={{
-                oldPassword: '',
-                password: '',
-                passwordConfirm: '',
-                submit: null
-              }}
-              validationSchema={Yup.object({
-                oldPassword: Yup.string()
-                  .min(8)
-                  .max(255)
-                  .required(PASSWORD_FIELD_VALIDATION_MESSAGE),
-                password: Yup.string()
-                  .min(8)
-                  .max(255)
-                  .required(PASSWORD_FIELD_VALIDATION_MESSAGE),
-                passwordConfirm: Yup.string()
-                  .oneOf(
-                    [Yup.ref('password'), null],
-                    PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE
-                  )
-                  .required(PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE1)
-              })}
-              onSubmit={async (
-                _values,
-                { setErrors, setStatus, setSubmitting }
-              ) => {
-                try {
-                  setSubmitting(true);
-                  changeOldPassword(
-                    _values.oldPassword,
-                    _values.password,
-                    _values.passwordConfirm
-                  );
-
-                  if (isMountedRef()) {
-                    setStatus({ success: true });
-                    setSubmitting(false);
-                  }
-                } catch (err) {
-                  console.error(err);
-                  if (isMountedRef()) {
-                    setStatus({ success: false });
-                    setErrors({ submit: err.message });
-                    setSubmitting(false);
-                  }
-                }
-              }}
-            >
-              {({
-                errors,
-                handleBlur,
-                handleChange,
-                handleSubmit,
-                touched,
-                values
-              }) => (
-                <form noValidate onSubmit={handleSubmit}>
-                  <ChangePasswordStyles.OldPassword
-                    error={Boolean(touched.oldPassword && errors.oldPassword)}
-                    fullWidth
-                    margin="normal"
-                    helperText={touched.oldPassword && errors.oldPassword}
-                    label={OLD_PASSWORD_PLACEHOLDER}
-                    name="oldPassword"
-                    onBlur={handleBlur}
-                    onChange={handleChange}
-                    type="password"
-                    value={values.oldPassword}
-                    variant="outlined"
-                  />
-                  <ChangePasswordStyles.PasswordInput
-                    error={Boolean(touched.password && errors.password)}
-                    fullWidth
-                    margin="normal"
-                    helperText={touched.password && errors.password}
-                    label={PASSWORD_PLACEHOLDER}
-                    name="password"
-                    onBlur={handleBlur}
-                    onChange={handleChange}
-                    type="password"
-                    value={values.password}
-                    variant="outlined"
-                  />
-                  <ChangePasswordStyles.PasswordConfirm
-                    error={Boolean(
-                      touched.passwordConfirm && errors.passwordConfirm
-                    )}
-                    fullWidth
-                    margin="normal"
-                    helperText={
-                      touched.passwordConfirm && errors.passwordConfirm
-                    }
-                    label={CONFIRM_PASSWORD_PLACEHOLDER}
-                    name="passwordConfirm"
-                    onBlur={handleBlur}
-                    onChange={handleChange}
-                    type="password"
-                    value={values.passwordConfirm}
-                    variant="outlined"
-                  />
-
-                  <ChangePasswordStyles.RecoveryButton
-                    sx={ButtonStyleOverride}
-                    color="primary"
-                    disabled={Boolean(
-                      (touched.password && errors.password) ||
-                        (touched.passwordConfirm && errors.passwordConfirm) ||
-                        (touched.oldPassword && errors.oldPassword)
-                    )}
-                    onClick={handleOpenDialog}
-                    type="submit"
-                    fullWidth
-                    size="large"
-                    variant="contained"
-                  >
-                    {RECOVERY_BUTTON_PLACEHOLDER}
-                  </ChangePasswordStyles.RecoveryButton>
-                </form>
-              )}
-            </Formik>
-          </ChangePasswordStyles.FormWrapper>
-        </ChangePasswordStyles.MainWrapper>
+                {RECOVERY_BUTTON_PLACEHOLDER}
+              </ChangePasswordStyles.RecoveryButton>
+            </form>
+          )}
+        </Formik>
       </ChangePasswordStyles.MainContent>
 
       <ChangePasswordStyles.DialogWrapper
