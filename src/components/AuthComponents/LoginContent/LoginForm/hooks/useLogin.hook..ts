@@ -53,12 +53,12 @@ export const useLogin = () => {
           // return data object as state for usage in parent component
           setData(userInfo);
         } else {
-          setError('Login failed!');
+          setData(undefined);
         }
 
         setLoading(false);
       } catch (e: any) {
-        setError(e.message);
+        setError(e);
         setLoading(false);
       }
     },

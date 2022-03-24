@@ -3,13 +3,6 @@ import * as Yup from 'yup';
 import { useRouter } from 'next/router';
 import { useFormik } from 'formik';
 
-import {
-  Checkbox,
-  FormHelperText,
-  FormControlLabel,
-  CircularProgress
-} from '@mui/material';
-
 // Constants //
 import {
   BUTTON_PLACEHOLDER,
@@ -27,14 +20,25 @@ import {
 import { useRefMounted } from 'src/hooks/useRefMounted';
 import { useRegister } from './hooks';
 import { RegisterVerificationRoute } from '@/common/routes';
+import { useSnackbar } from 'notistack';
 
 // Styles //
+import {
+  Checkbox,
+  FormHelperText,
+  FormControlLabel,
+  CircularProgress,
+  Slide
+} from '@mui/material';
+
 import RegisterFormStyles, { ButtonStyleOverride } from './registerForm.styles';
 
 export const RegisterForm = (props) => {
-  const [userRegistration, { data: registerData }] = useRegister();
+  const [userRegistration, { data: registerData, error: registerError }] =
+    useRegister();
   const isMountedRef = useRefMounted();
   const router = useRouter();
+  const { enqueueSnackbar } = useSnackbar();
 
   const formik = useFormik({
     initialValues: {
@@ -80,6 +84,23 @@ export const RegisterForm = (props) => {
       router.push(RegisterVerificationRoute);
     }
   }, [registerData]);
+
+  useEffect(() => {
+    if (registerError) {
+      enqueueSnackbar(
+        'Account already exist! Please try another email address.',
+        {
+          variant: 'error',
+          anchorOrigin: {
+            vertical: 'bottom',
+            horizontal: 'right'
+          },
+          autoHideDuration: 4000,
+          TransitionComponent: Slide
+        }
+      );
+    }
+  }, [registerError]);
 
   return (
     <form noValidate onSubmit={formik.handleSubmit} {...props}>

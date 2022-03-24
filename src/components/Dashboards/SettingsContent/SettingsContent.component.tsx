@@ -9,7 +9,6 @@ import { ChangePassword } from '../ChangePassword';
 import { use2FV, useSumSub } from './hooks';
 import { useSelector } from '@/store';
 import { useSnackbar } from 'notistack';
-import { useMediaQuery } from 'react-responsive';
 
 // Constants //
 import {
