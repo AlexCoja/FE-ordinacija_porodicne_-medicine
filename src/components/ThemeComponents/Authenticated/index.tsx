@@ -10,7 +10,10 @@ import { useDispatch } from '@/store';
 import { updateUserInfo } from '@/slices/userInfo.slice';
 import { update2FV } from '@/slices/twoFactorAuth.slice';
 import { CurrentUser } from '@/services/api/api.types';
-import { updateKYC } from '@/slices/kycVerified.slice';
+import {
+  updateCryptoAddress,
+  updateKYCState
+} from '@/slices/kycVerified.slice';
 
 interface AuthenticatedProps {
   children: ReactNode;
@@ -40,10 +43,17 @@ export const Authenticated: FC<AuthenticatedProps> = (props) => {
     } else {
       if (jwtToken) {
         const userInfo: CurrentUser = jwtDecode(jwtToken);
+        const currentState = localStorage.getItem('currentState');
+        const currentAddress = localStorage.getItem('currentAddress');
 
         dispatch(updateUserInfo(userInfo));
         dispatch(update2FV(current2FV === 'true' ? true : false));
-        dispatch(updateKYC(userInfo.state));
+        dispatch(updateKYCState(userInfo.state));
+
+        if (currentState && currentAddress) {
+          dispatch(updateKYCState(currentState));
+          dispatch(updateCryptoAddress(currentAddress));
+        }
       }
       setVerified(true);
 

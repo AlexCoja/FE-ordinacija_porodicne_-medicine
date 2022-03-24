@@ -9,8 +9,10 @@ export const API_URL = {
   enable2FV: 'api/User/EnableTwoFactorAuthentication',
   disable2FV: 'api/User/DisableTwoFactorAuthentication',
   getSumSubAccessToken: 'api/Configuration/GenerateSumSubAccessToken',
-  checkKYCStatus: '',
-  confirmEmail: 'api/User/ConfirmEmail'
+  checkKYCStatus: 'api/User/KycVerifiedWebhook',
+  confirmEmail: 'api/User/ConfirmEmail',
+  getCryptoCurrency: 'api/Currency/Lookup',
+  getPaymentInstruction: 'api/Property/Get'
 };
 
 export const BASE_URL = 'https://api.dev.dexstar.xyz/';

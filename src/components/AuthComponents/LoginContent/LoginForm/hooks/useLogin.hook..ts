@@ -7,7 +7,7 @@ import { useApi } from '@/hooks/useApi';
 import { useAuth } from '@/hooks/useAuth';
 import { updateUserInfo } from '@/slices/userInfo.slice';
 import { update2FV } from '@/slices/twoFactorAuth.slice';
-import { updateKYC } from '@/slices/kycVerified.slice';
+import { updateKYCState } from '@/slices/kycVerified.slice';
 
 /* Services */
 import { APIService } from 'src/services/api';
@@ -35,7 +35,7 @@ export const useLogin = () => {
           // Update global state for user info //
           dispatch(updateUserInfo(userInfo));
           dispatch(update2FV(userInfo.twoFactorAuth === 'True' ? true : false));
-          dispatch(updateKYC(userInfo.state));
+          dispatch(updateKYCState(userInfo.state));
 
           // Authorize user in system
           if (userInfo.banned === 'False') {

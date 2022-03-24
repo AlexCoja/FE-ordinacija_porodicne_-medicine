@@ -165,9 +165,9 @@ export class APIService {
     return await response.json();
   };
 
-  public static checkKYCStatus = async () => {
+  public static checkKYCStatus = async (userID: string | string[]) => {
     const requestOptions = {
-      method: 'GET',
+      method: 'PATCH',
       headers: {
         Accept: '*/*',
         'Accept-Encoding': 'gzip, deflate, br'
@@ -175,7 +175,7 @@ export class APIService {
     };
 
     const response = await fetch(
-      BASE_URL + API_URL.checkKYCStatus,
+      BASE_URL + API_URL.checkKYCStatus + `?id=${userID}`,
       requestOptions
     );
     return await response.json();
@@ -207,6 +207,43 @@ export class APIService {
       requestOptions
     );
 
+    return await response.json();
+  };
+
+  public static getCryptoCurrency = async (jwtToken: string) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getCryptoCurrency,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static getPaymentInstruction = async (
+    jwtToken: string,
+    currencyName: string | string[]
+  ) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getPaymentInstruction + `?key=${currencyName}`,
+      requestOptions
+    );
     return await response.json();
   };
 }

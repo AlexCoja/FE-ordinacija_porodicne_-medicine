@@ -3,7 +3,6 @@ import { useState, forwardRef, Ref } from 'react';
 
 import * as Yup from 'yup';
 import { Formik } from 'formik';
-import Head from 'next/head';
 
 import { Slide } from '@mui/material';
 
@@ -16,7 +15,6 @@ import {
   DIALOG_MAIN_TITLE,
   PASSWORD_FIELD_VALIDATION_MESSAGE,
   PASSWORD_PLACEHOLDER,
-  HEADER_TITLE,
   MAIN_TITLE,
   RECOVERY_BUTTON_PLACEHOLDER,
   SUBTITLE,

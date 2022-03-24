@@ -64,12 +64,28 @@ export type CurrentUser = {
 };
 
 // KYC //
-
 export type KYCResponseTypes = {
   token: string;
   userId: string;
 };
 
 export type KYCSumSubTypes = {
-  message: string;
+  state: string;
+  address: string;
+};
+
+// Crypto currency //
+export type CryptoCurrencyTypes = [
+  {
+    key: string;
+    value: string;
+  }
+];
+
+export type PaymentInstructionTypes = {
+  id: number;
+  key: string;
+  value: string;
+  description: string;
+  type: string;
 };

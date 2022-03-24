@@ -159,7 +159,7 @@ export const SettingsContent = () => {
               />
             </ListItem>
             <Divider />
-            {kycStatus === 'Approved' ? (
+            {kycStatus === 'KycConfirmed' ? (
               <ListItem
                 sx={{
                   py: 2

@@ -3,7 +3,10 @@ import { useCallback } from 'react';
 // Hooks //
 import { useApi } from '@/hooks/useApi';
 import { useDispatch } from '@/store';
-import { updateKYC } from '@/slices/kycVerified.slice';
+import {
+  updateCryptoAddress,
+  updateKYCState
+} from '@/slices/kycVerified.slice';
 
 /* Services */
 import { APIService } from 'src/services/api';
@@ -15,11 +18,14 @@ export const useKYC = () => {
   const {} = useApi<KYCSumSubTypes>();
   const dispatch = useDispatch();
 
-  const updateKYCStatus = useCallback(async () => {
+  const updateKYCStatus = useCallback(async (userID: string | string[]) => {
     try {
-      const result: KYCSumSubTypes = await APIService.checkKYCStatus();
+      const result: KYCSumSubTypes = await APIService.checkKYCStatus(userID);
       if (result) {
-        dispatch(updateKYC(result.message));
+        dispatch(updateKYCState(result.state));
+        dispatch(updateCryptoAddress(result.address));
+        localStorage.setItem('currentState', result.state);
+        localStorage.setItem('currentAddress', result.address);
       }
     } catch (e: any) {
       console.log(e.message);
