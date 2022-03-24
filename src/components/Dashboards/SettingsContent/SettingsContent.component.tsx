@@ -88,7 +88,7 @@ export const SettingsContent = () => {
       TransitionComponent: Slide
     });
   };
-
+  console.log(sumSubToken);
   useEffect(() => {
     getSumSubAccessToken();
   }, []);
