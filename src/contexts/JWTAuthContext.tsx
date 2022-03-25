@@ -132,6 +132,8 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
 
   const logout = async (): Promise<void> => {
     localStorage.removeItem('accessToken');
+    sessionStorage.removeItem('currentState');
+    sessionStorage.removeItem('current2FV');
     dispatch({ type: 'LOGOUT' });
   };
 

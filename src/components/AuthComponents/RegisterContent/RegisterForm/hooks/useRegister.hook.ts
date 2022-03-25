@@ -23,7 +23,6 @@ export const useRegister = () => {
       try {
         const result = await APIService.registration(RegisterData);
         if (result) {
-          console.log("🚀 ~ file: useRegister.hook.ts ~ line 26 ~ result", result)
           setData(result);
         } else {
           setData(undefined);
@@ -31,10 +30,8 @@ export const useRegister = () => {
 
         setLoading(false);
       } catch (e: any) {
-        if (e.message !== 'Registration process failed!') {
-          setError(e);
-          setLoading(false);
-        }
+        setError(e);
+        setLoading(false);
       }
     },
     [setError, setLoading, setData]

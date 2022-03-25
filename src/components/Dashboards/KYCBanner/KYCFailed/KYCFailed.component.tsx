@@ -41,7 +41,7 @@ export const KYCFailed = () => {
             >
               Your KYC documents are not valid! Please review and submit again
               under
-              <b>Settings</b> and choose <b>KYC Authorization</b> option.
+              <b> Settings</b> and choose <b> KYC Authorization</b> option.
             </Typography>
           </Box>
         </Card>

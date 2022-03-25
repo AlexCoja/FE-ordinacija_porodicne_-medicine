@@ -14,17 +14,17 @@ const AvatarWrapperSuccess = styled(Avatar)(
   `
 );
 
-const AvatarWrapperWarning = styled(Avatar)(
+const AvatarWrapperPending = styled(Avatar)(
   ({ theme }) => `
-        background-color: ${theme.colors.warning.lighter};
-        color:  ${theme.colors.warning.main};
+        background-color: ${theme.colors.info.lighter};
+        color:  ${theme.colors.info.main};
   `
 );
 
 const SettingsContentStyles = {
   AvatarWrapperError,
   AvatarWrapperSuccess,
-  AvatarWrapperWarning
+  AvatarWrapperPending
 };
 
 export default SettingsContentStyles;

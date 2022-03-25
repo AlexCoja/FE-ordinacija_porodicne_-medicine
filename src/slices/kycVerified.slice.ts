@@ -14,7 +14,7 @@ const KYCSlice = createSlice({
   name: 'kyc_verified',
   initialState,
   reducers: {
-    updateStatus(state: KYCTypes, action: PayloadAction<string>): void {
+    updateState(state: KYCTypes, action: PayloadAction<string>): void {
       const newStatus = action.payload;
 
       state.kycStatus = newStatus;
@@ -24,8 +24,8 @@ const KYCSlice = createSlice({
 
 export const { reducer } = KYCSlice;
 
-export const updateKYC =
+export const updateKYCState =
   (status: string): AppThunk =>
   async (dispatch): Promise<void> => {
-    dispatch(KYCSlice.actions.updateStatus(status));
+    dispatch(KYCSlice.actions.updateState(status));
   };
