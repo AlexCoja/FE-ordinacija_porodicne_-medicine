@@ -112,6 +112,7 @@ export const SettingsContent = () => {
   }, [current2FValue]);
 
   return (
+    /* 2FV section */
     <Grid
       sx={{ px: 4, py: 4 }}
       container
@@ -171,10 +172,13 @@ export const SettingsContent = () => {
           </List>
         </Card>
 
+        {/* KYC Authorisation */}
         {currentUserRole === 'User' ? (
           <Card sx={{ mt: 5 }}>
             <CardHeader title={KYC_SETTINGS_HEADER} />
             <Divider />
+
+            {/* KYC Confirmed section */}
             {kycStatus === 'KycConfirmed' ? (
               <ListItem
                 sx={{
@@ -203,6 +207,7 @@ export const SettingsContent = () => {
                 />
               </ListItem>
             ) : kycStatus === 'KycPending' ? (
+              /* KYC Pending section */
               <ListItem
                 sx={{
                   py: 2
@@ -230,6 +235,7 @@ export const SettingsContent = () => {
                 />
               </ListItem>
             ) : sumSubToken ? (
+              /* Initial section with sumSub integration */
               <>
                 <ListItem
                   sx={{
@@ -266,6 +272,7 @@ export const SettingsContent = () => {
           </Card>
         ) : null}
 
+        {/*  Change password section */}
         <Card sx={{ mt: 5 }}>
           <CardHeader title={CHANGE_PASSWORD_HEADER} />
           <Divider />

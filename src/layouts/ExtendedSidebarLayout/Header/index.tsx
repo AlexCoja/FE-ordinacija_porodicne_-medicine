@@ -16,6 +16,7 @@ import CloseTwoToneIcon from '@mui/icons-material/CloseTwoTone';
 import HeaderUserbox from './Userbox';
 
 import { Contribute } from '@/components/Dashboards/UserDashboard';
+import { useSelector } from '@/store';
 
 const HeaderWrapper = styled(Box)(
   ({ theme }) => `
@@ -39,6 +40,7 @@ const HeaderWrapper = styled(Box)(
 function Header() {
   const { sidebarToggle, toggleSidebar } = useContext(SidebarContext);
   const theme = useTheme();
+  const currentUserRole = useSelector((store) => store.userInfo.role);
 
   return (
     <HeaderWrapper
@@ -56,7 +58,16 @@ function Header() {
               alpha(theme.colors.alpha.black[100], 0.1)
       }}
     >
-      <Contribute />
+      {currentUserRole === 'User' ? (
+        <Contribute />
+      ) : (
+        <Box
+          sx={{
+            display: { xs: 'inline-flex', md: 'inline-flex' }
+          }}
+        ></Box>
+      )}
+
       <Box display="flex" alignItems="center">
         <HeaderUserbox />
         <Box
