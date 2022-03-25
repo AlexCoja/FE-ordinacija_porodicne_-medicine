@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import router from 'next/router';
 
 // Components //
 import Text from '@/components/ThemeComponents/Text';
@@ -6,16 +7,20 @@ import SumsubWebSdk from '@sumsub/websdk-react';
 import { ChangePassword } from '../ChangePassword';
 
 // Hooks //
-import { use2FV, useSumSub } from './hooks';
-import { useSelector } from '@/store';
+import { use2FV, useKycStateUpdate, useSumSub } from './hooks';
+import { updateKYCState } from '@/slices/kycVerified.slice';
+import { useDispatch, useSelector } from '@/store';
 import { useSnackbar } from 'notistack';
-import { useMediaQuery } from 'react-responsive';
+import { UserDashboardRoute } from '@/common/routes';
 
 // Constants //
 import {
-  ACCOUNT_SECURITY_LABEL,
+  CHANGE_PASSWORD_HEADER,
   KYC_ACTIVATED_LABEL,
+  KYC_PENDING_LABEL,
+  KYC_SETTINGS_HEADER,
   KYC_VERIFY_LABEL,
+  TWO_FACTOR_SETTINGS_HEADER,
   TWO_FACTOR_VERIFICATION_LABEL,
   TWO_FA_DISABLE_LABEL,
   TWO_FA_ENABLE_LABEL
@@ -44,16 +49,15 @@ import {
 export const SettingsContent = () => {
   const [updateTwoFV] = use2FV();
   const [getSumSubAccessToken, { data: sumSubToken }] = useSumSub();
+  const [updateKYCStatus] = useKycStateUpdate();
   const { enqueueSnackbar } = useSnackbar();
+  const dispatch = useDispatch();
 
   const current2FValue = useSelector((state) => state.twoFactorAuth.is2FV);
   const currentUserRole = useSelector((state) => state.userInfo.role);
   const kycStatus = useSelector((state) => state.kycVerified.kycStatus);
 
   const [checked, setChecked] = useState(false);
-  const isLargeScreen = useMediaQuery({
-    query: '(min-width: 1200px)'
-  });
 
   const handleToggle = () => () => {
     if (!checked) {
@@ -66,15 +70,19 @@ export const SettingsContent = () => {
   };
 
   const onKYCMessageHandler = (type: string) => {
-    enqueueSnackbar(`KYC message type: ${type}`, {
-      variant: 'info',
-      anchorOrigin: {
-        vertical: 'bottom',
-        horizontal: 'right'
-      },
-      autoHideDuration: 3000,
-      TransitionComponent: Slide
-    });
+    if (type === 'idCheck.onApplicantSubmitted') {
+      /* send update info to BE */
+      updateKYCStatus('KycPending');
+
+      /* set KYC state in global management to use info across app */
+      dispatch(updateKYCState('KycPending'));
+
+      /* set sessionStorage for hard reload of page to pull correct data always */
+      sessionStorage.setItem('currentState', 'KycPending');
+
+      /* Back to dashboard */
+      router.push(UserDashboardRoute);
+    }
   };
 
   const onKYCErrorHandler = (errorData: SnsError) => {
@@ -90,7 +98,9 @@ export const SettingsContent = () => {
   };
 
   useEffect(() => {
-    getSumSubAccessToken();
+    if (currentUserRole === 'User') {
+      getSumSubAccessToken();
+    }
   }, []);
 
   useEffect(() => {
@@ -103,16 +113,16 @@ export const SettingsContent = () => {
 
   return (
     <Grid
-      sx={isLargeScreen ? { px: 4, py: 6, mx: 4 } : { px: 2, py: 6 }}
+      sx={{ px: 4, py: 4 }}
       container
       direction="row"
-      justifyContent="center"
+      justifyContent="left"
       alignItems="stretch"
       spacing={3}
     >
       <Grid item lg={6} xs={12}>
         <Card>
-          <CardHeader title={ACCOUNT_SECURITY_LABEL} />
+          <CardHeader title={TWO_FACTOR_SETTINGS_HEADER} />
           <Divider />
           <List disablePadding>
             <ListItem
@@ -158,8 +168,14 @@ export const SettingsContent = () => {
                 checked={checked}
               />
             </ListItem>
+          </List>
+        </Card>
+
+        {currentUserRole === 'User' ? (
+          <Card sx={{ mt: 5 }}>
+            <CardHeader title={KYC_SETTINGS_HEADER} />
             <Divider />
-            {kycStatus === 'Approved' ? (
+            {kycStatus === 'KycConfirmed' ? (
               <ListItem
                 sx={{
                   py: 2
@@ -186,7 +202,34 @@ export const SettingsContent = () => {
                   }}
                 />
               </ListItem>
-            ) : currentUserRole === 'User' && sumSubToken ? (
+            ) : kycStatus === 'KycPending' ? (
+              <ListItem
+                sx={{
+                  py: 2
+                }}
+              >
+                <ListItemAvatar>
+                  <SettingsContentStyles.AvatarWrapperPending>
+                    <VerifiedUserIcon />
+                  </SettingsContentStyles.AvatarWrapperPending>
+                </ListItemAvatar>
+                <ListItemText
+                  primary={<Text color="black">{KYC_VERIFY_LABEL}</Text>}
+                  primaryTypographyProps={{
+                    variant: 'body1',
+                    fontWeight: 'bold',
+                    color: 'textPrimary',
+                    gutterBottom: true,
+                    noWrap: true
+                  }}
+                  secondary={<Text color="info">{KYC_PENDING_LABEL}</Text>}
+                  secondaryTypographyProps={{
+                    variant: 'body2',
+                    noWrap: true
+                  }}
+                />
+              </ListItem>
+            ) : sumSubToken ? (
               <>
                 <ListItem
                   sx={{
@@ -213,40 +256,30 @@ export const SettingsContent = () => {
                   accessToken={sumSubToken.token}
                   expirationHandler={() => Promise.resolve(sumSubToken.token)}
                   options={{ addViewportTag: false, adaptIframeHeight: true }}
-                  // config={{
-                  //   lang: "zh-tw",
-                  //   email: applicantEmail,
-                  //   phone: applicantPhone,
-                  //   i18n: {
-                  //     document: {
-                  //       subTitles: {
-                  //         IDENTITY: "Upload a document that proves your identity"
-                  //       }
-                  //     }
-                  //   },
-                  //   onMessage: (type, payload) => {
-                  //     console.log("WebSDK onMessage", type, payload);
-                  //   },
-                  //   uiConf: {
-                  //     customCssStr:
-                  //       ":root {\n  --black: #000000;\n   --grey: #F5F5F5;\n  --grey-darker: #B2B2B2;\n  --border-color: #DBDBDB;\n}\n\np {\n  color: var(--black);\n  font-size: 16px;\n  line-height: 24px;\n}\n\nsection {\n  margin: 40px auto;\n}\n\ninput {\n  color: var(--black);\n  font-weight: 600;\n  outline: none;\n}\n\nsection.content {\n  background-color: var(--grey);\n  color: var(--black);\n  padding: 40px 40px 16px;\n  box-shadow: none;\n  border-radius: 6px;\n}\n\nbutton.submit,\nbutton.back {\n  text-transform: capitalize;\n  border-radius: 6px;\n  height: 48px;\n  padding: 0 30px;\n  font-size: 16px;\n  background-image: none !important;\n  transform: none !important;\n  box-shadow: none !important;\n  transition: all 0.2s linear;\n}\n\nbutton.submit {\n  min-width: 132px;\n  background: none;\n  background-color: var(--black);\n}\n\n.round-icon {\n  background-color: var(--black) !important;\n  background-image: none !important;\n}"
-                  //   },
-                  //   onError: (error) => {
-                  //     console.error("WebSDK onError", error);
-                  //   }
-                  // }}
-                  onMessage={(type, payload) => {
+                  onMessage={(type) => {
                     onKYCMessageHandler(type);
-                    console.log('onMessagePayload: ', payload);
                   }}
                   onError={(data) => onKYCErrorHandler(data)}
                 />
               </>
             ) : null}
+          </Card>
+        ) : null}
+
+        <Card sx={{ mt: 5 }}>
+          <CardHeader title={CHANGE_PASSWORD_HEADER} />
+          <Divider />
+          <List>
+            <ListItem
+              sx={{
+                py: 2
+              }}
+            >
+              <ChangePassword />
+            </ListItem>
           </List>
         </Card>
       </Grid>
-      <ChangePassword />
     </Grid>
   );
 };

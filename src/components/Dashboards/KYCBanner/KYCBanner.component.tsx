@@ -8,11 +8,12 @@ export const KYCBanner = () => {
 
   return (
     <>
-      {currentKYCStatus === 'Created' || currentKYCStatus === 'EmailConfirmed' ? (
+      {currentKYCStatus === 'Created' ||
+      currentKYCStatus === 'EmailConfirmed' ? (
         <KYCWarning />
-      ) : currentKYCStatus === 'KYCPending' ? (
+      ) : currentKYCStatus === 'KycPending' ? (
         <KYCInfo />
-      ) : currentKYCStatus === 'KYCApproved' ? null : (
+      ) : currentKYCStatus === 'KycConfirmed' ? null : (
         <KYCFailed />
       )}
     </>

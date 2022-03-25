@@ -39,9 +39,9 @@ export const KYCInfo = () => {
                 fontSize: theme.typography.pxToRem(13)
               }}
             >
-              You successfully process KYC. At this moment you are still unable
-              to see transactions or to contribute. <br></br>
-              Once KYC is approved all system options will be available to you.
+              You have successfully submited your KYC verification! <br></br>
+              Please check email for verification status. Once it's approved
+              login into system to unlock all functionalities.
             </Typography>
           </Box>
         </Card>

@@ -27,7 +27,7 @@ export const useRecoverPassword = () => {
 
         setLoading(false);
       } catch (e: any) {
-        setError(e.message);
+        setError(e);
         setLoading(false);
       }
     },

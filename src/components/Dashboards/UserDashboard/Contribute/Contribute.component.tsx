@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Box,
   Button,
@@ -11,21 +11,29 @@ import {
   Slide
 } from '@mui/material';
 
+// Hooks //
 import { useSnackbar } from 'notistack';
+import {
+  useAddressPool,
+  useCryptoCurrency,
+  usePaymentInstruction
+} from './hooks';
+import { useSelector } from '@/store';
 
 // Constants //
 import {
   CONTRIBUTE_BUTTON_TEXT,
-  CONTRIBUTE_ITEMS,
+  CONTRIBUTE_INSTRUCTIONS,
   CONTRIBUTE_MODAL_SUBTITLE,
   CONTRIBUTE_MODAL_TITLE,
   COPY_BUTTON_LABEL,
   COPY_NOT_SUPPORTED,
-  COPY_TEXT
+  COPY_TEXT,
+  EMPTY_STATE_FOR_CURRENCY
 } from './Contribute.constants';
 
-// Styles //
-import { ContributeStyles } from './Contribute.styles';
+// Types //
+import { CryptoCurrencyTypes } from '@/services/api/api.types';
 
 // Assets //
 import KeyboardArrowDownTwoToneIcon from '@mui/icons-material/KeyboardArrowDownTwoTone';
@@ -33,18 +41,29 @@ import BackBtnIcon from '@/public/static/images/back-btn-icon.svg';
 import CopyBtnIcon from '@/public/static/images/copy-btn-icon.svg';
 import CloseBtnIcon from '@/public/static/images/close-x.svg';
 
+// Styles //
+import { ContributeStyles } from './Contribute.styles';
+
 export const Contribute = () => {
   const theme = useTheme();
+  const { enqueueSnackbar } = useSnackbar();
+
+  const [getCryptoCurrency, { data: cryptoCurrencyList }] = useCryptoCurrency();
+  const [getPaymentInstruction, { data: paymentData }] =
+    usePaymentInstruction();
+  const [getPaymentAddress, { data: paymentAddress }] = useAddressPool();
+
+  const kycStatus = useSelector((store) => store.kycVerified.kycStatus);
+
+  const [showContributeDropdown, setShowContributeDropdown] = useState(false);
+  const [contributeKey, setContributeKey] = useState('');
+  const [isOpen, setOpen] = useState(false);
+  const [currencyList, setCurrencyList] = useState<CryptoCurrencyTypes>(
+    EMPTY_STATE_FOR_CURRENCY
+  );
 
   const ref = useRef<any>(null);
   const copyBtnRef = useRef();
-
-  const { enqueueSnackbar } = useSnackbar();
-
-  const [showContributeDropdown, setShowContributeDropdown] = useState(false);
-  const [ContributeKey, setContributeKey] = useState('');
-  const [ContributeName, setContributeName] = useState('');
-  const [isOpen, setOpen] = useState(false);
 
   const handleOpen = (): void => {
     setOpen(true);
@@ -56,13 +75,17 @@ export const Contribute = () => {
 
   const ContributeDropdownHandler = function (e) {
     if (!showContributeDropdown) {
-      setShowContributeDropdown(true);
-      setContributeName(
-        CONTRIBUTE_ITEMS.find((item) => item.name === e.target.value).name
-      );
-      setContributeKey(
-        CONTRIBUTE_ITEMS.find((item) => item.name === e.target.value).text
-      );
+      if (
+        e.target.value === 'Fiat' ||
+        e.target.value === 'BTC' ||
+        e.target.value === 'Other'
+      ) {
+        getPaymentInstruction(e.target.value);
+        setShowContributeDropdown(true);
+      } else {
+        getPaymentAddress(e.target.value);
+        setShowContributeDropdown(true);
+      }
     } else {
       setShowContributeDropdown(false);
     }
@@ -81,7 +104,7 @@ export const Contribute = () => {
       });
     }
     try {
-      await navigator.clipboard.writeText(ContributeKey);
+      await navigator.clipboard.writeText(contributeKey);
       await enqueueSnackbar(COPY_TEXT, {
         variant: 'success',
         anchorOrigin: {
@@ -96,6 +119,28 @@ export const Contribute = () => {
     }
   };
 
+  useEffect(() => {
+    getCryptoCurrency();
+  }, []);
+
+  useEffect(() => {
+    if (cryptoCurrencyList) {
+      setCurrencyList(cryptoCurrencyList);
+    }
+  }, [cryptoCurrencyList]);
+
+  useEffect(() => {
+    if (paymentData) {
+      setContributeKey(paymentData.value);
+    }
+  }, [paymentData]);
+
+  useEffect(() => {
+    if (paymentAddress) {
+      setContributeKey(paymentAddress); //TODO:Handle with different state
+    }
+  }, [paymentAddress]);
+
   return (
     <>
       <Box
@@ -104,15 +149,24 @@ export const Contribute = () => {
         }}
       >
         <Button
+          disabled={kycStatus !== 'KycConfirmed'}
           ref={ref}
           onClick={handleOpen}
-          endIcon={<KeyboardArrowDownTwoToneIcon />}
+          endIcon={
+            kycStatus !== 'KycConfirmed' ? null : (
+              <KeyboardArrowDownTwoToneIcon />
+            )
+          }
           color="secondary"
           size="small"
           sx={{
             px: 2,
             py: '12px',
-            backgroundColor: '#3db505',
+            backgroundColor: `${
+              kycStatus !== 'KycConfirmed'
+                ? theme.colors.secondary.light
+                : theme.colors.success.main
+            }`,
             color: `white`,
             fontSize: '16px',
             '.MuiSvgIcon-root': {
@@ -192,9 +246,9 @@ export const Contribute = () => {
               >
                 <img src={BackBtnIcon} alt="" />
               </ContributeStyles.ContributeBackBtn>
-              <p>{ContributeName}</p>
+              <p>{CONTRIBUTE_INSTRUCTIONS}</p>
               <ContributeStyles.ContributeCodeField>
-                {ContributeKey}
+                {contributeKey}
               </ContributeStyles.ContributeCodeField>
               <ContributeStyles.ContributeCopyBtn
                 ref={copyBtnRef}
@@ -206,11 +260,11 @@ export const Contribute = () => {
             </ContributeStyles.ContributeCodeWrapper>
           ) : (
             <ContributeStyles.MenuListWrapperSecondary disablePadding>
-              {CONTRIBUTE_ITEMS.map((item) => (
-                <div key={item.text}>
+              {currencyList.map((item) => (
+                <div key={item.key}>
                   <ContributeStyles.ContributeNameBtn
                     readOnly
-                    value={item.name}
+                    value={item.value}
                     onClick={ContributeDropdownHandler}
                   />
                 </div>

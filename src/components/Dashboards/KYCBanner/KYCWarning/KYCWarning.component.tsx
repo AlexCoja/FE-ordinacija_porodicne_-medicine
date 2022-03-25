@@ -40,7 +40,7 @@ export const KYCWarning = () => {
               }}
             >
               To have all access across out system, please complete{' '}
-              <b>KYC Form</b> as soon as possible. Go under <b>Settings</b> and
+              <b> KYC Form</b> as soon as possible. Go under <b>Settings</b> and
               choose <b>KYC Authorization</b> option.
             </Typography>
           </Box>

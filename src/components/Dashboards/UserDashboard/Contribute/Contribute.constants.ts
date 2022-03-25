@@ -1,3 +1,5 @@
+import { CryptoCurrencyTypes } from '@/services/api/api.types';
+
 export const COPY_NOT_SUPPORTED = 'Copy functionality not supported';
 export const COPY_TEXT = 'Successfully copied!';
 export const CONTRIBUTE_BUTTON_TEXT = 'Contribute';
@@ -5,6 +7,14 @@ export const CONTRIBUTE_MODAL_TITLE = 'Contribute with';
 export const CONTRIBUTE_MODAL_SUBTITLE =
   'Please choose what you want to use for contribution';
 export const COPY_BUTTON_LABEL = 'Copy';
+export const CONTRIBUTE_INSTRUCTIONS = 'Contribute instructions';
+
+export const EMPTY_STATE_FOR_CURRENCY: CryptoCurrencyTypes = [
+  {
+    key: '',
+    value: ''
+  }
+];
 
 export const CONTRIBUTE_ITEMS = [
   {
