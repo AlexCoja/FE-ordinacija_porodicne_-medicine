@@ -41,7 +41,7 @@ export class APIService {
     };
 
     const response = await fetch(
-      BASE_URL + API_URL.recoverPassword + `?id=${email}`,
+      BASE_URL + API_URL.recoverPassword + `?email=${email}`,
       requestOptions
     );
 
@@ -54,7 +54,7 @@ export class APIService {
     userID: string | string[]
   ) => {
     const requestOptions = {
-      method: 'POST',
+      method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         id: userID,
