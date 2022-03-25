@@ -10,10 +10,7 @@ import { useDispatch } from '@/store';
 import { updateUserInfo } from '@/slices/userInfo.slice';
 import { update2FV } from '@/slices/twoFactorAuth.slice';
 import { CurrentUser } from '@/services/api/api.types';
-import {
-  updateCryptoAddress,
-  updateKYCState
-} from '@/slices/kycVerified.slice';
+import { updateKYCState } from '@/slices/kycVerified.slice';
 
 interface AuthenticatedProps {
   children: ReactNode;
@@ -29,6 +26,7 @@ export const Authenticated: FC<AuthenticatedProps> = (props) => {
 
   const jwtToken = localStorage.getItem('accessToken');
   const current2FV = sessionStorage.getItem('current2FV');
+  const currentState = sessionStorage.getItem('currentState');
 
   useEffect(() => {
     if (!router.isReady) {
@@ -43,17 +41,14 @@ export const Authenticated: FC<AuthenticatedProps> = (props) => {
     } else {
       if (jwtToken) {
         const userInfo: CurrentUser = jwtDecode(jwtToken);
-        const currentState = localStorage.getItem('currentState');
-        const currentAddress = localStorage.getItem('currentAddress');
 
         dispatch(updateUserInfo(userInfo));
         dispatch(update2FV(current2FV === 'true' ? true : false));
-        dispatch(updateKYCState(userInfo.state));
-
-        if (currentState && currentAddress) {
-          dispatch(updateKYCState(currentState));
-          dispatch(updateCryptoAddress(currentAddress));
-        }
+        dispatch(
+          updateKYCState(
+            currentState === 'KycPending' ? currentState : userInfo.state
+          )
+        );
       }
       setVerified(true);
 

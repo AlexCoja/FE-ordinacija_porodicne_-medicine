@@ -36,13 +36,12 @@ export class APIService {
 
   public static recoverPassword = async (email: string) => {
     const requestOptions = {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(email)
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' }
     };
 
     const response = await fetch(
-      BASE_URL + API_URL.recoverPassword,
+      BASE_URL + API_URL.recoverPassword + `?id=${email}`,
       requestOptions
     );
 
@@ -242,6 +241,46 @@ export class APIService {
 
     const response = await fetch(
       BASE_URL + API_URL.getPaymentInstruction + `?key=${currencyName}`,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static getPaymentAddress = async (
+    jwtToken: string,
+    currencyName: string | string[]
+  ) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getPaymentAddress + `?key=${currencyName}`,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static updateKycState = async (
+    jwtToken: string,
+    state: string | string[]
+  ) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.updateKycState + `?state=${state}`,
       requestOptions
     );
     return await response.json();

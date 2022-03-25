@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import router from 'next/router';
 
 // Components //
 import Text from '@/components/ThemeComponents/Text';
@@ -6,14 +7,17 @@ import SumsubWebSdk from '@sumsub/websdk-react';
 import { ChangePassword } from '../ChangePassword';
 
 // Hooks //
-import { use2FV, useSumSub } from './hooks';
-import { useSelector } from '@/store';
+import { use2FV, useKycStateUpdate, useSumSub } from './hooks';
+import { updateKYCState } from '@/slices/kycVerified.slice';
+import { useDispatch, useSelector } from '@/store';
 import { useSnackbar } from 'notistack';
+import { UserDashboardRoute } from '@/common/routes';
 
 // Constants //
 import {
   CHANGE_PASSWORD_HEADER,
   KYC_ACTIVATED_LABEL,
+  KYC_PENDING_LABEL,
   KYC_SETTINGS_HEADER,
   KYC_VERIFY_LABEL,
   TWO_FACTOR_SETTINGS_HEADER,
@@ -45,7 +49,9 @@ import {
 export const SettingsContent = () => {
   const [updateTwoFV] = use2FV();
   const [getSumSubAccessToken, { data: sumSubToken }] = useSumSub();
+  const [updateKYCStatus] = useKycStateUpdate();
   const { enqueueSnackbar } = useSnackbar();
+  const dispatch = useDispatch();
 
   const current2FValue = useSelector((state) => state.twoFactorAuth.is2FV);
   const currentUserRole = useSelector((state) => state.userInfo.role);
@@ -64,15 +70,19 @@ export const SettingsContent = () => {
   };
 
   const onKYCMessageHandler = (type: string) => {
-    enqueueSnackbar(`KYC message type: ${type}`, {
-      variant: 'info',
-      anchorOrigin: {
-        vertical: 'bottom',
-        horizontal: 'right'
-      },
-      autoHideDuration: 3000,
-      TransitionComponent: Slide
-    });
+    if (type === 'idCheck.onApplicantSubmitted') {
+      /* send update info to BE */
+      updateKYCStatus('KycPending');
+
+      /* set KYC state in global management to use info across app */
+      dispatch(updateKYCState('KycPending'));
+
+      /* set sessionStorage for hard reload of page to pull correct data always */
+      sessionStorage.setItem('currentState', 'KycPending');
+
+      /* Back to dashboard */
+      router.push(UserDashboardRoute);
+    }
   };
 
   const onKYCErrorHandler = (errorData: SnsError) => {
@@ -86,9 +96,11 @@ export const SettingsContent = () => {
       TransitionComponent: Slide
     });
   };
-  console.log(sumSubToken);
+
   useEffect(() => {
-    getSumSubAccessToken();
+    if (currentUserRole === 'User') {
+      getSumSubAccessToken();
+    }
   }, []);
 
   useEffect(() => {
@@ -159,38 +171,11 @@ export const SettingsContent = () => {
           </List>
         </Card>
 
-        <Card sx={{ mt: 5 }}>
-          <CardHeader title={KYC_SETTINGS_HEADER} />
-          <Divider />
-          {kycStatus === 'KycConfirmed' ? (
-            <ListItem
-              sx={{
-                py: 2
-              }}
-            >
-              <ListItemAvatar>
-                <SettingsContentStyles.AvatarWrapperSuccess>
-                  <VerifiedUserIcon />
-                </SettingsContentStyles.AvatarWrapperSuccess>
-              </ListItemAvatar>
-              <ListItemText
-                primary={<Text color="black">{KYC_VERIFY_LABEL}</Text>}
-                primaryTypographyProps={{
-                  variant: 'body1',
-                  fontWeight: 'bold',
-                  color: 'textPrimary',
-                  gutterBottom: true,
-                  noWrap: true
-                }}
-                secondary={<Text color="success">{KYC_ACTIVATED_LABEL}</Text>}
-                secondaryTypographyProps={{
-                  variant: 'body2',
-                  noWrap: true
-                }}
-              />
-            </ListItem>
-          ) : currentUserRole === 'User' && sumSubToken ? (
-            <>
+        {currentUserRole === 'User' ? (
+          <Card sx={{ mt: 5 }}>
+            <CardHeader title={KYC_SETTINGS_HEADER} />
+            <Divider />
+            {kycStatus === 'KycConfirmed' ? (
               <ListItem
                 sx={{
                   py: 2
@@ -210,21 +195,76 @@ export const SettingsContent = () => {
                     gutterBottom: true,
                     noWrap: true
                   }}
+                  secondary={<Text color="success">{KYC_ACTIVATED_LABEL}</Text>}
+                  secondaryTypographyProps={{
+                    variant: 'body2',
+                    noWrap: true
+                  }}
                 />
               </ListItem>
-              <SumsubWebSdk
-                accessToken={sumSubToken.token}
-                expirationHandler={() => Promise.resolve(sumSubToken.token)}
-                options={{ addViewportTag: false, adaptIframeHeight: true }}
-                onMessage={(type, payload) => {
-                  onKYCMessageHandler(type);
-                  console.log('onMessagePayload: ', payload);
+            ) : kycStatus === 'KycPending' ? (
+              <ListItem
+                sx={{
+                  py: 2
                 }}
-                onError={(data) => onKYCErrorHandler(data)}
-              />
-            </>
-          ) : null}
-        </Card>
+              >
+                <ListItemAvatar>
+                  <SettingsContentStyles.AvatarWrapperPending>
+                    <VerifiedUserIcon />
+                  </SettingsContentStyles.AvatarWrapperPending>
+                </ListItemAvatar>
+                <ListItemText
+                  primary={<Text color="black">{KYC_VERIFY_LABEL}</Text>}
+                  primaryTypographyProps={{
+                    variant: 'body1',
+                    fontWeight: 'bold',
+                    color: 'textPrimary',
+                    gutterBottom: true,
+                    noWrap: true
+                  }}
+                  secondary={<Text color="info">{KYC_PENDING_LABEL}</Text>}
+                  secondaryTypographyProps={{
+                    variant: 'body2',
+                    noWrap: true
+                  }}
+                />
+              </ListItem>
+            ) : sumSubToken ? (
+              <>
+                <ListItem
+                  sx={{
+                    py: 2
+                  }}
+                >
+                  <ListItemAvatar>
+                    <SettingsContentStyles.AvatarWrapperSuccess>
+                      <VerifiedUserIcon />
+                    </SettingsContentStyles.AvatarWrapperSuccess>
+                  </ListItemAvatar>
+                  <ListItemText
+                    primary={<Text color="black">{KYC_VERIFY_LABEL}</Text>}
+                    primaryTypographyProps={{
+                      variant: 'body1',
+                      fontWeight: 'bold',
+                      color: 'textPrimary',
+                      gutterBottom: true,
+                      noWrap: true
+                    }}
+                  />
+                </ListItem>
+                <SumsubWebSdk
+                  accessToken={sumSubToken.token}
+                  expirationHandler={() => Promise.resolve(sumSubToken.token)}
+                  options={{ addViewportTag: false, adaptIframeHeight: true }}
+                  onMessage={(type) => {
+                    onKYCMessageHandler(type);
+                  }}
+                  onError={(data) => onKYCErrorHandler(data)}
+                />
+              </>
+            ) : null}
+          </Card>
+        ) : null}
 
         <Card sx={{ mt: 5 }}>
           <CardHeader title={CHANGE_PASSWORD_HEADER} />

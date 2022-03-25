@@ -1,7 +1,7 @@
 export const API_URL = {
   login: 'api/Auth/Login',
   register: 'api/User/Register',
-  recoverPassword: 'forEmailSendEP//TBD',
+  recoverPassword: 'api/User/RequestPasswordReset',
   changePassword: 'api/User/ForgotPassword',
   changeOldPassword: 'api/User/ResetPassword',
   getQRCode: 'api/User/GenerateTotpQrCodeForUser',
@@ -12,7 +12,9 @@ export const API_URL = {
   checkKYCStatus: 'api/User/KycVerifiedWebhook',
   confirmEmail: 'api/User/ConfirmEmail',
   getCryptoCurrency: 'api/Currency/Lookup',
-  getPaymentInstruction: 'api/Property/Get'
+  getPaymentInstruction: 'api/Property/Get',
+  getPaymentAddress: '',
+  updateKycState: ''
 };
 
 export const BASE_URL = 'https://api.dev.dexstar.xyz/';

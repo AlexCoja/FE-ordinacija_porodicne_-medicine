@@ -13,7 +13,11 @@ import {
 
 // Hooks //
 import { useSnackbar } from 'notistack';
-import { useCryptoCurrency, usePaymentInstruction } from './hooks';
+import {
+  useAddressPool,
+  useCryptoCurrency,
+  usePaymentInstruction
+} from './hooks';
 import { useSelector } from '@/store';
 
 // Constants //
@@ -47,14 +51,12 @@ export const Contribute = () => {
   const [getCryptoCurrency, { data: cryptoCurrencyList }] = useCryptoCurrency();
   const [getPaymentInstruction, { data: paymentData }] =
     usePaymentInstruction();
+  const [getPaymentAddress, { data: paymentAddress }] = useAddressPool();
 
-  const paymentAddress = useSelector(
-    (store) => store.kycVerified.paymentAddress
-  );
   const kycStatus = useSelector((store) => store.kycVerified.kycStatus);
 
   const [showContributeDropdown, setShowContributeDropdown] = useState(false);
-  const [ContributeKey, setContributeKey] = useState('');
+  const [contributeKey, setContributeKey] = useState('');
   const [isOpen, setOpen] = useState(false);
   const [currencyList, setCurrencyList] = useState<CryptoCurrencyTypes>(
     EMPTY_STATE_FOR_CURRENCY
@@ -81,7 +83,7 @@ export const Contribute = () => {
         getPaymentInstruction(e.target.value);
         setShowContributeDropdown(true);
       } else {
-        setContributeKey(paymentAddress);
+        getPaymentAddress(e.target.value);
         setShowContributeDropdown(true);
       }
     } else {
@@ -102,7 +104,7 @@ export const Contribute = () => {
       });
     }
     try {
-      await navigator.clipboard.writeText(ContributeKey);
+      await navigator.clipboard.writeText(contributeKey);
       await enqueueSnackbar(COPY_TEXT, {
         variant: 'success',
         anchorOrigin: {
@@ -132,6 +134,13 @@ export const Contribute = () => {
       setContributeKey(paymentData.value);
     }
   }, [paymentData]);
+
+  useEffect(() => {
+    if (paymentAddress) {
+      setContributeKey(paymentAddress); //TODO:Handle with different state
+    }
+  }, [paymentAddress]);
+
   return (
     <>
       <Box
@@ -239,7 +248,7 @@ export const Contribute = () => {
               </ContributeStyles.ContributeBackBtn>
               <p>{CONTRIBUTE_INSTRUCTIONS}</p>
               <ContributeStyles.ContributeCodeField>
-                {ContributeKey}
+                {contributeKey}
               </ContributeStyles.ContributeCodeField>
               <ContributeStyles.ContributeCopyBtn
                 ref={copyBtnRef}

@@ -18,7 +18,7 @@ import {
   Select,
   MenuItem,
   Typography,
-  useTheme,
+  // useTheme,
   CardHeader
 } from '@mui/material';
 
@@ -84,7 +84,7 @@ const applyPagination = (
 const RecentOrdersTable: FC<RecentOrdersTableProps> = ({ cryptoOrders }) => {
   const { t }: { t: any } = useTranslation();
 
-  const [selectedCryptoOrders, setSelectedCryptoOrders] = useState<string[]>(
+  const [selectedCryptoOrders] = useState<string[]>(
     []
   );
   const selectedBulkActions = selectedCryptoOrders.length > 0;
@@ -126,31 +126,31 @@ const RecentOrdersTable: FC<RecentOrdersTableProps> = ({ cryptoOrders }) => {
     }));
   };
 
-  const handleSelectAllCryptoOrders = (
-    event: ChangeEvent<HTMLInputElement>
-  ): void => {
-    setSelectedCryptoOrders(
-      event.target.checked
-        ? cryptoOrders.map((cryptoOrder) => cryptoOrder.id)
-        : []
-    );
-  };
+  // const handleSelectAllCryptoOrders = (
+  //   event: ChangeEvent<HTMLInputElement>
+  // ): void => {
+  //   setSelectedCryptoOrders(
+  //     event.target.checked
+  //       ? cryptoOrders.map((cryptoOrder) => cryptoOrder.id)
+  //       : []
+  //   );
+  // };
 
-  const handleSelectOneCryptoOrder = (
-    _event: ChangeEvent<HTMLInputElement>,
-    cryptoOrderId: string
-  ): void => {
-    if (!selectedCryptoOrders.includes(cryptoOrderId)) {
-      setSelectedCryptoOrders((prevSelected) => [
-        ...prevSelected,
-        cryptoOrderId
-      ]);
-    } else {
-      setSelectedCryptoOrders((prevSelected) =>
-        prevSelected.filter((id) => id !== cryptoOrderId)
-      );
-    }
-  };
+  // const handleSelectOneCryptoOrder = (
+  //   _event: ChangeEvent<HTMLInputElement>,
+  //   cryptoOrderId: string
+  // ): void => {
+  //   if (!selectedCryptoOrders.includes(cryptoOrderId)) {
+  //     setSelectedCryptoOrders((prevSelected) => [
+  //       ...prevSelected,
+  //       cryptoOrderId
+  //     ]);
+  //   } else {
+  //     setSelectedCryptoOrders((prevSelected) =>
+  //       prevSelected.filter((id) => id !== cryptoOrderId)
+  //     );
+  //   }
+  // };
 
   const handlePageChange = (_event: any, newPage: number): void => {
     setPage(newPage);
@@ -166,12 +166,12 @@ const RecentOrdersTable: FC<RecentOrdersTableProps> = ({ cryptoOrders }) => {
     page,
     limit
   );
-  const selectedSomeCryptoOrders =
-    selectedCryptoOrders.length > 0 &&
-    selectedCryptoOrders.length < cryptoOrders.length;
-  const selectedAllCryptoOrders =
-    selectedCryptoOrders.length === cryptoOrders.length;
-  const theme = useTheme();
+  // const selectedSomeCryptoOrders =
+  //   selectedCryptoOrders.length > 0 &&
+  //   selectedCryptoOrders.length < cryptoOrders.length;
+  // const selectedAllCryptoOrders =
+  //   selectedCryptoOrders.length === cryptoOrders.length;
+  // const theme = useTheme();
 
   return (
     <Card>
