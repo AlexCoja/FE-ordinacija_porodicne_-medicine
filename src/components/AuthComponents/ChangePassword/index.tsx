@@ -119,7 +119,7 @@ function ChangePassword() {
                   changePassword(
                     _values.password,
                     _values.passwordConfirm,
-                    query.id //TODO: djust per query param to collect right value
+                    query.user_id
                   );
 
                   if (isMountedRef()) {
