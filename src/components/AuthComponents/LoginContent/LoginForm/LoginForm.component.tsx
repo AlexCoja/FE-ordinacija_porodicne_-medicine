@@ -14,7 +14,7 @@ import {
   AdminDashboardRoute,
   BannedUserRoute,
   RecoverPasswordRoute,
-  // RegisterVerificationRoute,
+  RegisterVerificationRoute,
   TwoFactorValidationRoute,
   UserDashboardRoute
 } from '@/common/routes';
@@ -84,19 +84,19 @@ export const LoginForm = (props) => {
   useEffect(() => {
     if (loginData) {
       if (loginData.banned === 'False') {
-        // if (loginData.state !== 'Created') {
-        if (loginData.twoFactorAuth === 'True') {
-          router.push(TwoFactorValidationRoute);
-        } else {
-          if (loginData.role === 'Admin') {
-            router.push(AdminDashboardRoute);
+        if (loginData.state !== 'Created') {
+          if (loginData.twoFactorAuth === 'True') {
+            router.push(TwoFactorValidationRoute);
           } else {
-            router.push(UserDashboardRoute);
+            if (loginData.role === 'Admin') {
+              router.push(AdminDashboardRoute);
+            } else {
+              router.push(UserDashboardRoute);
+            }
           }
+        } else {
+          router.push(RegisterVerificationRoute);
         }
-        // } else {
-        //   router.push(RegisterVerificationRoute);
-        // }
       } else {
         router.push(BannedUserRoute);
       }
