@@ -102,7 +102,7 @@ export class APIService {
     return await response.json();
   };
 
-  public static activateUser = async (code: string | string[]) => {
+  public static activateUser = async (userId: string | string[]) => {
     const requestOptions = {
       method: 'GET',
       headers: {
@@ -112,7 +112,7 @@ export class APIService {
     };
 
     const response = await fetch(
-      BASE_URL + API_URL.confirmEmail + `?id=${code}`,
+      BASE_URL + API_URL.confirmEmail + `?user_id=${userId}`,
       requestOptions
     );
     return await response.json();
