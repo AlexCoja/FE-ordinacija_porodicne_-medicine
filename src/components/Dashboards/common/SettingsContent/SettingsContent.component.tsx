@@ -72,7 +72,7 @@ export const SettingsContent = () => {
   const onKYCMessageHandler = (type: string) => {
     if (type === 'idCheck.onApplicantSubmitted') {
       /* send update info to BE */
-      updateKYCStatus('KycPending');
+      updateKYCStatus();
 
       /* set KYC state in global management to use info across app */
       dispatch(updateKYCState('KycPending'));
@@ -234,7 +234,7 @@ export const SettingsContent = () => {
                   }}
                 />
               </ListItem>
-            ) : sumSubToken ? (
+            ) : sumSubToken && kycStatus === 'EmailConfirmed' ? (
               /* Initial section with sumSub integration */
               <>
                 <ListItem

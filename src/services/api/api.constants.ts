@@ -13,8 +13,7 @@ export const API_URL = {
   confirmEmail: 'api/User/ConfirmEmail',
   getCryptoCurrency: 'api/Currency/Lookup',
   getPaymentInstruction: 'api/Property/Get',
-  getPaymentAddress: '',
-  updateKycState: '',
+  updateKycState: 'api/User/KycPending',
   getUserTransactions: 'api/Transaction/ListByUser'
 };
 

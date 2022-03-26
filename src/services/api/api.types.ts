@@ -61,6 +61,7 @@ export type CurrentUser = {
   iat?: number;
   nbf?: number;
   lastlogin?: string;
+  address?: string;
 };
 
 // KYC //
