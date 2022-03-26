@@ -14,7 +14,8 @@ export const API_URL = {
   getCryptoCurrency: 'api/Currency/Lookup',
   getPaymentInstruction: 'api/Property/Get',
   getPaymentAddress: '',
-  updateKycState: ''
+  updateKycState: '',
+  getUserTransactions: 'api/Transaction/ListByUser'
 };
 
 export const BASE_URL = 'https://api.dev.dexstar.xyz/';

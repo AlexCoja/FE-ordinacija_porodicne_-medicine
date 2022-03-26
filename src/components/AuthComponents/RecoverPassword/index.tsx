@@ -1,4 +1,4 @@
-import { ReactElement, useEffect } from 'react';
+import { ReactElement } from 'react';
 import { useState, forwardRef, Ref } from 'react';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
@@ -32,7 +32,6 @@ import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
 import { useRefMounted } from 'src/hooks/useRefMounted';
 import { LoginRoute } from '@/common/routes';
 import { useRecoverPassword } from './hooks';
-import { useSnackbar } from 'notistack';
 
 // Styles //
 import RecoverPasswordStyles, {
@@ -53,9 +52,8 @@ const Transition = forwardRef(function Transition(
 });
 
 function RecoverPassword() {
-  const [recoverPassword, { error: recoverError }] = useRecoverPassword();
+  const [recoverPassword] = useRecoverPassword();
   const isMountedRef = useRefMounted();
-  const { enqueueSnackbar } = useSnackbar();
 
   const [openDialog, setOpenDialog] = useState(false);
 
@@ -66,23 +64,6 @@ function RecoverPassword() {
   const handleCloseDialog = () => {
     setOpenDialog(false);
   };
-
-  useEffect(() => {
-    if (recoverError) {
-      enqueueSnackbar(
-        'Email address is not valid. Please enter your account email address.',
-        {
-          variant: 'error',
-          anchorOrigin: {
-            vertical: 'bottom',
-            horizontal: 'right'
-          },
-          autoHideDuration: 4000,
-          TransitionComponent: Slide
-        }
-      );
-    }
-  }, [recoverError]);
 
   return (
     <>
@@ -134,7 +115,6 @@ function RecoverPassword() {
                     setSubmitting(false);
                   }
                 } catch (err) {
-                  console.error(err);
                   if (isMountedRef()) {
                     setStatus({ success: false });
                     setErrors({ submit: err.message });

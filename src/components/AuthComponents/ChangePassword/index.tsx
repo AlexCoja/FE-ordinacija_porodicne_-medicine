@@ -127,7 +127,6 @@ function ChangePassword() {
                     setSubmitting(false);
                   }
                 } catch (err) {
-                  console.error(err);
                   if (isMountedRef()) {
                     setStatus({ success: false });
                     setErrors({ submit: err.message });
