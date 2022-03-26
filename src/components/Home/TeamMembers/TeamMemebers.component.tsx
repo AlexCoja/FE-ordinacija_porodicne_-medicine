@@ -26,7 +26,7 @@ export const TeamMembers = () => {
             />
           ))}
         </TeamMembersStyles.Items>
-        <ButtonPrimary> See all members</ButtonPrimary>
+        <ButtonPrimary href="/our-team"> See all members</ButtonPrimary>
       </TeamMembersStyles.Wrapper>
     </SectionWrapper>
   );

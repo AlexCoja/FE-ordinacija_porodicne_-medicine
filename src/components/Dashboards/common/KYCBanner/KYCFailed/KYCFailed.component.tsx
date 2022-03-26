@@ -1,16 +1,16 @@
 import { Typography, Grid, useTheme, Card, Box, alpha } from '@mui/material';
 import { NotificationImportantTwoTone } from '@mui/icons-material';
 
-export const KYCInfo = () => {
+export const KYCFailed = () => {
   const theme = useTheme();
 
   return (
     <>
-      <Grid item xs={12}>
+      <Grid item xs={12} mt={3}>
         <Card
           variant="outlined"
           sx={{
-            background: alpha(theme.colors.info.main, 0.08),
+            background: alpha(theme.colors.error.main, 0.08),
             display: 'flex',
             alignItems: 'flex-start',
             p: 2
@@ -19,7 +19,7 @@ export const KYCInfo = () => {
           <NotificationImportantTwoTone
             sx={{
               mr: 1,
-              color: theme.colors.info.main,
+              color: theme.colors.error.main,
               fontSize: theme.typography.pxToRem(22)
             }}
           />
@@ -31,7 +31,7 @@ export const KYCInfo = () => {
               }}
               gutterBottom
             >
-              KYC Info!
+              KYC Error!
             </Typography>
             <Typography
               variant="subtitle1"
@@ -39,9 +39,9 @@ export const KYCInfo = () => {
                 fontSize: theme.typography.pxToRem(13)
               }}
             >
-              You have successfully submited your KYC verification! <br></br>
-              Please check email for verification status. Once it's approved
-              login into system to unlock all functionalities.
+              Your KYC documents are not valid! Please review and submit again
+              under
+              <b> Settings</b> and choose <b> KYC Authorization</b> option.
             </Typography>
           </Box>
         </Card>

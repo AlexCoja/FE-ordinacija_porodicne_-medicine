@@ -1,16 +1,22 @@
 import { Typography, Grid, useTheme, Card, Box, alpha } from '@mui/material';
 import { NotificationImportantTwoTone } from '@mui/icons-material';
+import { KYCButton } from '@/components/Dashboards/common/KYCBanner/KYCButton/index';
+import {
+  KYC_WARNING_BTN,
+  KYC_WARNING_HEADING,
+  KYC_WARNING_TEXT
+} from './KYCWarning.constants';
 
-export const KYCFailed = () => {
+export const KYCWarning = () => {
   const theme = useTheme();
 
   return (
     <>
-      <Grid item xs={12}>
+      <Grid item xs={12} mt={3}>
         <Card
           variant="outlined"
           sx={{
-            background: alpha(theme.colors.error.main, 0.08),
+            background: alpha(theme.colors.warning.main, 0.08),
             display: 'flex',
             alignItems: 'flex-start',
             p: 2
@@ -19,8 +25,8 @@ export const KYCFailed = () => {
           <NotificationImportantTwoTone
             sx={{
               mr: 1,
-              color: theme.colors.error.main,
-              fontSize: theme.typography.pxToRem(22)
+              color: theme.colors.warning.main,
+              fontSize: theme.typography.pxToRem(48)
             }}
           />
           <Box>
@@ -31,7 +37,7 @@ export const KYCFailed = () => {
               }}
               gutterBottom
             >
-              KYC Error!
+              {KYC_WARNING_HEADING}
             </Typography>
             <Typography
               variant="subtitle1"
@@ -39,10 +45,10 @@ export const KYCFailed = () => {
                 fontSize: theme.typography.pxToRem(13)
               }}
             >
-              Your KYC documents are not valid! Please review and submit again
-              under
-              <b> Settings</b> and choose <b> KYC Authorization</b> option.
+              {KYC_WARNING_TEXT}
             </Typography>
+
+            <KYCButton> {KYC_WARNING_BTN}</KYCButton>
           </Box>
         </Card>
       </Grid>

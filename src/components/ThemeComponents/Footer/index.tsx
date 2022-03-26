@@ -1,5 +1,6 @@
 import { Box, Card, Typography, styled } from '@mui/material';
 import Link from '@/components/ThemeComponents/Link';
+import { FOOTER_TITLE } from './Footer.constants';
 
 const FooterWrapper = styled(Card)(
   ({ theme }) => `
@@ -19,9 +20,7 @@ function Footer() {
         justifyContent="space-between"
       >
         <Box>
-          <Typography variant="subtitle1">
-            &copy; 2021 - Tokyo Next.js Typescript Admin Dashboard
-          </Typography>
+          <Typography variant="subtitle1">{FOOTER_TITLE}</Typography>
         </Box>
         <Typography
           sx={{
@@ -29,13 +28,20 @@ function Footer() {
           }}
           variant="subtitle1"
         >
-          Crafted by{' '}
           <Link
-            href="https://bloomui.com"
+            href="/terms-of-use"
+            target="_blank"
+            rel="noopener noreferrer"
+            mr={2}
+          >
+            Terms of use
+          </Link>
+          <Link
+            href="/privacy-policy"
             target="_blank"
             rel="noopener noreferrer"
           >
-            BloomUI.com
+            Privacy policy
           </Link>
         </Typography>
       </Box>
