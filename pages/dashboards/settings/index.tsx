@@ -3,7 +3,8 @@ import Head from 'next/head';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
-import { SettingsContent } from '@/components/Dashboards/SettingsContent';
+import { SettingsContent } from '@/components/Dashboards/common/SettingsContent';
+import Footer from '@/components/ThemeComponents/Footer';
 
 function Settings() {
   return (
@@ -12,6 +13,7 @@ function Settings() {
         <title> Settings | Dexstar</title>
       </Head>
       <SettingsContent />
+      <Footer />
     </>
   );
 }

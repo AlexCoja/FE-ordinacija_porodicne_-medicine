@@ -1,7 +1,10 @@
 import styled from 'styled-components';
 
 const Hero = styled.div`
-  padding: 120px 40% 120px 0;
+  padding: 100px 0 100px 0;
+  @media (min-width: 900px) {
+    padding: 120px 40% 120px 0;
+  }
 `;
 
 const ListingWrapper = styled.div`
@@ -20,10 +23,11 @@ const ListingInner = styled.div`
   position: relative;
   padding: 96px 0;
   display: grid;
-  grid-template: auto / 1fr 1fr;
+  grid-template: auto / 1fr;
   gap: 48px;
-  @media (min-width: 750px) {
+  @media (min-width: 900px) {
     margin: 0 48px;
+    grid-template: auto / 1fr 1fr;
   }
 `;
 

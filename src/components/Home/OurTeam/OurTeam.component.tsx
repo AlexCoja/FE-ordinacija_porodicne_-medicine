@@ -5,6 +5,7 @@ import { SectionWrapper } from '../../UI/SectionWrapper';
 import { OurTeamStyles } from './OurTeam.styles';
 import { TeamMembersConstants } from '../TeamMembers/TeamMembers.constants';
 import { TeamMembersItem } from '../TeamMembers/TeamMembersItem';
+import { OUR_TEAM_HEADING, OUR_TEAM_DESC } from './OurTeam.constants';
 
 export const OurTeam = () => {
   return (
@@ -12,13 +13,10 @@ export const OurTeam = () => {
       <SectionWrapper>
         <OurTeamStyles.Hero>
           <Heading as="h1" size="xl" style={{ marginBottom: '24px' }}>
-            Our team
+            {OUR_TEAM_HEADING}
           </Heading>
           <Paragraph as="p" size="l">
-            We have assembled an expert team with fantastic credentials, from
-            both traditional finance and crypto. This will enable us to develop
-            DexStar as one of the leading blue chip projects dealing with Real
-            World Assets on the blockchain.
+            {OUR_TEAM_DESC}
           </Paragraph>
         </OurTeamStyles.Hero>
       </SectionWrapper>

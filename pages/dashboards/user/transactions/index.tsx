@@ -3,7 +3,7 @@ import Head from 'next/head';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 import { UserTransactionsContent } from '@/components/Dashboards/UserDashboard/UserTransactionsContent';
-
+import Footer from '@/components/ThemeComponents/Footer';
 function UserTransaction() {
   return (
     <>
@@ -12,6 +12,7 @@ function UserTransaction() {
       </Head>
 
       <UserTransactionsContent />
+      <Footer />
     </>
   );
 }

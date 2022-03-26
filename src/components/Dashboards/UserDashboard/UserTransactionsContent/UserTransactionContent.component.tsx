@@ -5,7 +5,7 @@ import { Grid, Box } from '@mui/material';
 import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
 import { PageHeader } from './PageHeader';
 import { UserTransactionsTable } from './UserTransactionsTable';
-import { KYCBanner } from '../../KYCBanner';
+import { KYCBanner } from '../../common/KYCBanner';
 
 // Slices //
 import { useSelector } from '@/store';

@@ -6,6 +6,7 @@ import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 // Components //
 import UserDashboardContent from '@/content/DashboardPages/userDashboard';
+
 function UserDashboard() {
   return (
     <>

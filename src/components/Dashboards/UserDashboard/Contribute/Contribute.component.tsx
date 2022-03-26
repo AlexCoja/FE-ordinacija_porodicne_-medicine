@@ -164,7 +164,7 @@ export const Contribute = () => {
             py: '12px',
             backgroundColor: `${
               kycStatus !== 'KycConfirmed'
-                ? theme.colors.secondary.light
+                ? '#e8e8e8'
                 : theme.colors.success.main
             }`,
             color: `white`,

@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { SectionWrapper } from '../../UI/SectionWrapper';
 import { HeaderStyles } from './Header.styles';
 import logoPrimary from '@/public/static/images/logo/logo-primary.svg';
@@ -6,23 +6,28 @@ import menuSvg from '@/public/static/images/menu-svg.svg';
 import { HeaderNav } from './HeaderNav/HeaderNav.component';
 import { HeaderAcc } from './HeaderAcc';
 import { HeaderMobileTrigger } from './HeaderMobileTrigger';
-// import { HeaderProps } from './Header.types';
 
 export const Header = () => {
   const [showMenu, setShowMenu] = useState(false);
-  // const nextApp = document.querySelector('#__next');
+  const nextApp = document.querySelector<HTMLElement>('#__next');
+
+  // Show and hide menu nav on click
   const showMenuHandler = function () {
     if (!showMenu) {
       setShowMenu(true);
-      // nextApp.style.overflow = 'hidden';
+      nextApp.style.overflow = 'hidden';
     } else {
       setShowMenu(false);
-      // nextApp.style.overflow = 'auto';
+      nextApp.style.overflow = 'auto';
     }
   };
-  useEffect(() => {
-    // setShowMenu(false);
-  });
+
+  // Hide menu after rendering new page
+  if (!showMenu) {
+    nextApp.style.overflow = 'auto';
+  } else {
+    nextApp.style.overflow = 'hidden';
+  }
 
   return (
     <SectionWrapper style={{ borderBottom: '1px solid var(--primary9)' }}>

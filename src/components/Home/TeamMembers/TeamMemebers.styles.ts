@@ -9,9 +9,12 @@ const Info = styled.div``;
 
 const Items = styled.div`
   display: grid;
-  grid-template: auto/ 1fr 1fr;
+  grid-template: auto/ 1fr;
   gap: 24px;
   margin-bottom: 56px;
+  @media (min-width: 900px) {
+    grid-template: auto/ 1fr 1fr;
+  }
 `;
 
 const Item = styled.div``;
