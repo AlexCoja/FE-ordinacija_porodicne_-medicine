@@ -1,1 +1,2 @@
-export * from './Contribute'
+export * from './Contribute';
+export * from './UserTransactionsContent';
