@@ -1,5 +1,4 @@
 import { ChangeEvent, useEffect, useState } from 'react';
-// import { format, parseISO } from 'date-fns';
 
 // Hooks //
 import { useUserTransactions } from './hooks';
@@ -162,20 +161,20 @@ export const UserTransactionsTable = () => {
         <Table>
           <TableHead>
             <TableRow>
-              <TableCell>{'Address'}</TableCell>
-              <TableCell>{'Amount'}</TableCell>
-              <TableCell>{'USD Amount'}</TableCell>
-              <TableCell>{'DXTA Amount'}</TableCell>
-              <TableCell align="right">{'TX Hash'}</TableCell>
-              <TableCell align="right">{'Date Created'}</TableCell>
-              <TableCell align="right">{'Status'}</TableCell>
+              <TableCell align="center">{'Address'}</TableCell>
+              <TableCell align="center">{'Amount'}</TableCell>
+              <TableCell align="center">{'USD Amount'}</TableCell>
+              <TableCell align="center">{'DXTA Amount'}</TableCell>
+              <TableCell align="center">{'TX Hash'}</TableCell>
+              <TableCell align="center">{'Date Created'}</TableCell>
+              <TableCell align="center">{'Status'}</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {paginatedTableData.map((tableData) => {
               return (
                 <TableRow hover key={tableData.txHash}>
-                  <TableCell>
+                  <TableCell align="center">
                     <Typography
                       variant="body1"
                       fontWeight="normal"
@@ -186,7 +185,7 @@ export const UserTransactionsTable = () => {
                       {tableData.address}
                     </Typography>
                   </TableCell>
-                  <TableCell>
+                  <TableCell align="center">
                     <Typography
                       variant="body1"
                       fontWeight="normal"
@@ -197,7 +196,7 @@ export const UserTransactionsTable = () => {
                       {tableData.amount}
                     </Typography>
                   </TableCell>
-                  <TableCell>
+                  <TableCell align="center">
                     <Typography
                       variant="body1"
                       fontWeight="normal"
@@ -208,7 +207,7 @@ export const UserTransactionsTable = () => {
                       {tableData.usdAmount}
                     </Typography>
                   </TableCell>
-                  <TableCell>
+                  <TableCell align="center">
                     <Typography
                       variant="body1"
                       fontWeight="normal"
@@ -219,7 +218,7 @@ export const UserTransactionsTable = () => {
                       {tableData.dxtaAmount}
                     </Typography>
                   </TableCell>
-                  <TableCell>
+                  <TableCell align="center">
                     <Typography
                       variant="body1"
                       fontWeight="normal"
@@ -230,7 +229,7 @@ export const UserTransactionsTable = () => {
                       {tableData.txHash}
                     </Typography>
                   </TableCell>
-                  <TableCell>
+                  <TableCell align="center">
                     <Typography
                       variant="body1"
                       fontWeight="normal"
@@ -238,11 +237,10 @@ export const UserTransactionsTable = () => {
                       gutterBottom
                       noWrap
                     >
-                      {/* {format(new Date(tableData.dateCreated), 'MM-dd-yyyy')} */}
                       {tableData.dateCreated}
                     </Typography>
                   </TableCell>
-                  <TableCell>
+                  <TableCell align="center">
                     {getStatusLabel(
                       tableData.state === 'Success'
                         ? 'success'

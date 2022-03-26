@@ -8,13 +8,15 @@ interface UserInfoTypes {
   lastLogin: string;
   email: string;
   KYCstatus: string;
+  address: string;
 }
 
 const initialState: UserInfoTypes = {
   role: '',
   lastLogin: '',
   email: '',
-  KYCstatus: ''
+  KYCstatus: '',
+  address: ''
 };
 
 const UserInfoSlice = createSlice({
@@ -31,6 +33,7 @@ const UserInfoSlice = createSlice({
       state.lastLogin = currentUserInfo.lastlogin;
       state.email = currentUserInfo.email;
       state.KYCstatus = currentUserInfo.state;
+      state.address = currentUserInfo.address;
     }
   }
 });

@@ -13,11 +13,7 @@ import {
 
 // Hooks //
 import { useSnackbar } from 'notistack';
-import {
-  useAddressPool,
-  useCryptoCurrency,
-  usePaymentInstruction
-} from './hooks';
+import { useCryptoCurrency, usePaymentInstruction } from './hooks';
 import { useSelector } from '@/store';
 
 // Constants //
@@ -51,9 +47,9 @@ export const Contribute = () => {
   const [getCryptoCurrency, { data: cryptoCurrencyList }] = useCryptoCurrency();
   const [getPaymentInstruction, { data: paymentData }] =
     usePaymentInstruction();
-  const [getPaymentAddress, { data: paymentAddress }] = useAddressPool();
 
   const kycStatus = useSelector((store) => store.kycVerified.kycStatus);
+  const contributionAddress = useSelector((store) => store.userInfo.address);
 
   const [showContributeDropdown, setShowContributeDropdown] = useState(false);
   const [contributeKey, setContributeKey] = useState('');
@@ -83,7 +79,7 @@ export const Contribute = () => {
         getPaymentInstruction(e.target.value);
         setShowContributeDropdown(true);
       } else {
-        getPaymentAddress(e.target.value);
+        setContributeKey(contributionAddress);
         setShowContributeDropdown(true);
       }
     } else {
@@ -134,12 +130,6 @@ export const Contribute = () => {
       setContributeKey(paymentData.value);
     }
   }, [paymentData]);
-
-  useEffect(() => {
-    if (paymentAddress) {
-      setContributeKey(paymentAddress); //TODO:Handle with different state
-    }
-  }, [paymentAddress]);
 
   return (
     <>
