@@ -285,4 +285,21 @@ export class APIService {
     );
     return await response.json();
   };
+
+  public static getUserTransactions = async (jwtToken: string) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getUserTransactions,
+      requestOptions
+    );
+    return await response.json();
+  };
 }

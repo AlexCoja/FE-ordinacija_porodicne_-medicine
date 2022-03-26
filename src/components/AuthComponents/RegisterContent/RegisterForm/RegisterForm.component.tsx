@@ -68,8 +68,6 @@ export const RegisterForm = (props) => {
         helpers.setSubmitting(true);
         await userRegistration(data);
       } catch (err) {
-        console.error(err);
-
         if (isMountedRef()) {
           helpers.setStatus({ success: false });
           helpers.setErrors({ submit: err.message });
