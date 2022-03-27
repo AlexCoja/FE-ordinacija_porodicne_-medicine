@@ -22,13 +22,12 @@ export const useRecoverPassword = () => {
         if (!result.message) {
           setData(result);
         } else {
-          setError(result.message);
+          setError(undefined);
         }
 
         setLoading(false);
       } catch (e: any) {
         setError(e);
-        setLoading(false);
       }
     },
     [setError, setLoading, setData]

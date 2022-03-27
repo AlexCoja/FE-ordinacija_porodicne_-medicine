@@ -236,7 +236,7 @@ export const UserTransactionsTable = () => {
                       gutterBottom
                       noWrap
                     >
-                      {tableData.dateCreated}
+                      {tableData.dateCreated.substring(0, 10)}
                     </Typography>
                   </TableCell>
                   <TableCell align="center">

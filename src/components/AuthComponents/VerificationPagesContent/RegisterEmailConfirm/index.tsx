@@ -23,7 +23,7 @@ function RegisterEmailConfirm() {
   const [activateUser] = useConfirmEmail();
 
   useEffect(() => {
-    activateUser(query.user_id);
+    activateUser(query.userId);
   }, []);
 
   return (

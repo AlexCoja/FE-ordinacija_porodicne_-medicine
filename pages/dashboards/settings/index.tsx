@@ -13,6 +13,7 @@ function Settings() {
       <Head>
         <title> Settings | Dexstar</title>
       </Head>
+
       <DashbaordContentWrapper>
         <SettingsContent />
       </DashbaordContentWrapper>

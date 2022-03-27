@@ -12,6 +12,7 @@ import { Slide } from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
 
 // Constants //
+import { PASSWORD_MATCHES_REQUIREMENT_ERROR_MESSAGE } from '../AuthComponents.constants';
 import {
   DIALOG_BUTTON_TEXT,
   DIALOG_MAIN_TITLE,
@@ -102,6 +103,10 @@ function ChangePassword() {
                 password: Yup.string()
                   .min(8)
                   .max(255)
+                  .matches(
+                    /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/,
+                    PASSWORD_MATCHES_REQUIREMENT_ERROR_MESSAGE
+                  )
                   .required(PASSWORD_FIELD_VALIDATION_MESSAGE),
                 passwordConfirm: Yup.string()
                   .oneOf(
@@ -119,7 +124,7 @@ function ChangePassword() {
                   changePassword(
                     _values.password,
                     _values.passwordConfirm,
-                    query.user_id
+                    query.userId
                   );
 
                   if (isMountedRef()) {
