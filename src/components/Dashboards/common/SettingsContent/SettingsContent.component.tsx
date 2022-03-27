@@ -47,9 +47,10 @@ import {
 } from '@mui/material';
 
 export const SettingsContent = () => {
-  const [updateTwoFV] = use2FV();
   const [getSumSubAccessToken, { data: sumSubToken }] = useSumSub();
+  const [updateTwoFV] = use2FV();
   const [updateKYCStatus] = useKycStateUpdate();
+
   const { enqueueSnackbar } = useSnackbar();
   const dispatch = useDispatch();
 
@@ -104,6 +105,10 @@ export const SettingsContent = () => {
   }, []);
 
   useEffect(() => {
+    console.log(
+      '🚀 ~ file: SettingsContent.component.tsx ~ line 108 ~ useEffect ~ current2FValue',
+      current2FValue
+    );
     if (current2FValue) {
       setChecked(true);
     } else {

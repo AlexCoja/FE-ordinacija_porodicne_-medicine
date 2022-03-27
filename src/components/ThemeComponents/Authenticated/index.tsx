@@ -43,7 +43,17 @@ export const Authenticated: FC<AuthenticatedProps> = (props) => {
         const userInfo: CurrentUser = jwtDecode(jwtToken);
 
         dispatch(updateUserInfo(userInfo));
-        dispatch(update2FV(current2FV === 'true' ? true : false));
+        dispatch(
+          update2FV(
+            current2FV
+              ? current2FV === 'true'
+                ? true
+                : false
+              : userInfo.twoFactorAuth === 'True'
+              ? true
+              : false
+          )
+        );
         dispatch(
           updateKYCState(
             currentState === 'KycPending' ? currentState : userInfo.state
