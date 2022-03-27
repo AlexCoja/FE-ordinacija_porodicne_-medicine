@@ -19,10 +19,10 @@ export const useRecoverPassword = () => {
 
       try {
         const result = await APIService.recoverPassword(email);
-        if (result) {
+        if (!result.message) {
           setData(result);
         } else {
-          setData(undefined);
+          setError(result.message);
         }
 
         setLoading(false);

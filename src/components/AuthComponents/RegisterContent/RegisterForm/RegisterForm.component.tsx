@@ -10,6 +10,7 @@ import {
   EMAIL_REQUIRED_MESSAGE,
   EMAIL_VALIDATION_MESSAGE,
   PASSWORD_LABEL_PLACEHOLDER,
+  PASSWORD_MATCHES_REQUIREMENT_ERROR_MESSAGE,
   PASSWORD_REQUIRED_MESSAGE,
   TERMS_AND_CONDITION_REQUIRED_MESSAGE,
   TERMS_AND_CONDITION_TEX1,
@@ -55,6 +56,10 @@ export const RegisterForm = (props) => {
       password: Yup.string()
         .min(8)
         .max(255)
+        .matches(
+          /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/,
+          PASSWORD_MATCHES_REQUIREMENT_ERROR_MESSAGE
+        )
         .required(PASSWORD_REQUIRED_MESSAGE),
       terms: Yup.boolean().oneOf([true], TERMS_AND_CONDITION_REQUIRED_MESSAGE)
     }),
@@ -79,15 +84,8 @@ export const RegisterForm = (props) => {
 
   useEffect(() => {
     if (registerData) {
-      router.push(RegisterVerificationRoute);
-    }
-  }, [registerData]);
-
-  useEffect(() => {
-    if (registerError) {
-      enqueueSnackbar(
-        'Account already exist! Please try another email address.',
-        {
+      if (registerData.message) {
+        enqueueSnackbar(registerData.message, {
           variant: 'error',
           anchorOrigin: {
             vertical: 'bottom',
@@ -95,8 +93,24 @@ export const RegisterForm = (props) => {
           },
           autoHideDuration: 4000,
           TransitionComponent: Slide
-        }
-      );
+        });
+      } else {
+        router.push(RegisterVerificationRoute);
+      }
+    }
+  }, [registerData]);
+
+  useEffect(() => {
+    if (registerError) {
+      enqueueSnackbar(registerError.Password, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 4000,
+        TransitionComponent: Slide
+      });
     }
   }, [registerError]);
 

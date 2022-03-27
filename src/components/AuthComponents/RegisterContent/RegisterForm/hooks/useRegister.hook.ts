@@ -22,10 +22,10 @@ export const useRegister = () => {
 
       try {
         const result = await APIService.registration(RegisterData);
-        if (result) {
+        if (!result.errors) {
           setData(result);
         } else {
-          setData(undefined);
+          setError(result.errors);
         }
 
         setLoading(false);

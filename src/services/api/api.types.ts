@@ -10,6 +10,7 @@ export type LoginResponseData = {
   iat?: number;
   nbf?: number;
   banned: string;
+  address: string;
 };
 
 export type LoginDataParams = {
@@ -20,6 +21,7 @@ export type LoginDataParams = {
 // Register //
 export type RegisterResponseData = {
   userId: string;
+  message: string;
 };
 
 export type RegisterDataParams = {

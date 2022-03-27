@@ -53,7 +53,7 @@ export const useLogin = () => {
           // return data object as state for usage in parent component
           setData(userInfo);
         } else {
-          setData(undefined);
+          setError(result.errors);
         }
 
         setLoading(false);

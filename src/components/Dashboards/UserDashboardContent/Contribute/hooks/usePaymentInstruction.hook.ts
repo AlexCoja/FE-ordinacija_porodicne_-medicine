@@ -27,7 +27,7 @@ export const usePaymentInstruction = () => {
         if (result) {
           setData(result);
         } else {
-          setData(undefined);
+          setError(result);
         }
 
         setLoading(false);
