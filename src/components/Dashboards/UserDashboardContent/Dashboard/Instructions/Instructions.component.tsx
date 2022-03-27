@@ -19,7 +19,7 @@ export const Instructions = () => {
       spacing={3}
       pb={4}
     >
-      <Grid item lg={6} xs={12}>
+      <Grid item lg={12} xs={24}>
         <Card sx={{ mt: 1 }}>
           <CardHeader title={INSTRUCTIONS_HEADING} />
           <Divider />

@@ -7,7 +7,7 @@ import Head from 'next/head';
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
-import AdminDashboardContent from '@/content/DashboardPages/adminDashboard';
+import { AdminDashboardContent } from '@/components/Dashboards/AdminDashboardContent';
 import { AccessTokenData } from '@/common/types';
 
 function AdminDashboard() {

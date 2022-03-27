@@ -1,5 +1,11 @@
 import { Typography, Grid, useTheme, Card, Box, alpha } from '@mui/material';
 import { NotificationImportantTwoTone } from '@mui/icons-material';
+import { KYCButton } from '@/components/Dashboards/common/KYCBanner/KYCButton/index';
+import {
+  KYC_FAILED_BTN,
+  KYC_FAILED_TITLE,
+  KYC_FAILED_TEXT
+} from './KYCFailed.constants';
 
 export const KYCFailed = () => {
   const theme = useTheme();
@@ -20,7 +26,7 @@ export const KYCFailed = () => {
             sx={{
               mr: 1,
               color: theme.colors.error.main,
-              fontSize: theme.typography.pxToRem(22)
+              fontSize: theme.typography.pxToRem(40)
             }}
           />
           <Box>
@@ -31,7 +37,7 @@ export const KYCFailed = () => {
               }}
               gutterBottom
             >
-              KYC Error!
+              {KYC_FAILED_TITLE}
             </Typography>
             <Typography
               variant="subtitle1"
@@ -39,10 +45,10 @@ export const KYCFailed = () => {
                 fontSize: theme.typography.pxToRem(13)
               }}
             >
-              Your KYC documents are not valid! Please review and submit again
-              under
-              <b> Settings</b> and choose <b> KYC Authorization</b> option.
+              {KYC_FAILED_TEXT}
             </Typography>
+
+            <KYCButton href="/dashboards/settings">{KYC_FAILED_BTN}</KYCButton>
           </Box>
         </Card>
       </Grid>

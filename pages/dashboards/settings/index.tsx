@@ -5,6 +5,7 @@ import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import { SettingsContent } from '@/components/Dashboards/common/SettingsContent';
 import Footer from '@/components/ThemeComponents/Footer';
+import { DashbaordContentWrapper } from '@/components/Dashboards/common/DashboardContentWrapper';
 
 function Settings() {
   return (
@@ -12,7 +13,9 @@ function Settings() {
       <Head>
         <title> Settings | Dexstar</title>
       </Head>
-      <SettingsContent />
+      <DashbaordContentWrapper>
+        <SettingsContent />
+      </DashbaordContentWrapper>
       <Footer />
     </>
   );
