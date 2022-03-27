@@ -112,7 +112,7 @@ export class APIService {
     };
 
     const response = await fetch(
-      BASE_URL + API_URL.confirmEmail + `?user_id=${userId}`,
+      BASE_URL + API_URL.confirmEmail + `?userId=${userId}`,
       requestOptions
     );
     return await response.json();
