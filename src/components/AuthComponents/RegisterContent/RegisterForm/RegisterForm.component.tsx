@@ -142,7 +142,7 @@ export const RegisterForm = (props) => {
           <>
             <RegisterFormStyles.TermsAndConditionWrapper variant="body2">
               {TERMS_AND_CONDITION_TEX1}
-              <RegisterFormStyles.TermsAndConditionLink href="#">
+              <RegisterFormStyles.TermsAndConditionLink href="/privacy-policy">
                 {TERMS_AND_CONDITION_TEX2}
               </RegisterFormStyles.TermsAndConditionLink>
               .

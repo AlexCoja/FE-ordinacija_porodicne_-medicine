@@ -17,10 +17,13 @@ import {
   DIALOG_BUTTON_TEXT,
   DIALOG_MAIN_TITLE,
   DIALOG_SUBTITLE,
+  GOOGLE_AUTH_LINK,
   HEADER_TITLE,
   MAIN_TITLE,
   RECOVERY_BUTTON_PLACEHOLDER,
-  SUBTITLE
+  SUBTITLE1,
+  SUBTITLE2,
+  SUBTITLE3
 } from './twoFactor.constants';
 
 // Utility //
@@ -29,7 +32,7 @@ import { useSnackbar } from 'notistack';
 import { useTwoFactorValidation, useVerifyQRCode } from './hooks';
 
 // Styles //
-import { CircularProgress, Slide } from '@mui/material';
+import { CircularProgress, Link, Slide } from '@mui/material';
 import TwoFactorVerificationStyles, {
   ButtonStyleOverride,
   DialogButtonStyleOverride,
@@ -129,7 +132,13 @@ export const TwoFactorVerification = () => {
                 fontWeight="normal"
                 sx={SubtitleStyleOverride}
               >
-                {SUBTITLE}
+                {SUBTITLE1}
+
+                <Link target={'_blank'} href={GOOGLE_AUTH_LINK}>
+                  {SUBTITLE2}
+                </Link>
+
+                {SUBTITLE3}
               </TwoFactorVerificationStyles.Subtitle>
             </TwoFactorVerificationStyles.MainTitleWrapper>
             <TwoFactorVerificationStyles.QRCode

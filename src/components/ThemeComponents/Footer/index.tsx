@@ -5,7 +5,14 @@ import { FOOTER_TITLE } from './Footer.constants';
 const FooterWrapper = styled(Card)(
   ({ theme }) => `
         border-radius: 0;
-        margin-top: ${theme.spacing(4)};
+       position: fixed;
+       bottom:0;
+       width: 100%;
+       z-index: 1000;
+
+       @media (min-width: ${theme.breakpoints.values.lg}px) {
+        width:calc(100% - 276px);
+    }
 `
 );
 

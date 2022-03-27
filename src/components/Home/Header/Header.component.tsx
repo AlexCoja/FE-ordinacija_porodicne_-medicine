@@ -18,13 +18,13 @@ export const Header = () => {
       nextApp.style.overflow = 'hidden';
     } else {
       setShowMenu(false);
-      nextApp.style.overflow = 'auto';
+      nextApp.style.overflow = 'initial';
     }
   };
 
   // Hide menu after rendering new page
   if (!showMenu) {
-    nextApp.style.overflow = 'auto';
+    nextApp.style.overflow = 'initial';
   } else {
     nextApp.style.overflow = 'hidden';
   }

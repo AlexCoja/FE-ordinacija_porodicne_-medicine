@@ -5,7 +5,7 @@ import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 // Components //
-import UserDashboardContent from '@/content/DashboardPages/userDashboard';
+import { UserDashboardContent } from '@/components/Dashboards/UserDashboardContent';
 
 function UserDashboard() {
   return (

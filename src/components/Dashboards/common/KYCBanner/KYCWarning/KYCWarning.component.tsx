@@ -26,7 +26,7 @@ export const KYCWarning = () => {
             sx={{
               mr: 1,
               color: theme.colors.warning.main,
-              fontSize: theme.typography.pxToRem(48)
+              fontSize: theme.typography.pxToRem(40)
             }}
           />
           <Box>
@@ -48,7 +48,7 @@ export const KYCWarning = () => {
               {KYC_WARNING_TEXT}
             </Typography>
 
-            <KYCButton> {KYC_WARNING_BTN}</KYCButton>
+            <KYCButton href="/dashboards/settings">{KYC_WARNING_BTN}</KYCButton>
           </Box>
         </Card>
       </Grid>
