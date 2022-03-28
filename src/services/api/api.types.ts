@@ -11,7 +11,7 @@ export type LoginResponseData = {
   nbf?: number;
   banned: string;
   address: string;
-  isQRCodeScaned: string;
+  showQrCode: string;
 };
 
 export type LoginDataParams = {
@@ -65,7 +65,7 @@ export type CurrentUser = {
   nbf?: number;
   lastlogin?: string;
   address?: string;
-  isQRCodeScaned?: string;
+  showQrCode?: string;
 };
 
 // KYC //

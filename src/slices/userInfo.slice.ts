@@ -9,7 +9,7 @@ interface UserInfoTypes {
   email: string;
   KYCstatus: string;
   address: string;
-  isQRCodeScaned: string;
+  showQrCode: string;
 }
 
 const initialState: UserInfoTypes = {
@@ -18,7 +18,7 @@ const initialState: UserInfoTypes = {
   email: '',
   KYCstatus: '',
   address: '',
-  isQRCodeScaned: ''
+  showQrCode: ''
 };
 
 const UserInfoSlice = createSlice({
@@ -36,7 +36,7 @@ const UserInfoSlice = createSlice({
       state.email = currentUserInfo.email;
       state.KYCstatus = currentUserInfo.state;
       state.address = currentUserInfo.address;
-      state.isQRCodeScaned = currentUserInfo.isQRCodeScaned;
+      state.showQrCode = currentUserInfo.showQrCode;
     }
   }
 });
