@@ -56,7 +56,7 @@ const Transition = forwardRef(function Transition(
 export const TwoFactorVerification = () => {
   const isMountedRef = useRefMounted();
   const { enqueueSnackbar } = useSnackbar();
-  const isQRScaned = useSelector((store) => store.userInfo.isQRCodeScaned);
+  const showQrCode = useSelector((store) => store.userInfo.showQrCode);
 
   const [getQRCode, { data: qrCodeData }] = useTwoFactorValidation();
   const [verifyQRcode, { data: verifyData, error: verifyError }] =
@@ -75,12 +75,12 @@ export const TwoFactorVerification = () => {
   };
 
   useEffect(() => {
-    if (isQRScaned) { //TODO: Adapt per JWT parametar.
+    if (showQrCode === 'False') {
       setOpenDialog(true);
     } else {
       getQRCode();
     }
-  }, [isQRScaned]);
+  }, [showQrCode]);
 
   useEffect(() => {
     if (qrCodeData) {
