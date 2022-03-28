@@ -32,9 +32,9 @@ const Visual = styled.div`
 
   background: linear-gradient(
     260deg,
-    rgba(223, 18, 71, 0.16) 0%,
-    rgba(180, 14, 157, 0) 50%,
-    rgba(136, 10, 242, 0.16) 100%
+    rgba(3, 137, 250, 0.16) 0%,
+    rgba(3, 137, 250, 0) 50%,
+    rgba(49, 239, 167, 0.05) 100%
   );
   img {
     object-fit: cover;

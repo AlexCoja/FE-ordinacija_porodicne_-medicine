@@ -35,13 +35,13 @@ const ListingGradient = styled.div`
   position: absolute;
   left: 0;
   top: 0;
-  background: rgb(228, 4, 4);
+  background: rgb(49, 239, 167);
   background: linear-gradient(
-    90deg,
-    rgba(228, 4, 4, 1) 0%,
-    rgba(110, 7, 240, 1) 33%,
-    rgba(189, 0, 255, 1) 66%,
-    rgba(38, 165, 192, 1) 100%
+    101deg,
+    rgba(49, 239, 167, 1) 0%,
+    rgba(66, 94, 237, 1) 34%,
+    rgba(49, 239, 167, 1) 70%,
+    rgba(3, 137, 250, 1) 100%
   );
   width: 100%;
   height: 500px;

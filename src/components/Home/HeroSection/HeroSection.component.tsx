@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { HERO_SECTION_HEADING } from './HeroSection.constants';
 import HeroSectionStyles from './HeroSection.styles';
 import { SectionWrapper } from '../../UI/SectionWrapper';
-import waveGridImg from '@/public/static/images/dexstar-hero.png';
+// import waveGridImg from '@/public/static/images/dexstar-hero.png';
+import waveGridImgGreen from '@/public/static/images/dexstar-hero-green.png';
 import { Heading } from '@/components/UI/Heading';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
@@ -52,7 +53,7 @@ export const HomeHeroSection = () => {
         </HeroSectionStyles.Content>
         <HeroSectionStyles.Visual>
           {/* <HeroSectionStyles.VisualImg layout="fill" src={heroVisual} /> */}
-          <img ref={HeroImageVisualRef} src={waveGridImg} />
+          <img ref={HeroImageVisualRef} src={waveGridImgGreen} />
         </HeroSectionStyles.Visual>
       </HeroSectionStyles.Wrapper>
     </SectionWrapper>
