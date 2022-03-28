@@ -20,7 +20,7 @@ export const Vission = () => {
           <Paragraph size="xl" as="p">
             {VissionConstants.VISSION_SUBHEADING}
           </Paragraph>
-          <ButtonPrimary href="igor">
+          <ButtonPrimary href="/static/dex.pdf" target="_blank">
             {VissionConstants.BUTTON_TEXT}
           </ButtonPrimary>
         </VissionStyles.VissionCTA>
