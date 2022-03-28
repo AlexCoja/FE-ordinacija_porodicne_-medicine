@@ -6,19 +6,19 @@
   --primary1: #ecebe4;
   --gradientRedToTransparent: linear-gradient(
     180deg,
-    rgba(219, 0, 0, 1) 0%,
-    rgba(107, 0, 255, 0.12931109943977592) 100%
+    rgba(3, 137, 250, 1) 100%,
+    rgba(49, 239, 167, 0.12931109943977592) 100%
   );
   --gradientRedToPurple: linear-gradient(
     140deg,
-    rgba(107, 0, 255, 1) 0%,
-    rgba(219, 0, 0, 1) 100%
+    rgba(49, 239, 167, 1) 0%,
+    rgba(3, 137, 250, 1) 100%
   );
 
   --gradientRedToPurpleLTR: linear-gradient(
-    283deg,
-    rgba(219, 0, 0, 1) 0%,
-    rgba(107, 0, 255, 1) 100%
+    101deg,
+    rgba(49, 239, 167, 1) 0%,
+    rgba(3, 137, 250, 1) 100%
   );
 }
 html {
