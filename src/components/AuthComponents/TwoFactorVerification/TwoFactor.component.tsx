@@ -44,6 +44,7 @@ import TwoFactorVerificationStyles, {
   QRCodeStyleOverride,
   SubtitleStyleOverride
 } from './twoFactor.styles';
+import { useSelector } from '@/store';
 
 const Transition = forwardRef(function Transition(
   props: TransitionProps & { children: ReactElement<any, any> },
@@ -55,6 +56,7 @@ const Transition = forwardRef(function Transition(
 export const TwoFactorVerification = () => {
   const isMountedRef = useRefMounted();
   const { enqueueSnackbar } = useSnackbar();
+  const isQRScaned = useSelector((store) => store.userInfo.isQRCodeScaned);
 
   const [getQRCode, { data: qrCodeData }] = useTwoFactorValidation();
   const [verifyQRcode, { data: verifyData, error: verifyError }] =
@@ -73,8 +75,12 @@ export const TwoFactorVerification = () => {
   };
 
   useEffect(() => {
-    getQRCode();
-  }, []);
+    if (isQRScaned) { //TODO: Adapt per JWT parametar.
+      setOpenDialog(true);
+    } else {
+      getQRCode();
+    }
+  }, [isQRScaned]);
 
   useEffect(() => {
     if (qrCodeData) {

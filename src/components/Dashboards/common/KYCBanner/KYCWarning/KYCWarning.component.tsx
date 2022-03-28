@@ -48,7 +48,7 @@ export const KYCWarning = () => {
               {KYC_WARNING_TEXT}
             </Typography>
 
-            <KYCButton href="/dashboards/settings">{KYC_WARNING_BTN}</KYCButton>
+            <KYCButton href="/dashboards/settings/kyc-settings">{KYC_WARNING_BTN}</KYCButton>
           </Box>
         </Card>
       </Grid>
