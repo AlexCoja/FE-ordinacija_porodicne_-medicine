@@ -48,7 +48,9 @@ export const KYCFailed = () => {
               {KYC_FAILED_TEXT}
             </Typography>
 
-            <KYCButton href="/dashboards/settings">{KYC_FAILED_BTN}</KYCButton>
+            <KYCButton href="/dashboards/settings/kyc-settings">
+              {KYC_FAILED_BTN}
+            </KYCButton>
           </Box>
         </Card>
       </Grid>

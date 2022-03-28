@@ -47,7 +47,16 @@ const menuItems = () => {
         {
           name: 'Settings',
           icon: Settings,
-          link: '/dashboards/settings'
+          items: [
+            {
+              name: 'General',
+              link: '/dashboards/settings'
+            },
+            {
+              name: 'KYC Settings',
+              link: '/dashboards/settings/kyc-settings'
+            }
+          ]
         }
       ]
     }
