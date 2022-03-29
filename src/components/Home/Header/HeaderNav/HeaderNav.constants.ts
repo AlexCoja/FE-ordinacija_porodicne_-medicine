@@ -11,7 +11,7 @@ export const HEADER_NAV_LINKS = [
 
   {
     name: 'Whitepaper',
-    path: 'https://dexstar.io/wp-content/uploads/2021/09/Dexstar-Whitepaper-FINAL-2.pdf',
+    path: '/static/dex.pdf',
     newTab: true
   }
 ];
