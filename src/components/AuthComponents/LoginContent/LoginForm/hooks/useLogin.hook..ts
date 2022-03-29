@@ -8,6 +8,7 @@ import { useAuth } from '@/hooks/useAuth';
 import { updateUserInfo } from '@/slices/userInfo.slice';
 import { update2FV } from '@/slices/twoFactorAuth.slice';
 import { updateKYCState } from '@/slices/kycVerified.slice';
+import { updateQRCodeState } from '@/slices/showQRCode.slice';
 
 /* Services */
 import { APIService } from 'src/services/api';
@@ -36,6 +37,11 @@ export const useLogin = () => {
           dispatch(updateUserInfo(userInfo));
           dispatch(update2FV(userInfo.twoFactorAuth === 'True' ? true : false));
           dispatch(updateKYCState(userInfo.state));
+          dispatch(
+            updateQRCodeState({
+              showQrCode: userInfo.showQrCode === 'True' ? true : false
+            })
+          );
 
           // Authorize user in system
           if (userInfo.banned === 'False') {

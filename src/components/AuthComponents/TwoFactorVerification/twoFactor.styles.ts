@@ -4,7 +4,6 @@ import {
   TextField,
   Typography,
   Container,
-  Link,
   Dialog,
   Button,
   Avatar,
@@ -56,26 +55,12 @@ const MainWrapper = styled(Container)(
 );
 const FormWrapper = styled(Card)();
 const MainTitleWrapper = styled(Box)();
-const MainTitle = styled(Typography)();
-const Subtitle = styled(Typography)();
 const CodeInput = styled(TextField)();
-const RecoveryButton = styled(Button)();
-
-const FooterWrapper = styled(Box)();
-const FooterText1 = styled(Typography)();
-const FooterLink = styled(Link)();
 
 const DialogInnerWrapper = styled(Box)();
 const DialogMainTitle = styled(Typography)();
 const DialogSubtitle = styled(Typography)();
 const DialogButton = styled(Button)();
-
-const QRCode = styled('img')(
-  () => `
-    width: 188px;
-    height: 191px;
-`
-);
 
 const TwoFactorVerificationStyles = {
   MainContent,
@@ -84,28 +69,14 @@ const TwoFactorVerificationStyles = {
   MainWrapper,
   FormWrapper,
   MainTitleWrapper,
-  MainTitle,
-  Subtitle,
   CodeInput,
-  RecoveryButton,
-  FooterWrapper,
-  FooterText1,
-  FooterLink,
   DialogInnerWrapper,
   DialogMainTitle,
   DialogSubtitle,
-  DialogButton,
-  QRCode
+  DialogButton
 };
 
 export default TwoFactorVerificationStyles;
-
-export const ButtonStyleOverride = {
-  mt: 3,
-  background: LinearGradient,
-  borderRadius: 0,
-  height: 56
-};
 
 export const DialogButtonStyleOverride = {
   background: LinearGradient,
@@ -117,15 +88,6 @@ export const DialogButtonStyleOverride = {
 export const FormWrapperStyleOverride = {
   mt: 3,
   p: 4
-};
-
-export const MainTitleStyleOverride = {
-  mb: 1
-};
-
-export const SubtitleStyleOverride = {
-  mb: 3,
-  px: 6
 };
 
 export const DialogSubtitleStyleOverride = {
@@ -140,8 +102,4 @@ export const DialogWrapperStyleOverride = {
 
 export const DialogMainTitleStyleOverride = {
   py: 2
-};
-
-export const QRCodeStyleOverride = {
-  mx: 15
 };

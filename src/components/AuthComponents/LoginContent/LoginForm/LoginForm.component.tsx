@@ -122,7 +122,6 @@ export const LoginForm = (props) => {
         error={Boolean(formik.touched.email && formik.errors.email)}
         fullWidth
         margin="normal"
-        autoFocus
         helperText={formik.touched.email && formik.errors.email}
         label={EMAIL_LABEL_PLACEHOLDER}
         name="email"

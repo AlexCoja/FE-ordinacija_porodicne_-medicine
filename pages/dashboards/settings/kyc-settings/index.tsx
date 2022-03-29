@@ -5,7 +5,7 @@ import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import Footer from '@/components/ThemeComponents/Footer';
 import { DashbaordContentWrapper } from '@/components/Dashboards/common/DashboardContentWrapper';
-import { KYCSettingsContent } from '@/components/Dashboards/common/SettingsContent/KYCSettingsContent';
+import { KYCSettingsContent } from '@/components/Dashboards/common/Settings/KYCSettingsContent';
 
 function KYCSettings() {
   return (

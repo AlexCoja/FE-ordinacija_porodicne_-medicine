@@ -18,7 +18,7 @@ import {
   KYC_PENDING_LABEL,
   KYC_SETTINGS_HEADER,
   KYC_VERIFY_LABEL
-} from '../SettingsContent.constants';
+} from '../Settings.constants';
 
 // Assets //
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUserTwoTone';
