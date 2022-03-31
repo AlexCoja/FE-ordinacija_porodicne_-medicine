@@ -2,26 +2,30 @@ import { useEffect, useState } from 'react';
 
 // Components //
 import Text from '@/components/ThemeComponents/Text';
-import { ChangePassword } from '../ChangePassword';
 
 // Hooks //
-import { use2FV } from './hooks';
-import { useSelector } from '@/store';
+import { use2FV, useQRCode } from '../hooks';
+import { useDispatch, useSelector } from '@/store';
+import { saveQRImage, updateQRCodeState } from '@/slices/showQRCode.slice';
 
 // Constants //
 import {
-  CHANGE_PASSWORD_HEADER,
+  GOOGLE_AUTH_LINK,
+  MAIN_TITLE,
+  SUBTITLE1,
+  SUBTITLE2,
+  SUBTITLE3,
   TWO_FACTOR_SETTINGS_HEADER,
   TWO_FACTOR_VERIFICATION_LABEL,
   TWO_FA_DISABLE_LABEL,
   TWO_FA_ENABLE_LABEL
-} from './SettingsContent.constants';
+} from '../Settings.constants';
 
 // Assets //
 import LockTwoToneIcon from '@mui/icons-material/LockTwoTone';
 
 // Styles //
-import SettingsContentStyles from './SettingsContent.styles';
+import SettingsContentStyles from '../SettingsContent.styles';
 import {
   Card,
   CardHeader,
@@ -31,32 +35,60 @@ import {
   Divider,
   Switch,
   ListItemAvatar,
-  Grid
+  Grid,
+  Link
 } from '@mui/material';
+import TwoFactorVerificationStyles, {
+  FormWrapperStyleOverride,
+  MainTitleStyleOverride,
+  QRCodeStyleOverride,
+  SubtitleStyleOverride
+} from './2FASettingsContent.style';
 
-export const SettingsContent = () => {
+export const TwoFactorSettingsContent = () => {
   const [updateTwoFV] = use2FV();
+  const [getQRCode, { data: qrCodeData }] = useQRCode();
+
+  const dispatch = useDispatch();
   const current2FValue = useSelector((state) => state.twoFactorAuth.is2FV);
+  const showQrCode = useSelector((state) => state.showQRCode.showQrCode);
+  const qrImage = useSelector((state) => state.showQRCode.qrImage);
 
   const [checked, setChecked] = useState(false);
+  const [qrCodeBase64, setQrCodeBase64] = useState('');
 
   const handleToggle = () => () => {
     if (!checked) {
       setChecked(true);
       updateTwoFV(true);
+      dispatch(updateQRCodeState({ showQrCode: true }));
     } else {
       setChecked(false);
       updateTwoFV(false);
+      dispatch(updateQRCodeState({ showQrCode: false }));
     }
   };
 
   useEffect(() => {
     if (current2FValue) {
       setChecked(true);
+
+      setTimeout(() => {
+        getQRCode();
+      }, 200);
     } else {
       setChecked(false);
     }
   }, [current2FValue]);
+
+  useEffect(() => {
+    if (qrCodeData) {
+      if (qrCodeData.qrImage) {
+        setQrCodeBase64(qrCodeData.qrImage);
+        dispatch(saveQRImage({ qrImage: qrCodeData.qrImage }));
+      }
+    }
+  }, [qrCodeData]);
 
   return (
     /* 2FV section */
@@ -64,7 +96,7 @@ export const SettingsContent = () => {
       sx={{ px: 4, py: 4 }}
       container
       direction="row"
-      justifyContent="left"
+      justifyContent="center"
       alignItems="stretch"
       spacing={3}
     >
@@ -79,7 +111,7 @@ export const SettingsContent = () => {
               }}
             >
               <ListItemAvatar>
-                {checked ? (
+                {current2FValue ? (
                   <SettingsContentStyles.AvatarWrapperSuccess>
                     <LockTwoToneIcon />
                   </SettingsContentStyles.AvatarWrapperSuccess>
@@ -119,20 +151,45 @@ export const SettingsContent = () => {
           </List>
         </Card>
 
-        {/*  Change password section */}
-        <Card sx={{ mt: 5 }}>
-          <CardHeader title={CHANGE_PASSWORD_HEADER} />
-          <Divider />
-          <List>
-            <ListItem
-              sx={{
-                py: 2
-              }}
+        {/* Show QR code */}
+        {showQrCode ? (
+          <TwoFactorVerificationStyles.FormWrapper
+            sx={FormWrapperStyleOverride}
+          >
+            <TwoFactorVerificationStyles.MainTitleWrapper
+              textAlign={'center'}
+              justifyContent={'center'}
+              alignItems={'center'}
+              display={'flex'}
+              flexDirection={'column'}
             >
-              <ChangePassword />
-            </ListItem>
-          </List>
-        </Card>
+              <TwoFactorVerificationStyles.MainTitle
+                variant="h2"
+                sx={MainTitleStyleOverride}
+              >
+                {MAIN_TITLE}
+              </TwoFactorVerificationStyles.MainTitle>
+              <TwoFactorVerificationStyles.Subtitle
+                variant="h4"
+                color="text.secondary"
+                fontWeight="normal"
+                sx={SubtitleStyleOverride}
+              >
+                {SUBTITLE1}
+
+                <Link target={'_blank'} href={GOOGLE_AUTH_LINK}>
+                  {SUBTITLE2}
+                </Link>
+
+                {SUBTITLE3}
+              </TwoFactorVerificationStyles.Subtitle>
+              <TwoFactorVerificationStyles.QRCode
+                sx={QRCodeStyleOverride}
+                src={qrCodeBase64 ? qrCodeBase64 : qrImage}
+              />
+            </TwoFactorVerificationStyles.MainTitleWrapper>
+          </TwoFactorVerificationStyles.FormWrapper>
+        ) : null}
       </Grid>
     </Grid>
   );

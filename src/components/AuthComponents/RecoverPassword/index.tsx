@@ -135,7 +135,6 @@ function RecoverPassword() {
                   <RecoverPasswordStyles.EmailInput
                     error={Boolean(touched.email && errors.email)}
                     fullWidth
-                    autoFocus
                     helperText={touched.email && errors.email}
                     label={EMAIL_PLACEHOLDER}
                     margin="normal"
@@ -151,7 +150,7 @@ function RecoverPassword() {
                     sx={ButtonStyleOverride}
                     color="primary"
                     disabled={Boolean(touched.email && errors.email)}
-                    onClick={handleOpenDialog}
+                    onClick={values.email ? handleOpenDialog : null}
                     type="submit"
                     fullWidth
                     size="large"

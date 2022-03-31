@@ -9,11 +9,11 @@ import { APIService } from 'src/services/api';
 // Types //
 import { QRCodeResponse } from '@/services/api/api.types';
 
-export const useTwoFactorValidation = () => {
+export const useQRCode = () => {
   const { data, setData, loading, setLoading, error, setError } =
     useApi<QRCodeResponse>();
 
-  const jwtToken = sessionStorage.getItem('accessToken');
+  const jwtToken = localStorage.getItem('accessToken');
 
   const getQRCode = useCallback(async () => {
     setLoading(true);
@@ -29,7 +29,7 @@ export const useTwoFactorValidation = () => {
 
       setLoading(false);
     } catch (e: any) {
-      setError('QR code base64 process failed');
+      setError(e.message);
       setLoading(false);
     }
   }, [setError, setLoading, setData]);

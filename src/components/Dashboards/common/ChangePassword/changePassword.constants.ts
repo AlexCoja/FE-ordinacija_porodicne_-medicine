@@ -17,3 +17,4 @@ export const RECOVERY_BUTTON_PLACEHOLDER = 'Change password';
 
 export const DIALOG_MAIN_TITLE = 'Your password has been successfully changed!';
 export const DIALOG_BUTTON_TEXT = 'Return to Settings';
+export const CHANGE_PASSWORD_HEADER = 'Change Password';

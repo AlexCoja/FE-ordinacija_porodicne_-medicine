@@ -6,4 +6,13 @@ export const KYC_VERIFY_LABEL = 'KYC Authentication'
 export const KYC_ACTIVATED_LABEL = 'Activated'
 export const KYC_PENDING_LABEL = 'Pending'
 export const KYC_SETTINGS_HEADER = 'KYC Settings'
-export const CHANGE_PASSWORD_HEADER = 'Change Password'
+
+
+export const MAIN_TITLE = 'Your QR code';
+
+export const SUBTITLE1 = 'Please scan QR code with ';
+export const SUBTITLE2 = 'Google Authenticator ';
+export const SUBTITLE3 = 'and enter provided pin on next login. ';
+
+export const GOOGLE_AUTH_LINK =
+  'https://play.google.com/store/apps/details?id=com.google.android.apps.authenticator2&hl=en&gl=US';

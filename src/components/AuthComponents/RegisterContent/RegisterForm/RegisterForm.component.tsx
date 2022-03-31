@@ -119,7 +119,6 @@ export const RegisterForm = (props) => {
       <RegisterFormStyles.EmailInput
         error={Boolean(formik.touched.email && formik.errors.email)}
         fullWidth
-        autoFocus
         margin="normal"
         name="email"
         helperText={formik.touched.email && formik.errors.email}
