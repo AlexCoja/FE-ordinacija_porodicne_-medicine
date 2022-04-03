@@ -82,7 +82,15 @@ export const AddNewTransaction = ({
 
   useEffect(() => {
     if (currencyListData) {
-      setCurrencyList(currencyListData);
+      const filteredList: CurrencyListTypes = [{ key: '', value: '' }];
+
+      currencyListData.filter((item) => {
+        if (item.value !== 'BTC' && item.value !== 'Other') {
+          filteredList.push(item);
+        }
+      });
+
+      setCurrencyList(filteredList);
     }
   }, [currencyListData]);
 
@@ -94,8 +102,6 @@ export const AddNewTransaction = ({
 
   useEffect(() => {
     if (addNewTransactionData) {
-      setOpen(false);
-
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -105,6 +111,11 @@ export const AddNewTransaction = ({
         autoHideDuration: 3000,
         TransitionComponent: Slide
       });
+
+      setOpen(false);
+      setTimeout(() => {
+        window.location.reload();
+      }, 800);
     }
   }, [addNewTransactionData]);
 
@@ -212,7 +223,6 @@ export const AddNewTransaction = ({
                   }}
                   onChange={handleCurrencyChange}
                 >
-                  <option aria-label="None" value="" />
                   {currencyList.map((currencyItem) => {
                     return (
                       <option value={currencyItem.key} key={currencyItem.key}>

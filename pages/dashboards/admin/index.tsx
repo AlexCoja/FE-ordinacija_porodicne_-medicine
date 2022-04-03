@@ -9,6 +9,8 @@ import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 import { AdminDashboardContent } from '@/components/Dashboards/AdminDashboardContent';
 import { AccessTokenData } from '@/common/types';
+import { DashbaordContentWrapper } from '@/components/Dashboards/common/DashboardContentWrapper';
+import Footer from '@/components/ThemeComponents/Footer';
 
 function AdminDashboard() {
   useEffect(() => {
@@ -26,7 +28,11 @@ function AdminDashboard() {
       <Head>
         <title>Admin Dashboard | Dexstar</title>
       </Head>
-      <AdminDashboardContent />
+
+      <DashbaordContentWrapper>
+        <AdminDashboardContent />
+      </DashbaordContentWrapper>
+      <Footer />
     </>
   );
 }

@@ -1,5 +1,4 @@
 import { forwardRef, ReactElement, Ref, useEffect, useState } from 'react';
-import router from 'next/router';
 
 /*  Hooks  */
 import { useBanUser } from '../hooks';
@@ -16,7 +15,6 @@ import {
   BAN_USER_TTILE,
   BAN_USER_TTILE1
 } from './BanUser.constants';
-import { AdminUserManagementRoute } from '@/common/routes';
 import { BAN_USER_DATA_EMPTY_STATE } from '../UserManagementTable.constants';
 
 /* Styles  */
@@ -68,8 +66,9 @@ export const BanUser = ({
       });
 
       setOpen(false);
-      setBanUserData(BAN_USER_DATA_EMPTY_STATE);
-      router.push(AdminUserManagementRoute);
+      setTimeout(() => {
+        window.location.reload();
+      }, 800);
     }
   }, [banUserData]);
 

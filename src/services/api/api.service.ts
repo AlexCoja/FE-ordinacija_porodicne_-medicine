@@ -543,4 +543,47 @@ export class APIService {
     );
     return await response.json();
   };
+
+  public static addNewAddresses = async (
+    jwtToken: string,
+    addresses: string
+  ) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify(addresses)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.addNewAddresses,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static getTodaysContributions = async (jwtToken: string, data: {}) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify(data)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getTodaysContributions,
+      requestOptions
+    );
+    return await response.json();
+  };
 }

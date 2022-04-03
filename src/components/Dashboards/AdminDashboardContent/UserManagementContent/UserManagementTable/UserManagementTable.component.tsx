@@ -27,7 +27,8 @@ import {
   EDIT_BUTTON_TOOLTIP,
   EMPTY_USERS_LIST,
   GDPR_USER_TOOLTIP,
-  USER_MANAGEMENT_TABLE_HEADERS
+  USER_MANAGEMENT_TABLE_HEADERS,
+  USER_MANAGEMENT_TABLE_HEADERS_ADMIN_READER
 } from './UserManagementTable.constants';
 
 // Styles //
@@ -208,7 +209,10 @@ export const UserManagementTable = () => {
           <Table>
             <TableHead>
               <TableRow>
-                {USER_MANAGEMENT_TABLE_HEADERS.map((header) => {
+                {(currentUserRole === 'AdminReader'
+                  ? USER_MANAGEMENT_TABLE_HEADERS_ADMIN_READER
+                  : USER_MANAGEMENT_TABLE_HEADERS
+                ).map((header) => {
                   return (
                     <TableCell align="center" key={header}>
                       {header}
