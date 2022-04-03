@@ -1,5 +1,4 @@
 import { forwardRef, ReactElement, Ref, useEffect, useState } from 'react';
-import router from 'next/router';
 
 /*  Hooks  */
 import { useSnackbar } from 'notistack';
@@ -15,7 +14,6 @@ import {
   GDPR_USER_DELETE_BUTTON,
   GDPR_USER_TTILE
 } from './GDPRPolicy.constants';
-import { AdminUserManagementRoute } from '@/common/routes';
 
 /* Styles  */
 import GDPRPolicyStyles from './GDPRPolicy.styles';
@@ -65,8 +63,9 @@ export const GDPRPolicy = ({
       });
 
       setOpen(false);
-      setGDPRData('');
-      router.push(AdminUserManagementRoute);
+      setTimeout(() => {
+        window.location.reload();
+      }, 800);
     }
   }, [anonymiseUserData]);
 

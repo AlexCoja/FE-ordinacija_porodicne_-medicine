@@ -1,7 +1,7 @@
-import Footer from '@/components/ThemeComponents/Footer';
 import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
-import { DashbaordContentWrapper } from '../common/DashboardContentWrapper';
+import { Grid } from '@mui/material';
 import { PageHeader } from '../common/PageHeader/PageHeader';
+import { TodaysContriubtionsTable } from './TodaysContributionTable';
 
 export const AdminDashboardContent = () => {
   return (
@@ -9,10 +9,10 @@ export const AdminDashboardContent = () => {
       <PageTitleWrapper>
         <PageHeader />
       </PageTitleWrapper>
-      <DashbaordContentWrapper>
-        {/* <TodaysContributions /> */}
-      </DashbaordContentWrapper>
-      <Footer />
+
+      <Grid item xs={12} sx={{ px: 4, pb: 6 }}>
+        <TodaysContriubtionsTable />
+      </Grid>
     </>
   );
 };

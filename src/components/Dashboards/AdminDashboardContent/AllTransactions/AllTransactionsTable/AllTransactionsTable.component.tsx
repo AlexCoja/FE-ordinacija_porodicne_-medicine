@@ -3,6 +3,7 @@ import { ChangeEvent, useEffect, useState } from 'react';
 // Hooks //
 import { useAllTransactions } from './hooks';
 import { useSnackbar } from 'notistack';
+import { useSelector } from '@/store';
 
 // Components  //
 import { AllTransactionsSwitch } from '../AllTransactionsSwitch';
@@ -19,6 +20,7 @@ import {
 import {
   ADD_NEW_TRANSACTION,
   ALL_TRANSACTION_TABLE_HEADERS,
+  ALL_TRANSACTION_TABLE_HEADERS_ADMIN_READER,
   EMPTY_TRANSACTIONS_LIST,
   EMPTY_TRANSACTIONS_OBJECT_STATE
 } from './AllTransactionsTable.constants';
@@ -48,8 +50,10 @@ import EditTwoToneIcon from '@mui/icons-material/EditTwoTone';
 
 export const AllTransactionsTable = () => {
   const { enqueueSnackbar } = useSnackbar();
+  const theme = useTheme();
   const [getAllTransactions, { data: allTransactionsList }] =
     useAllTransactions();
+  const currentUserRole = useSelector((store) => store.userInfo.role);
 
   const [openEditModal, setOpenEditModal] = useState(false);
   const [transObj, setTransObj] = useState<EditTransactionDataTypes>(
@@ -59,10 +63,8 @@ export const AllTransactionsTable = () => {
     TransactionDataTypes[]
   >(EMPTY_TRANSACTIONS_LIST);
 
-  //add new transactions states
   const [isAddNewTransaction, setIsAddNewTransaction] = useState(false);
-  //
-  const theme = useTheme();
+
   const [page, setPage] = useState<number>(0);
   const [limit, setLimit] = useState<number>(5);
 
@@ -165,27 +167,32 @@ export const AllTransactionsTable = () => {
   };
   return (
     <>
-      <Button
-        onClick={handleAddNewTransactionModal}
-        color="primary"
-        size="small"
-        startIcon={<PlusIcon />}
-        sx={{
-          px: 1.5,
-          py: 1.5,
-          mb: 2,
-          backgroundColor: `${theme.colors.info.main}`,
-          color: `white`,
-          fontSize: '16px',
+      {currentUserRole === 'AdminEditor' ? (
+        <Button
+          onClick={handleAddNewTransactionModal}
+          color="primary"
+          size="small"
+          startIcon={<PlusIcon />}
+          sx={{
+            px: 1.5,
+            py: 1.5,
+            mb: 2,
+            backgroundColor: `${theme.colors.info.main}`,
+            color: `white`,
+            fontSize: '16px',
 
-          '&:hover': {
-            backgroundColor: `${theme.colors.info.light}`,
-            color: `${theme.palette.getContrastText(theme.colors.primary.main)}`
-          }
-        }}
-      >
-        {ADD_NEW_TRANSACTION}
-      </Button>
+            '&:hover': {
+              backgroundColor: `${theme.colors.info.light}`,
+              color: `${theme.palette.getContrastText(
+                theme.colors.primary.main
+              )}`
+            }
+          }}
+        >
+          {ADD_NEW_TRANSACTION}
+        </Button>
+      ) : null}
+
       <Card>
         <CardHeader title={'All transactions'} />
         <Divider />
@@ -193,7 +200,10 @@ export const AllTransactionsTable = () => {
           <Table>
             <TableHead>
               <TableRow>
-                {ALL_TRANSACTION_TABLE_HEADERS.map((header) => {
+                {(currentUserRole === 'AdminReader'
+                  ? ALL_TRANSACTION_TABLE_HEADERS_ADMIN_READER
+                  : ALL_TRANSACTION_TABLE_HEADERS
+                ).map((header) => {
                   return (
                     <TableCell align="center" key={header}>
                       {header}
@@ -272,39 +282,43 @@ export const AllTransactionsTable = () => {
                         {tableData.dateCreated.substring(0, 10)}
                       </Typography>
                     </TableCell>
-                    <TableCell align="center">
-                      <AllTransactionsSwitch
-                        currentState={tableData.state}
-                        transactionId={tableData.id}
-                      />
-                    </TableCell>
-                    <TableCell align="center">
-                      <Tooltip
-                        title="Edit Transaction"
-                        arrow
-                        onClick={editHandler(
-                          tableData.amount,
-                          tableData.usdAmount,
-                          tableData.dxtaAmount,
-                          tableData.id,
-                          tableData.dateCreated,
-                          i
-                        )}
-                      >
-                        <IconButton
-                          sx={{
-                            '&:hover': {
-                              background: theme.colors.primary.lighter
-                            },
-                            color: theme.palette.primary.main
-                          }}
-                          color="inherit"
-                          size="small"
-                        >
-                          <EditTwoToneIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
-                    </TableCell>
+                    {currentUserRole === 'AdminEditor' ? (
+                      <>
+                        <TableCell align="center">
+                          <AllTransactionsSwitch
+                            currentState={tableData.state}
+                            transactionId={tableData.id}
+                          />
+                        </TableCell>
+                        <TableCell align="center">
+                          <Tooltip
+                            title="Edit Transaction"
+                            arrow
+                            onClick={editHandler(
+                              tableData.amount,
+                              tableData.usdAmount,
+                              tableData.dxtaAmount,
+                              tableData.id,
+                              tableData.dateCreated,
+                              i
+                            )}
+                          >
+                            <IconButton
+                              sx={{
+                                '&:hover': {
+                                  background: theme.colors.primary.lighter
+                                },
+                                color: theme.palette.primary.main
+                              }}
+                              color="inherit"
+                              size="small"
+                            >
+                              <EditTwoToneIcon fontSize="small" />
+                            </IconButton>
+                          </Tooltip>
+                        </TableCell>
+                      </>
+                    ) : null}
                   </TableRow>
                 );
               })}
