@@ -586,4 +586,24 @@ export class APIService {
     );
     return await response.json();
   };
+
+  public static getAllProperties = async (jwtToken: string, data: {}) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify(data)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getAllProperties,
+      requestOptions
+    );
+    return await response.json();
+  };
 }
