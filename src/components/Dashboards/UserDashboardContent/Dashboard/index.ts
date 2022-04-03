@@ -1,2 +1,2 @@
 export * from './Instructions';
-export * from './PageHeader';
+export * from '../../common/PageHeader';

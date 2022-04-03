@@ -1,5 +1,4 @@
 import styled from 'styled-components';
-import { HeaderProps } from './Header.types';
 
 const Wrapper = styled.div`
   display: grid;
@@ -17,7 +16,7 @@ const Logo = styled.a`
   }
 `;
 
-const Nav = styled.nav<HeaderProps>`
+const Nav = styled.nav`
 overflow: hidden;
 position: fixed;
 width: 100%;
@@ -27,7 +26,6 @@ backdrop-filter: blur(24px);
 z-index: 9999;
 top: 0;
 opacity: 1;
-font-size:;
 opacity:  ${(props) => (props.isOpen ? '1' : '0')};
 left:  ${(props) => (props.isOpen ? '0%' : '100%')};
 padding: 24px;
@@ -46,7 +44,7 @@ flex-direction: column;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
-  padding 0;
+  padding: 0;
 }
 `;
 

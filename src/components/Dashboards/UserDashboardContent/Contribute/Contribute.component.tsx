@@ -45,7 +45,7 @@ export const Contribute = () => {
   const { enqueueSnackbar } = useSnackbar();
 
   const [getCryptoCurrency, { data: cryptoCurrencyList }] = useCryptoCurrency();
-  const [getPaymentInstruction, { data: paymentData, error: paymentError }] =
+  const [getPaymentInstruction, { data: paymentData }] =
     usePaymentInstruction();
 
   const kycStatus = useSelector((store) => store.kycVerified.kycStatus);
@@ -130,12 +130,6 @@ export const Contribute = () => {
       setContributeKey(paymentData.value);
     }
   }, [paymentData]);
-
-  useEffect(() => {
-    if (paymentError) {
-      setContributeKey('test');
-    }
-  }, [paymentError]);
 
   return (
     <>

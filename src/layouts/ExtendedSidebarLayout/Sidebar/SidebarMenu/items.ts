@@ -29,7 +29,7 @@ export interface MenuItems {
 const menuItems = () => {
   const currentUserRole = useSelector((state) => state.userInfo.role);
 
-  if (currentUserRole === 'Admin') {
+  if (currentUserRole === 'AdminReader') {
     const sideBarItems: MenuItems[] = [
       {
         heading: 'General',
@@ -45,24 +45,14 @@ const menuItems = () => {
             icon: MoneyTwoToneIcon
           },
           {
-            name: 'Properties',
-            link: '/dashboards/admin/properties',
-            icon: ListTwoToneIcon
-          },
-          {
-            name: 'Address pool',
-            link: '/dashboards/admin/address-pool',
-            icon: WebTwoToneIcon
+            name: 'User Management',
+            link: '/dashboards/admin/user-management',
+            icon: UserIcon
           },
           {
             name: 'Reports',
             link: '/dashboards/admin/reports',
             icon: AnalyticsTwoToneIcon
-          },
-          {
-            name: 'User Management',
-            link: '/dashboards/admin/user-management',
-            icon: UserIcon
           },
           {
             name: 'Settings',
@@ -71,10 +61,6 @@ const menuItems = () => {
               {
                 name: '2FA Settings',
                 link: '/dashboards/settings/two-factor-settings'
-              },
-              {
-                name: 'KYC Settings',
-                link: '/dashboards/settings/kyc-settings'
               },
               {
                 name: 'Change Password',
@@ -87,42 +73,97 @@ const menuItems = () => {
     ];
     return sideBarItems;
   } else {
-    const sideBarItems: MenuItems[] = [
-      {
-        heading: 'General',
-        items: [
-          {
-            name: 'Dashboard',
-            icon: SmartToyTwoToneIcon,
-            link: '/dashboards/user'
-          },
-          {
-            name: 'My transactions',
-            link: '/dashboards/user/transactions',
-            icon: AnalyticsTwoToneIcon
-          },
-          {
-            name: 'Settings',
-            icon: Settings,
-            items: [
-              {
-                name: '2FA Settings',
-                link: '/dashboards/settings/two-factor-settings'
-              },
-              {
-                name: 'KYC Settings',
-                link: '/dashboards/settings/kyc-settings'
-              },
-              {
-                name: 'Change Password',
-                link: '/dashboards/settings/change-password-settings'
-              }
-            ]
-          }
-        ]
-      }
-    ];
-    return sideBarItems;
+    if (currentUserRole === 'AdminEditor') {
+      const sideBarItems: MenuItems[] = [
+        {
+          heading: 'General',
+          items: [
+            {
+              name: 'Dashboard',
+              icon: SmartToyTwoToneIcon,
+              link: '/dashboards/admin'
+            },
+            {
+              name: 'All Transactions',
+              link: '/dashboards/admin/all-transactions',
+              icon: MoneyTwoToneIcon
+            },
+            {
+              name: 'Properties',
+              link: '/dashboards/admin/properties',
+              icon: ListTwoToneIcon
+            },
+            {
+              name: 'Address pool',
+              link: '/dashboards/admin/address-pool',
+              icon: WebTwoToneIcon
+            },
+            {
+              name: 'User Management',
+              link: '/dashboards/admin/user-management',
+              icon: UserIcon
+            },
+            {
+              name: 'Reports',
+              link: '/dashboards/admin/reports',
+              icon: AnalyticsTwoToneIcon
+            },
+            {
+              name: 'Settings',
+              icon: Settings,
+              items: [
+                {
+                  name: '2FA Settings',
+                  link: '/dashboards/settings/two-factor-settings'
+                },
+                {
+                  name: 'Change Password',
+                  link: '/dashboards/settings/change-password-settings'
+                }
+              ]
+            }
+          ]
+        }
+      ];
+      return sideBarItems;
+    } else {
+      const sideBarItems: MenuItems[] = [
+        {
+          heading: 'General',
+          items: [
+            {
+              name: 'Dashboard',
+              icon: SmartToyTwoToneIcon,
+              link: '/dashboards/user'
+            },
+            {
+              name: 'My transactions',
+              link: '/dashboards/user/transactions',
+              icon: AnalyticsTwoToneIcon
+            },
+            {
+              name: 'Settings',
+              icon: Settings,
+              items: [
+                {
+                  name: '2FA Settings',
+                  link: '/dashboards/settings/two-factor-settings'
+                },
+                {
+                  name: 'KYC Settings',
+                  link: '/dashboards/settings/kyc-settings'
+                },
+                {
+                  name: 'Change Password',
+                  link: '/dashboards/settings/change-password-settings'
+                }
+              ]
+            }
+          ]
+        }
+      ];
+      return sideBarItems;
+    }
   }
 };
 

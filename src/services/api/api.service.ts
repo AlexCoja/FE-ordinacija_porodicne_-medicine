@@ -1,11 +1,17 @@
 // Types //
-import { LoginDataParams, RegisterDataParams } from './api.types';
+import {
+  AddNewUserTypes,
+  LoginDataParams,
+  RegisterDataParams
+} from './api.types';
+import { TransactionDataTypes } from '@/components/Dashboards/AdminDashboardContent/AllTransactions/AllTransactionsTable/AllTransactionsTable.types';
+import { AddTransactionTypes } from '@/components/Dashboards/AdminDashboardContent/AllTransactions/AddNewTransactionModal/AddNewTransaction.type';
 
 // Consatns //
 import { API_URL, BASE_URL } from './api.constants';
 
 export class APIService {
-  // Authorization services //
+  // >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> AUTHORISATION SERVICES SECTION <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< //
 
   public static login = async (LoginData: LoginDataParams) => {
     const requestOptions = {
@@ -118,7 +124,8 @@ export class APIService {
     return await response.json();
   };
 
-  // Dashboards section //
+  // >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> USER DASHBOARD SECTION <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<< //
+
   public static enable2FV = async (jwtToken: string) => {
     const requestOptions = {
       method: 'PATCH',
@@ -263,7 +270,224 @@ export class APIService {
     return await response.json();
   };
 
-  public static getUserTransactions = async (jwtToken: string) => {
+  public static getUserTransactions = async (jwtToken: string, data: {}) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getUserTransactions,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  /*    >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ADMIN DASHBOARD SECTION <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<  */
+
+  public static getAllUsers = async (jwtToken: string, data: {}) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(data)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getAllUsers,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static banUser = async (jwtToken: string, userId: string) => {
+    const requestOptions = {
+      method: 'PATCH',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ userId: userId })
+    };
+
+    const response = await fetch(BASE_URL + API_URL.banUser, requestOptions);
+    return await response.json();
+  };
+
+  public static requestChangeUserPassword = async (userEmail: string) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.recoverPassword + `?email=${userEmail}`,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static addNewUser = async (
+    jwtToken: string,
+    AddNewUserData: AddNewUserTypes
+  ) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      },
+      body: JSON.stringify(AddNewUserData)
+    };
+
+    const response = await fetch(BASE_URL + API_URL.addNewUser, requestOptions);
+
+    return await response.json();
+  };
+
+  public static anonymiseUser = async (jwtToken: string, userId: string) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ userId: userId })
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.anonymiseUser,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static getAllTransactions = async (jwtToken: string, data: {}) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify(data)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getAllTransactions,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static updateCurrentTransaction = async (
+    jwtToken: string,
+    data: TransactionDataTypes
+  ) => {
+    const requestOptions = {
+      method: 'PATCH',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json-patch+json'
+      },
+      body: JSON.stringify(data)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.updateCurrentTransaction,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static confirmTransaction = async (
+    jwtToken: string,
+    transactionId: number
+  ) => {
+    const requestOptions = {
+      method: 'PATCH',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.confirmTransaction + `?id=${transactionId}`,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static cancelTransaction = async (
+    jwtToken: string,
+    transactionId: number
+  ) => {
+    const requestOptions = {
+      method: 'PATCH',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.cancelTransaction + `?id=${transactionId}`,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static getAddressPool = async (jwtToken: string, data: {}) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify(data)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getAddressPool,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static getPropertiesDescription = async (
+    jwtToken: string,
+    key: string
+  ) => {
     const requestOptions = {
       method: 'GET',
       headers: {
@@ -274,7 +498,47 @@ export class APIService {
     };
 
     const response = await fetch(
-      BASE_URL + API_URL.getUserTransactions,
+      BASE_URL + API_URL.getPropertiesDescription + `?key=${key}`,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static getKYConfirmedUsers = async (jwtToken: string) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.getKYConfirmedUsers,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static addNewTransaction = async (
+    jwtToken: string,
+    data: AddTransactionTypes
+  ) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify(data)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.addNewTransaction,
       requestOptions
     );
     return await response.json();
