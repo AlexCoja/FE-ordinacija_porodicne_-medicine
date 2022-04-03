@@ -2,7 +2,7 @@ import { useSelector } from '@/store';
 import { Typography, Grid } from '@mui/material';
 import { DASHBOARD_PAGE_HEADER_TITLE } from './PageHeader.constants';
 
-function PageHeader() {
+export const PageHeader = () => {
   const userName = useSelector((store) => store.userInfo.email);
 
   return (
@@ -15,6 +15,4 @@ function PageHeader() {
       </Grid>
     </Grid>
   );
-}
-
-export default PageHeader;
+};

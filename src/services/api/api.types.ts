@@ -94,3 +94,8 @@ export type PaymentInstructionTypes = {
   description: string;
   type: string;
 };
+
+export type AddNewUserTypes = {
+  email: string;
+  roles: Array<number>;
+};

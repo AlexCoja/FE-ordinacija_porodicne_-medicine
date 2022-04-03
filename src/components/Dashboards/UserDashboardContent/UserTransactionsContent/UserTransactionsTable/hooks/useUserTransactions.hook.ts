@@ -11,14 +11,18 @@ export const useUserTransactions = () => {
 
   const getUserTransactions = useCallback(async () => {
     const jwtToken = localStorage.getItem('accessToken');
+    const data = {
+      skip: 0,
+      take: 0
+    };
 
     setLoading(true);
 
     try {
-      const result = await APIService.getUserTransactions(jwtToken);
+      const result = await APIService.getUserTransactions(jwtToken, data);
 
       if (result) {
-        setData(result);
+        setData(result.data);
       } else {
         setData(undefined);
       }

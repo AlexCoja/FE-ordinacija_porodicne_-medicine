@@ -1,0 +1,30 @@
+export interface Filters {
+  status?: UserTableStatus;
+}
+
+export type UserTableStatus = 'success' | 'failed' | 'pending';
+
+export type TransactionDataTypes = {
+  address?: string;
+  amount: number;
+  usdAmount: number;
+  dxtaAmount: number;
+  txHash?: string;
+  state?: string;
+  dateCreated?: string;
+  id: number;
+};
+
+export type EditTransactionDataTypes = {
+  closeModal?: Function;
+  saveModal?: Function;
+  isOpen?: boolean;
+  passData?: {
+    amount: number;
+    usdAmount: number;
+    dxtaAmount: number;
+    id: number;
+    dateCreated?: string;
+    index?: number;
+  };
+};

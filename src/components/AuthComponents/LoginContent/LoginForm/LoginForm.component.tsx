@@ -87,7 +87,10 @@ export const LoginForm = (props) => {
           if (loginData.twoFactorAuth === 'True') {
             router.push(TwoFactorValidationRoute);
           } else {
-            if (loginData.role === 'Admin') {
+            if (
+              loginData.role === 'AdminEditor' ||
+              loginData.role === 'AdminReader'
+            ) {
               router.push(AdminDashboardRoute);
             } else {
               router.push(UserDashboardRoute);

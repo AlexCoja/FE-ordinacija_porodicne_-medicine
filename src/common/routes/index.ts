@@ -8,3 +8,4 @@ export const RecoverPasswordRoute = '/auth/recover-password';
 export const TwoFactorValidationRoute = '/auth/two-factor-verification';
 export const DashboardSettingsRoute = '/dashboards/settings';
 export const BannedUserRoute = 'verification-pages/banned-user';
+export const AdminUserManagementRoute = '/dashboards/admin/user-management'

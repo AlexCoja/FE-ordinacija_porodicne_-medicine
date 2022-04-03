@@ -14,7 +14,19 @@ export const API_URL = {
   getCryptoCurrency: 'api/Currency/Lookup',
   getPaymentInstruction: 'api/Property/Get',
   updateKycState: 'api/User/KycPending',
-  getUserTransactions: 'api/Transaction/ListByUser'
+  getUserTransactions: 'api/Transaction/ListByUser',
+  getAllUsers: 'api/User/List',
+  banUser: 'api/Admin/BanUser',
+  addNewUser: 'api/Admin/CreateUser',
+  anonymiseUser: 'api/Admin/AnonymizeUser',
+  getAllTransactions: 'api/Transaction/List',
+  updateCurrentTransaction: 'api/Transaction/UpdateTransaction',
+  confirmTransaction: 'api/Transaction/ConfirmTransaction',
+  cancelTransaction: 'api/Transaction/CancelTransaction',
+  getAddressPool: 'api/AddressPool/ListAllAvailable',
+  getPropertiesDescription: 'api/Property/Get',
+  getKYConfirmedUsers: 'api/User/VerifiedUserLookup',
+  addNewTransaction: ''
 };
 
 export const BASE_URL = 'https://api.dev.dexstar.xyz/';
