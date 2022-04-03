@@ -1,14 +1,30 @@
-import React from 'react';
-//Custom styles
+import React, { useEffect, useState } from 'react';
+
+/* Hooks */
+import { usePropertiesDescription } from './hooks';
+
+/* Constants */
+import { INSTRUCTIONS_HEADING } from './Instructions.constants';
+
+/* Styles  */
 import { InstructionsStyles } from './Instructions.styles';
-//Constants
-import {
-  INSTRUCTIONS_HEADING,
-  INSTRUCTIONS_TEXT
-} from './Instructions.constants';
 import { Card, CardHeader, Divider, Grid } from '@mui/material';
 
 export const Instructions = () => {
+  const [getPropertiesDescription, { data: getPropertiesDescriptionData }] =
+    usePropertiesDescription();
+  const [description, setDescription] = useState('');
+
+  useEffect(() => {
+    getPropertiesDescription();
+  }, []);
+
+  useEffect(() => {
+    if (getPropertiesDescriptionData) {
+      setDescription(getPropertiesDescriptionData);
+    }
+  }, [getPropertiesDescriptionData]);
+
   return (
     <Grid
       sx={{ px: 4 }}
@@ -23,7 +39,7 @@ export const Instructions = () => {
         <Card sx={{ mt: 1 }}>
           <CardHeader title={INSTRUCTIONS_HEADING} />
           <Divider />
-          <InstructionsStyles.Text>{INSTRUCTIONS_TEXT}</InstructionsStyles.Text>
+          <InstructionsStyles.Text>{description}</InstructionsStyles.Text>
         </Card>
       </Grid>
     </Grid>

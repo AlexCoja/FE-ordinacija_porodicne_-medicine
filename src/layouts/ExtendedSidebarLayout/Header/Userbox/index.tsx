@@ -152,7 +152,7 @@ function HeaderUserbox() {
                 mr: 1
               }}
             />
-            {t('Sign out')}
+            {t('Logout')}
           </Button>
         </Box>
       </Popover>

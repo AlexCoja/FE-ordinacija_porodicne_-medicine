@@ -15,7 +15,7 @@ function AdminDashboard() {
     const accessToken = localStorage.getItem('accessToken');
     const currentUser: AccessTokenData = jwtDecode(accessToken);
     if (accessToken) {
-      if (currentUser.role !== 'Admin') {
+      if (currentUser.role === 'User') {
         router.push('/404');
       }
     }
@@ -24,7 +24,7 @@ function AdminDashboard() {
   return (
     <>
       <Head>
-        <title>Admin Dashboard</title>
+        <title>Admin Dashboard | Dexstar</title>
       </Head>
       <AdminDashboardContent />
     </>
