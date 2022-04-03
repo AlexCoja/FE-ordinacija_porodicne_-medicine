@@ -29,7 +29,7 @@ import {
 import { DateTimePicker } from '@mui/lab';
 import type { Event } from 'src/models/calendar';
 import { useDispatch } from 'src/store';
-import { createEvent, updateEvent, deleteEvent } from 'src/slices/calendar';
+import { createEvent, updateEvent, deleteEvent } from '@/slices/themeSlices/calendar';
 import { useTranslation } from 'react-i18next';
 
 const IconButtonError = styled(IconButton)(

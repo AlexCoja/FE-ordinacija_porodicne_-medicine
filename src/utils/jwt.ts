@@ -1,6 +1,6 @@
 /* eslint-disable no-bitwise */
-export const JWT_SECRET = 'jwt-secret-key';
-export const JWT_EXPIRES_IN = 3600 * 24 * 2;
+export const JWT_SECRET = '0zYDKAQVC)0jF0>q|bY.oz_JDC^|F';
+export const JWT_EXPIRES_IN = 3600;
 
 export const sign = (
   payload: Record<string, any>,

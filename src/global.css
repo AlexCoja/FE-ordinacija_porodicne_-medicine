@@ -1,0 +1,66 @@
+@import-normalize;
+:root {
+  --primary10: #000;
+  --primary9: #1c1c1c;
+  --primary5: #83848d;
+  --primary1: #ecebe4;
+  --gradientRedToTransparent: linear-gradient(
+    180deg,
+    rgba(3, 137, 250, 1) 100%,
+    rgba(49, 239, 167, 0.12931109943977592) 100%
+  );
+  --gradientRedToPurple: linear-gradient(
+    140deg,
+    rgba(49, 239, 167, 1) 0%,
+    rgba(3, 137, 250, 1) 100%
+  );
+
+  --gradientRedToPurpleLTR: linear-gradient(
+    101deg,
+    rgba(49, 239, 167, 1) 0%,
+    rgba(3, 137, 250, 1) 100%
+  );
+}
+html {
+  background-color: var(--primary10);
+  color: var(--primary1);
+}
+
+body {
+  font-family: 'Montserrat', sans-serif !important;
+  font-weight: 500 !important;
+}
+
+@-webkit-keyframes AnimationName {
+  0% {
+    background-position: 43% 0%;
+  }
+  50% {
+    background-position: 58% 100%;
+  }
+  100% {
+    background-position: 43% 0%;
+  }
+}
+@-moz-keyframes AnimationName {
+  0% {
+    background-position: 43% 0%;
+  }
+  50% {
+    background-position: 58% 100%;
+  }
+  100% {
+    background-position: 43% 0%;
+  }
+}
+@keyframes AnimationName {
+  0% {
+    background-position: 43% 0%;
+  }
+  50% {
+    background-position: 58% 100%;
+  }
+  100% {
+    background-position: 43% 0%;
+  }
+}

@@ -80,7 +80,7 @@ const SubMenuWrapper = styled(Box)(
 
           &.Mui-active,
           &:hover {
-            background-color: ${alpha(theme.colors.alpha.trueWhite[100], 0.06)};
+            background-color: ${alpha(theme.colors.alpha.trueWhite[100], 0.16)};
             color: ${theme.colors.alpha.trueWhite[100]};
 
             .MuiButton-startIcon,
@@ -222,9 +222,10 @@ function SidebarMenu() {
 
   useEffect(handlePathChange, [router.isReady, router.asPath]);
 
+  const sideBarItems = menuItems();
   return (
     <>
-      {menuItems.map((section) => (
+      {sideBarItems.map((section) => (
         <MenuWrapper key={section.heading}>
           <List
             component="div"

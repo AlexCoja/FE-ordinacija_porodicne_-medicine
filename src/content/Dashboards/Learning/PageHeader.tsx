@@ -16,7 +16,7 @@ import {
   styled
 } from '@mui/material';
 
-import { useAuth } from 'src/hooks/useAuth';
+// import { useAuth } from 'src/hooks/useAuth';
 import { useTranslation } from 'react-i18next';
 import ArrowUpwardTwoToneIcon from '@mui/icons-material/ArrowUpwardTwoTone';
 import ExpandMoreTwoToneIcon from '@mui/icons-material/ExpandMoreTwoTone';
@@ -84,7 +84,7 @@ const ButtonPeriod = styled(Button)(
 
 function PageHeader() {
   const { t }: { t: any } = useTranslation();
-  const { user } = useAuth();
+  // const { user } = useAuth();
   const theme = useTheme();
 
   const chartOptions: ApexOptions = {
@@ -261,7 +261,7 @@ function PageHeader() {
                   width: 134,
                   height: 134
                 }}
-                src={user.avatar}
+                // src={user.avatar}
               />
             </Box>
             <CircularProgress

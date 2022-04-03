@@ -42,10 +42,20 @@
 </p>
 
 <h2>
+    Run locally
+</h2>
+<p>
+    Make sure you have the latest stable versions for Node.js and NPM installed or yarn gloabl settup. After that, run  <code> yarn dev:open </code> if you want to have automatically open localhost in Browser or   <code>yarn dev</code> inside the project-folder with url in terminal (click on URL to open local preview). 
+</p>
+<p>
+    We recommend using <code>  yarn dev:open </code> for better development expirience.
+</p>
+
+<h2>
    Deploy to production
 </h2>
 <p>
-    After everything is done just run <code> yarn build  </code> and let all pages to be generated. After successful message apears, trigger comand  <code>yarn start</code> to check that everything is loaded as it should be.
+    After everything is done just run <code> yarn build  </code> and let all pages to be generated. After successful message apears, trigger command  <code>yarn start</code> to check that everything is loaded as it should be.
 </p>
 <p>
   If issues occures please check theme documentation at link above.

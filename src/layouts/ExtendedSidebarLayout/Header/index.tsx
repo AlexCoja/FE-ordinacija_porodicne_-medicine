@@ -3,9 +3,7 @@ import { useContext } from 'react';
 import {
   Box,
   alpha,
-  Stack,
   lighten,
-  Divider,
   IconButton,
   Tooltip,
   styled,
@@ -15,10 +13,10 @@ import MenuTwoToneIcon from '@mui/icons-material/MenuTwoTone';
 import { SidebarContext } from 'src/contexts/SidebarContext';
 import CloseTwoToneIcon from '@mui/icons-material/CloseTwoTone';
 
-import HeaderButtons from './Buttons';
 import HeaderUserbox from './Userbox';
-import HeaderSearch from './Search';
-import HeaderMenu from './Menu';
+
+import { Contribute } from '@/components/Dashboards/UserDashboardContent';
+import { useSelector } from '@/store';
 
 const HeaderWrapper = styled(Box)(
   ({ theme }) => `
@@ -42,6 +40,7 @@ const HeaderWrapper = styled(Box)(
 function Header() {
   const { sidebarToggle, toggleSidebar } = useContext(SidebarContext);
   const theme = useTheme();
+  const currentUserRole = useSelector((store) => store.userInfo.role);
 
   return (
     <HeaderWrapper
@@ -59,17 +58,17 @@ function Header() {
               alpha(theme.colors.alpha.black[100], 0.1)
       }}
     >
-      <Stack
-        direction="row"
-        divider={<Divider orientation="vertical" flexItem />}
-        alignItems="center"
-        spacing={2}
-      >
-        <HeaderSearch />
-        <HeaderMenu />
-      </Stack>
+      {currentUserRole === 'User' ? (
+        <Contribute />
+      ) : (
+        <Box
+          sx={{
+            display: { xs: 'inline-flex', md: 'inline-flex' }
+          }}
+        ></Box>
+      )}
+
       <Box display="flex" alignItems="center">
-        <HeaderButtons />
         <HeaderUserbox />
         <Box
           component="span"
@@ -79,7 +78,7 @@ function Header() {
           }}
         >
           <Tooltip arrow title="Toggle Menu">
-            <IconButton color="primary" onClick={toggleSidebar}>
+            <IconButton color="secondary" onClick={toggleSidebar}>
               {!sidebarToggle ? (
                 <MenuTwoToneIcon fontSize="small" />
               ) : (

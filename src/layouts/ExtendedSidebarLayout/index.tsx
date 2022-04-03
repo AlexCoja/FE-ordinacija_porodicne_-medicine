@@ -1,6 +1,5 @@
 import { FC, ReactNode } from 'react';
 import { Box, alpha, lighten, useTheme } from '@mui/material';
-import ThemeSettings from '@/components/ThemeComponents/ThemeSettings';
 import PropTypes from 'prop-types';
 
 import Sidebar from './Sidebar';
@@ -21,6 +20,11 @@ const ExtendedSidebarLayout: FC<ExtendedSidebarLayoutProps> = ({
         sx={{
           flex: 1,
           height: '100%',
+
+          //.MuiBox-root css-13o7eu2 class for overriding background color to dashboards layout
+          '.css-13o7eu2': {
+            background: '#f2f5f9 !important'
+          },
 
           '.MuiPageTitle-wrapper': {
             background:
@@ -55,7 +59,6 @@ const ExtendedSidebarLayout: FC<ExtendedSidebarLayoutProps> = ({
           }}
         >
           <Box display="block">{children}</Box>
-          <ThemeSettings />
         </Box>
       </Box>
     </>
