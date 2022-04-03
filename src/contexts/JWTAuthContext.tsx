@@ -6,12 +6,11 @@ import PropTypes from 'prop-types';
 interface AuthState {
   isInitialized: boolean;
   isAuthenticated: boolean;
-  user: User | null;
 }
 
 interface AuthContextValue extends AuthState {
   method: 'JWT';
-  login: (email: string, password: string) => Promise<void>;
+  login: (user: User) => Promise<void>;
   logout: () => Promise<void>;
   register: (email: string, name: string, password: string) => Promise<void>;
 }
@@ -24,15 +23,11 @@ type InitializeAction = {
   type: 'INITIALIZE';
   payload: {
     isAuthenticated: boolean;
-    user: User | null;
   };
 };
 
 type LoginAction = {
   type: 'LOGIN';
-  payload: {
-    user: User;
-  };
 };
 
 type LogoutAction = {
@@ -41,17 +36,13 @@ type LogoutAction = {
 
 type RegisterAction = {
   type: 'REGISTER';
-  payload: {
-    user: User;
-  };
 };
 
 type Action = InitializeAction | LoginAction | LogoutAction | RegisterAction;
 
 const initialAuthState: AuthState = {
   isAuthenticated: false,
-  isInitialized: false,
-  user: null
+  isInitialized: false
 };
 
 const handlers: Record<
@@ -59,36 +50,28 @@ const handlers: Record<
   (state: AuthState, action: Action) => AuthState
 > = {
   INITIALIZE: (state: AuthState, action: InitializeAction): AuthState => {
-    const { isAuthenticated, user } = action.payload;
+    const { isAuthenticated } = action.payload;
 
     return {
       ...state,
       isAuthenticated,
-      isInitialized: true,
-      user
+      isInitialized: true
     };
   },
-  LOGIN: (state: AuthState, action: LoginAction): AuthState => {
-    const { user } = action.payload;
-
+  LOGIN: (state: AuthState): AuthState => {
     return {
       ...state,
-      isAuthenticated: true,
-      user
+      isAuthenticated: true
     };
   },
   LOGOUT: (state: AuthState): AuthState => ({
     ...state,
-    isAuthenticated: false,
-    user: null
+    isAuthenticated: false
   }),
-  REGISTER: (state: AuthState, action: RegisterAction): AuthState => {
-    const { user } = action.payload;
-
+  REGISTER: (state: AuthState): AuthState => {
     return {
       ...state,
-      isAuthenticated: true,
-      user
+      isAuthenticated: true
     };
   }
 };
@@ -114,31 +97,25 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
         const accessToken = window.localStorage.getItem('accessToken');
 
         if (accessToken) {
-          const user = await authApi.me(accessToken);
-
           dispatch({
             type: 'INITIALIZE',
             payload: {
-              isAuthenticated: true,
-              user
+              isAuthenticated: true
             }
           });
         } else {
           dispatch({
             type: 'INITIALIZE',
             payload: {
-              isAuthenticated: false,
-              user: null
+              isAuthenticated: false
             }
           });
         }
       } catch (err) {
-        console.error(err);
         dispatch({
           type: 'INITIALIZE',
           payload: {
-            isAuthenticated: false,
-            user: null
+            isAuthenticated: false
           }
         });
       }
@@ -147,22 +124,16 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
     initialize();
   }, []);
 
-  const login = async (email: string, password: string): Promise<void> => {
-    const accessToken = await authApi.login({ email, password });
-    const user = await authApi.me(accessToken);
-
-    localStorage.setItem('accessToken', accessToken);
-
+  const login = async () => {
     dispatch({
-      type: 'LOGIN',
-      payload: {
-        user
-      }
+      type: 'LOGIN'
     });
   };
 
   const logout = async (): Promise<void> => {
     localStorage.removeItem('accessToken');
+    sessionStorage.removeItem('currentState');
+    sessionStorage.removeItem('current2FV');
     dispatch({ type: 'LOGOUT' });
   };
 
@@ -172,15 +143,11 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
     password: string
   ): Promise<void> => {
     const accessToken = await authApi.register({ email, name, password });
-    const user = await authApi.me(accessToken);
 
     localStorage.setItem('accessToken', accessToken);
 
     dispatch({
-      type: 'REGISTER',
-      payload: {
-        user
-      }
+      type: 'REGISTER'
     });
   };
 

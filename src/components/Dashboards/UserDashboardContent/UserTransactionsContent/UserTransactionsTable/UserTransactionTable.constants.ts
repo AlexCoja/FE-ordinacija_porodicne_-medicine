@@ -1,0 +1,30 @@
+export const statusOptions = [
+  {
+    id: 'all',
+    name: 'All'
+  },
+  {
+    id: 'success',
+    name: 'Success'
+  },
+  {
+    id: 'pending',
+    name: 'Pending'
+  },
+  {
+    id: 'failed',
+    name: 'Failed'
+  }
+];
+
+export const EMPTY_TRANSACTIONS_LIST = [
+  {
+    address: '',
+    amount: 0,
+    usdAmount: 0,
+    dxtaAmount: 0,
+    txHash: '',
+    state: '',
+    dateCreated: ''
+  }
+];

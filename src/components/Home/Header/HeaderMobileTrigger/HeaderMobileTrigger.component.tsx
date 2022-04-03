@@ -1,0 +1,16 @@
+import React from 'react';
+import { HeaderMobileTriggerStyles } from './HeaderMobileTrigger.styles';
+export const HeaderMobileTrigger = (props) => {
+  const activateNavHandler = function () {
+    props.showMenuFunction();
+  };
+  return (
+    <HeaderMobileTriggerStyles.Wrapper onClick={activateNavHandler}>
+      <HeaderMobileTriggerStyles.Inner>
+        <HeaderMobileTriggerStyles.Line />
+        <HeaderMobileTriggerStyles.Line />
+        <HeaderMobileTriggerStyles.Line />
+      </HeaderMobileTriggerStyles.Inner>
+    </HeaderMobileTriggerStyles.Wrapper>
+  );
+};

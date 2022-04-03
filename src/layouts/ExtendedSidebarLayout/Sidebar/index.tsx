@@ -2,16 +2,7 @@ import { useContext } from 'react';
 import Scrollbar from '@/components/ThemeComponents/Scrollbar';
 import { SidebarContext } from 'src/contexts/SidebarContext';
 
-import {
-  Box,
-  Drawer,
-  alpha,
-  styled,
-  Divider,
-  useTheme,
-  lighten,
-  darken
-} from '@mui/material';
+import { Box, Drawer, styled, Divider, useTheme } from '@mui/material';
 
 import SidebarTopSection from './SidebarTopSection';
 import SidebarMenu from './SidebarMenu';
@@ -46,22 +37,14 @@ function Sidebar() {
           position: 'fixed',
           left: 0,
           top: 0,
-          background:
-            theme.palette.mode === 'dark'
-              ? alpha(lighten(theme.header.background, 0.1), 0.5)
-              : darken(theme.colors.alpha.black[100], 0.5),
+          background: 'black',
           boxShadow:
             theme.palette.mode === 'dark' ? theme.sidebar.boxShadow : 'none'
         }}
       >
         <Scrollbar>
           <Box mt={3}>
-            <Box
-              mx={2}
-              sx={{
-                width: 52
-              }}
-            >
+            <Box px={4} width={'100%'} sx={{ width: '100%' }}>
               <Logo />
             </Box>
           </Box>
@@ -99,20 +82,13 @@ function Sidebar() {
         variant="temporary"
         elevation={9}
       >
-        <SidebarWrapper
-          sx={{
-            background:
-              theme.palette.mode === 'dark'
-                ? theme.colors.alpha.white[100]
-                : darken(theme.colors.alpha.black[100], 0.5)
-          }}
-        >
+        <SidebarWrapper sx={{ background: 'black' }}>
           <Scrollbar>
             <Box mt={3}>
               <Box
-                mx={2}
+                px={4}
                 sx={{
-                  width: 52
+                  width: '100%'
                 }}
               >
                 <Logo />

@@ -142,28 +142,28 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
   useEffect(() => {
     const initialize = async (): Promise<void> => {
       try {
-        const user = await Auth.currentAuthenticatedUser();
+        // const user = await Auth.currentAuthenticatedUser();
 
-        dispatch({
-          type: 'INITIALIZE',
-          payload: {
-            isAuthenticated: true,
-            user: {
-              id: user.sub,
-              jobtitle: 'Lead Developer',
-              avatar: user.picture,
-              email: user.email,
-              name: user.name,
-              role: user.role,
-              location: user.location,
-              username: user.username,
-              posts: user.posts,
-              coverImg: user.coverImg,
-              followers: user.followers,
-              description: user.description
-            }
-          }
-        });
+        // dispatch({
+        //   type: 'INITIALIZE',
+        //   payload: {
+        //     isAuthenticated: true,
+        //     user: {
+        //       id: user.sub,
+        //       jobtitle: 'Lead Developer',
+        //       avatar: user.picture,
+        //       email: user.email,
+        //       name: user.name,
+        //       role: user.role,
+        //       location: user.location,
+        //       username: user.username,
+        //       posts: user.posts,
+        //       coverImg: user.coverImg,
+        //       followers: user.followers,
+        //       description: user.description
+        //     }
+        //   }
+        // });
       } catch (error) {
         dispatch({
           type: 'INITIALIZE',
@@ -186,25 +186,25 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
       return;
     }
 
-    dispatch({
-      type: 'LOGIN',
-      payload: {
-        user: {
-          id: user.sub,
-          jobtitle: 'Lead Developer',
-          avatar: user.picture,
-          email: user.email,
-          name: user.name,
-          role: user.role,
-          location: user.location,
-          username: user.username,
-          posts: user.posts,
-          coverImg: user.coverImg,
-          followers: user.followers,
-          description: user.description
-        }
-      }
-    });
+    // dispatch({
+    //   type: 'LOGIN',
+    //   payload: {
+    //     user: {
+    //       id: user.sub,
+    //       jobtitle: 'Lead Developer',
+    //       avatar: user.picture,
+    //       email: user.email,
+    //       name: user.name,
+    //       role: user.role,
+    //       location: user.location,
+    //       username: user.username,
+    //       posts: user.posts,
+    //       coverImg: user.coverImg,
+    //       followers: user.followers,
+    //       description: user.description
+    //     }
+    //   }
+    // });
   };
 
   const logout = async (): Promise<void> => {

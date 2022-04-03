@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 
 import { Divider, Pagination, Box, Typography } from '@mui/material';
 import { useDispatch, useSelector } from 'src/store';
-import { getMails } from 'src/slices/mailbox';
+import { getMails } from '@/slices/themeSlices/mailbox';
 import ResultsActionBar from './ResultsActionBar';
 import { ResultsItem } from './ResultsItem';
 import { useTranslation } from 'react-i18next';

@@ -27,7 +27,7 @@ class AuthApi {
 
     return new Promise((resolve, reject) => {
       try {
-        const user = users.find((_user) => _user.email === email);
+        const user = users.find((_user) => _user.email === email); 
 
         if (!user || user.password !== password) {
           reject(new Error('Email and password combination does not match'));
@@ -89,34 +89,34 @@ class AuthApi {
   }
 
   me(accessToken): Promise<User> {
-    return new Promise((resolve, reject) => {
+    return new Promise(() => {
       try {
         const { userId } = decode(accessToken) as any;
 
         const user = users.find((_user) => _user.id === userId);
 
         if (!user) {
-          reject(new Error('Invalid authorization token'));
+          // reject(new Error('Invalid authorization token'));
           return;
         }
 
-        resolve({
-          id: user.id,
-          avatar: user.avatar,
-          jobtitle: user.jobtitle,
-          email: user.email,
-          name: user.name,
-          location: user.location,
-          username: user.username,
-          role: user.role,
-          posts: user.posts,
-          coverImg: user.coverImg,
-          followers: user.followers,
-          description: user.description
-        });
+        // resolve({
+        //   id: user.id,
+        //   avatar: user.avatar,
+        //   jobtitle: user.jobtitle,
+        //   email: user.email,
+        //   name: user.name,
+        //   location: user.location,
+        //   username: user.username,
+        //   role: user.role,
+        //   posts: user.posts,
+        //   coverImg: user.coverImg,
+        //   followers: user.followers,
+        //   description: user.description
+        // });
       } catch (err) {
         console.error(err);
-        reject(new Error('Internal server error'));
+        // reject(new Error('Internal server error'));
       }
     });
   }
