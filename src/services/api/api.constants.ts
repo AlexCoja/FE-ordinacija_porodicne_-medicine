@@ -28,7 +28,8 @@ export const API_URL = {
   getKYConfirmedUsers: 'api/User/VerifiedUserLookup',
   addNewTransaction: '',
   addNewAddresses: 'api/AddressPool/CreateAddresses',
-  getTodaysContributions: 'api/Dashboard/TodaysContributions'
+  getTodaysContributions: 'api/Dashboard/TodaysContributions',
+  getAllProperties: 'api/Property/List'
 };
 
 export const BASE_URL = 'https://api.dev.dexstar.xyz/';
