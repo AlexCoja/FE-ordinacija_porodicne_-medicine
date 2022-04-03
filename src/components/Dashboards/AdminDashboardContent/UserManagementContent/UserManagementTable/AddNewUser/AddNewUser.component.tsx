@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import router from 'next/router';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
 
@@ -24,7 +23,6 @@ import {
   REQUEST_BUTTON_PLACEHOLDER,
   SUBTITLE
 } from './AddNewUser.constants';
-import { AdminUserManagementRoute } from '@/common/routes';
 
 /*  Styles  */
 import AddNewUserStyles, {
@@ -59,10 +57,6 @@ export const AddNewUser = ({ isOpen, setIsAddNewUser }: AddNewUserTypes) => {
 
   useEffect(() => {
     if (addNewUserData) {
-      setOpen(false);
-      setIsAddNewUser(false);
-      router.push(AdminUserManagementRoute);
-
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -72,6 +66,11 @@ export const AddNewUser = ({ isOpen, setIsAddNewUser }: AddNewUserTypes) => {
         autoHideDuration: 3000,
         TransitionComponent: Slide
       });
+
+      setOpen(false);
+      setTimeout(() => {
+        window.location.reload();
+      }, 800);
     }
   }, [addNewUserData]);
 

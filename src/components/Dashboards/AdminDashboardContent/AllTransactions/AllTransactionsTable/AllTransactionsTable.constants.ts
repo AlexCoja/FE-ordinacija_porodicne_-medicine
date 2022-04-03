@@ -9,6 +9,15 @@ export const ALL_TRANSACTION_TABLE_HEADERS = [
   'ACTIONS'
 ];
 
+export const ALL_TRANSACTION_TABLE_HEADERS_ADMIN_READER = [
+  'ADDRESS',
+  'AMOUNT',
+  'USD AMOUNT',
+  'DXTA AMOUNT',
+  'TX HASH',
+  'DATE CREATED'
+];
+
 export const ADD_NEW_TRANSACTION = 'Add new transaction';
 
 export const statusOptions = [

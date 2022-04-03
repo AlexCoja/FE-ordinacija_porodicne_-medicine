@@ -17,6 +17,13 @@ export const USER_MANAGEMENT_TABLE_HEADERS = [
   'Actions'
 ];
 
+export const USER_MANAGEMENT_TABLE_HEADERS_ADMIN_READER = [
+  'User Address',
+  'User Role',
+  '2FA Enabled',
+  'Status'
+];
+
 export const statusOptions = [
   {
     id: 'all',

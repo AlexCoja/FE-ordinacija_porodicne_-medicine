@@ -4,6 +4,9 @@ import { ChangeEvent, useEffect, useState } from 'react';
 import { useSelector } from '@/store';
 import { useAddressPool } from './hook';
 
+// Components //
+import { AddNewAddresses } from './AddNewAddresses';
+
 // Types //
 import { AddressPoolTypes } from './AddressPoolTable.types';
 
@@ -135,7 +138,7 @@ export const AddressPoolTable = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.userId}
+                        {tableData.userId ? tableData.userId : '-'}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
@@ -157,7 +160,7 @@ export const AddressPoolTable = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.dateCreated}
+                        {tableData.dateCreated.substring(0, 10)}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
@@ -168,7 +171,9 @@ export const AddressPoolTable = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.dateTaken}
+                        {tableData.dateTaken
+                          ? tableData.dateTaken.substring(0, 10)
+                          : '-'}
                       </Typography>
                     </TableCell>
                   </TableRow>
@@ -192,8 +197,7 @@ export const AddressPoolTable = () => {
 
       {/* Invoke AddNewAddress modal */}
       {isAddNewAddress ? (
-        // <AddNewUser isOpen={true} setIsAddNewUser={setIsAddNewUser} />
-        <></>
+        <AddNewAddresses isOpen={true} setIsAddNewAddress={setIsAddNewAddress} />
       ) : null}
     </>
   );
