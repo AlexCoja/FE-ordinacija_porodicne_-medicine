@@ -28,7 +28,7 @@ export const API_URL = {
   getKYConfirmedUsers: 'api/User/VerifiedUserLookup',
   addNewTransaction: '',
   addNewAddresses: 'api/AddressPool/CreateAddresses',
-  getTodaysContributions: 'api/Dashboard/TodaysContributions',
+  getTodaysContributions: 'api/Analytics/TodaysContributions',
   getAllProperties: 'api/Property/List',
   updateProperty: 'api/Property/Update'
 };

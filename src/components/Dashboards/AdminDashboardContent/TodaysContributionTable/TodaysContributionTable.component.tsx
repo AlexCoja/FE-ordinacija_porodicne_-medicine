@@ -63,7 +63,11 @@ export const TodaysContriubtionsTable = () => {
 
   useEffect(() => {
     if (todaysContributionsData) {
-      setTodaysContributions(todaysContributionsData);
+      setTodaysContributions(
+        todaysContributionsData.length
+          ? todaysContributionsData
+          : EMPTY_TODAYS_CONTRIBUTIONS_STATE
+      );
     }
   }, [todaysContributionsData]);
 
