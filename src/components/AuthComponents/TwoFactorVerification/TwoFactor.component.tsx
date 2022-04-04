@@ -59,7 +59,7 @@ export const TwoFactorVerification = () => {
   useEffect(() => {
     if (verifyData) {
       if (verifyData.isValid) {
-        if (verifyData.currentUser.role === 'Admin') {
+        if (verifyData.currentUser.role !== 'User') {
           router.push(AdminDashboardRoute);
         } else {
           router.push(UserDashboardRoute);
