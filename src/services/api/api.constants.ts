@@ -29,7 +29,8 @@ export const API_URL = {
   addNewTransaction: '',
   addNewAddresses: 'api/AddressPool/CreateAddresses',
   getTodaysContributions: 'api/Dashboard/TodaysContributions',
-  getAllProperties: 'api/Property/List'
+  getAllProperties: 'api/Property/List',
+  updateProperty: 'api/Property/Update'
 };
 
 export const BASE_URL = 'https://api.dev.dexstar.xyz/';

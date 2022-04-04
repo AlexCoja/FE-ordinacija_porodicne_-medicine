@@ -5,5 +5,5 @@ import { useMediaQuery } from 'react-responsive';
 export const DashbaordContentWrapper: FC = ({ children }) => {
   const isLargeScreen = useMediaQuery({ query: '(min-width: 900px)' });
 
-  return <Box mb={isLargeScreen ? 10 : 15}>{children} </Box>;
+  return <Box pb={isLargeScreen ? 10 : 15}>{children} </Box>;
 };

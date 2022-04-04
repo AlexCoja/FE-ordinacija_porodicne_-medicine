@@ -6,6 +6,7 @@ import {
 } from './api.types';
 import { TransactionDataTypes } from '@/components/Dashboards/AdminDashboardContent/AllTransactions/AllTransactionsTable/AllTransactionsTable.types';
 import { AddTransactionTypes } from '@/components/Dashboards/AdminDashboardContent/AllTransactions/AddNewTransactionModal/AddNewTransaction.type';
+import { EditPropertiesTypes } from '@/components/Dashboards/AdminDashboardContent/PropertiesContent/PropertiesTable/PropertiesTable.types';
 
 // Consatns //
 import { API_URL, BASE_URL } from './api.constants';
@@ -602,6 +603,29 @@ export class APIService {
 
     const response = await fetch(
       BASE_URL + API_URL.getAllProperties,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static updateProperty = async (
+    jwtToken: string,
+    data: EditPropertiesTypes
+  ) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      },
+
+      body: JSON.stringify(data)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.updateProperty,
       requestOptions
     );
     return await response.json();
