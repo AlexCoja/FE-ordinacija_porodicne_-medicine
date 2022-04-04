@@ -5,17 +5,20 @@ import { useSelector } from '@/store';
 
 export const KYCBanner = () => {
   const currentKYCStatus = useSelector((store) => store.kycVerified.kycStatus);
+  const currentUserRole = useSelector((store) => store.userInfo.role);
 
   return (
     <>
-      {currentKYCStatus === 'Created' ||
-      currentKYCStatus === 'EmailConfirmed' ? (
-        <KYCWarning />
-      ) : currentKYCStatus === 'KycPending' ? (
-        <KYCInfo />
-      ) : currentKYCStatus === 'KycConfirmed' ? null : (
-        <KYCFailed />
-      )}
+      {currentUserRole === 'User' ? (
+        currentKYCStatus === 'Created' ||
+        currentKYCStatus === 'EmailConfirmed' ? (
+          <KYCWarning />
+        ) : currentKYCStatus === 'KycPending' ? (
+          <KYCInfo />
+        ) : currentKYCStatus === 'KycConfirmed' ? null : (
+          <KYCFailed />
+        )
+      ) : null}
     </>
   );
 };
