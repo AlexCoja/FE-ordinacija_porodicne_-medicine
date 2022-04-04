@@ -1,14 +1,22 @@
+import moment from 'moment';
 import AccountBalanceWalletTwoTone from '@mui/icons-material/AccountBalanceWalletTwoTone';
 
 /* Types */
-import { APRTypes } from './APRCard.types';
+import { APRTypes } from '../APR.types';
 
 /* Styles */
-import { Typography, Box, Card, CardContent, Avatar, styled } from '@mui/material';
+import {
+  Typography,
+  Box,
+  Card,
+  CardContent,
+  Avatar,
+  styled
+} from '@mui/material';
 import { APRCardStyles } from './APRCard.styles';
 import { ArrowUpwardTwoTone } from '@mui/icons-material';
 
-export const APRCard = ({ name, amount, percent, id }: APRTypes) => {
+export const APRCard = ({ amount, dateCreated, id, percent }: APRTypes) => {
   const AvatarWrapper = styled(Avatar)(
     ({ theme }) => `
           background: ${theme.colors.gradients.blue1};
@@ -22,7 +30,6 @@ export const APRCard = ({ name, amount, percent, id }: APRTypes) => {
     `
   );
 
-  
   return (
     <Card key={id}>
       <CardContent>
@@ -38,7 +45,7 @@ export const APRCard = ({ name, amount, percent, id }: APRTypes) => {
             color="text.secondary"
             component="div"
           >
-            {name}
+            {'Date of contribution: ' + moment(dateCreated).format('DD MMMM YYYY')}
           </Typography>
         </Box>
         <Box
