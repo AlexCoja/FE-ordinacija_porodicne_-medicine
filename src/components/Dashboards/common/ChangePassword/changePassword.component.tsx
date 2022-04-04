@@ -37,7 +37,7 @@ import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
 
 // Utility //
 import { useRefMounted } from 'src/hooks/useRefMounted';
-import { DashboardSettingsRoute } from '@/common/routes';
+import { ChangePassDashboardRoute } from '@/common/routes';
 import { useChnagePassword } from './hooks';
 
 // Styles //
@@ -249,7 +249,7 @@ export const ChangePassword = () => {
                 size="large"
                 variant="contained"
                 onClick={handleCloseDialog}
-                href={DashboardSettingsRoute}
+                href={ChangePassDashboardRoute}
                 sx={DialogButtonStyleOverride}
               >
                 {DIALOG_BUTTON_TEXT}

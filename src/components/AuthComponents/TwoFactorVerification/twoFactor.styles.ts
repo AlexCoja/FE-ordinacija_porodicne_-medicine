@@ -94,6 +94,16 @@ export const DialogSubtitleStyleOverride = {
   mb: 3
 };
 
+export const DialogSubtitle1StyleOverride = {
+  mt: 1,
+  textAlign: 'center'
+};
+
+export const DialogInfoTitleStyleOverride= {
+  mt: 4,
+  textAlign: 'center'
+};
+
 export const DialogWrapperStyleOverride = {
   px: 4,
   pb: 4,
