@@ -25,7 +25,7 @@ export const Guest: FC<GuestProps> = (props) => {
       const accessToken = window.localStorage.getItem('accessToken');
       if (accessToken) {
         const currentUser: CurrentUserData = jwt_decode(accessToken);
-        if (currentUser.role === 'Admin') {
+        if (currentUser.role !== 'User') {
           router.push('/dashboards/admin');
         } else {
           router.push('/dashboards/user');
