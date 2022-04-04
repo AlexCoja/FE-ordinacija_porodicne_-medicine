@@ -5,3 +5,10 @@ export type PropertiesTypes = {
   description: string;
   type: string;
 };
+
+export type EditPropertiesTypes = {
+  id?: number;
+  value?: string;
+  description?: string;
+  index?: number;
+};
