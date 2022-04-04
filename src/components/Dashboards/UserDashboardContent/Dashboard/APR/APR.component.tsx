@@ -1,15 +1,48 @@
+import { useEffect, useState } from 'react';
+import { UserTransactionsRoute } from '@/common/routes';
+import { useAPRProperty, useLatestTransactions } from './hooks';
+import { APRTypes } from './APR.types';
+
+/* Components */
+import { APRCard } from './APRCard/APRCard.component';
+import Link from 'next/link';
 import { Grid } from '@mui/material';
 
-import { APR_HEADING, APR_LATEST } from './APR.constants';
-import { APRCard } from './APRCard/APRCard.component';
-import { APRStyles } from './APR.styles';
-import Link from 'next/link';
-import { UserTransactionsRoute } from '@/common/routes';
+/* Constants */
+import { APR_HEADING, EMPTY_APR_STATE } from './APR.constants';
 
-function APR() {
+/* Styles */
+import { APRStyles } from './APR.styles';
+
+export const APR = () => {
+  const [getLatestContributions, { data: latestContributionsData }] =
+    useLatestTransactions();
+  const [getPropertyAPR, { data: APRValue }] = useAPRProperty();
+
+  const [latestContributions, setLatestContributions] =
+    useState<APRTypes[]>(EMPTY_APR_STATE);
+  const [aprValue, setAprValue] = useState('');
+
+  useEffect(() => {
+    getLatestContributions();
+    getPropertyAPR();
+  }, []);
+
+  useEffect(() => {
+    if (latestContributionsData) {
+      setLatestContributions(latestContributionsData);
+    }
+  }, [latestContributionsData]);
+
+  useEffect(() => {
+    if (APRValue) {
+      setAprValue(APRValue);
+    }
+  }, [APRValue]);
+
   return (
     <>
-      {APR_LATEST.length ? (
+      {latestContributions.length ? (
         <Grid
           sx={{ px: 4 }}
           container
@@ -29,25 +62,27 @@ function APR() {
               spacing={3}
               mb={2}
             >
-              {APR_LATEST.map((apr) => (
-                <Grid item lg={3} sm={6} xs={12} key={apr.id}>
-                  <APRCard
-                    id={apr.id}
-                    name={apr.name}
-                    amount={apr.amount}
-                    percent={apr.percent}
-                  />
-                </Grid>
-              )).slice(0, 4)}
+              {latestContributions
+                .map((apr) => (
+                  <Grid item lg={3} sm={6} xs={12} key={apr.id}>
+                    <APRCard
+                      id={apr.id}
+                      dateCreated={apr.dateCreated}
+                      amount={apr.amount}
+                      percent={aprValue}
+                    />
+                  </Grid>
+                ))
+                .slice(0, 4)}
             </Grid>
-            <Link href={UserTransactionsRoute}>
-              <APRStyles.LinkAllTrans> See all</APRStyles.LinkAllTrans>
-            </Link>
+            {latestContributions.length > 4 ? (
+              <Link href={UserTransactionsRoute}>
+                <APRStyles.LinkAllTrans> See all</APRStyles.LinkAllTrans>
+              </Link>
+            ) : null}
           </Grid>
         </Grid>
       ) : null}
     </>
   );
-}
-
-export default APR;
+};

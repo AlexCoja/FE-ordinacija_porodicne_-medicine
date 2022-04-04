@@ -11,9 +11,9 @@ export const ADDRESS_POOL_TABLE_HEADERS = [
 export const EMPTY_ADDRESS_POOL_STATE = [
   {
     id: 0,
-    userId: '',
-    address: '',
-    dateCreated: '',
-    dateTaken: ''
+    userId: '-',
+    address: '-',
+    dateCreated: '-',
+    dateTaken: '-'
   }
 ];
