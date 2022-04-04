@@ -118,8 +118,10 @@ export const EditPropertyModal = ({
               setSubmitting(true);
               const dataForUpdate = {
                 id: editData.id,
-                value: _values.value,
-                description: _values.description
+                value: updatedValue ? updatedValue : editData.value,
+                description: updateDescription
+                  ? updateDescription
+                  : editData.description
               };
               updateProperty(dataForUpdate);
             } catch (err) {
