@@ -558,7 +558,7 @@ export class APIService {
         'Content-Type': 'application/json'
       },
 
-      body: JSON.stringify(addresses)
+      body: JSON.stringify({ addressesString: addresses })
     };
 
     const response = await fetch(

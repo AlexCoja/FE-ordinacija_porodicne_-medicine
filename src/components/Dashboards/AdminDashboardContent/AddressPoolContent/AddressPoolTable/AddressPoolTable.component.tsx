@@ -78,7 +78,7 @@ export const AddressPoolTable = () => {
   useEffect(() => {
     if (getAddressPoolData) {
       setAddressPool(
-        getAddressPoolData.lenght ? getAddressPoolData : EMPTY_ADDRESS_POOL_STATE
+        getAddressPoolData.length ? getAddressPoolData : EMPTY_ADDRESS_POOL_STATE
       );
     }
   }, [getAddressPoolData]);
