@@ -77,7 +77,9 @@ export const AddressPoolTable = () => {
 
   useEffect(() => {
     if (getAddressPoolData) {
-      setAddressPool(getAddressPoolData);
+      setAddressPool(
+        getAddressPoolData.length ? getAddressPoolData : EMPTY_ADDRESS_POOL_STATE
+      );
     }
   }, [getAddressPoolData]);
 
@@ -197,7 +199,10 @@ export const AddressPoolTable = () => {
 
       {/* Invoke AddNewAddress modal */}
       {isAddNewAddress ? (
-        <AddNewAddresses isOpen={true} setIsAddNewAddress={setIsAddNewAddress} />
+        <AddNewAddresses
+          isOpen={true}
+          setIsAddNewAddress={setIsAddNewAddress}
+        />
       ) : null}
     </>
   );

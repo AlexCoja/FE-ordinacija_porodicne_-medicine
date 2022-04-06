@@ -19,7 +19,7 @@ function AddressPool() {
     const accessToken = localStorage.getItem('accessToken');
     const currentUser: AccessTokenData = jwtDecode(accessToken);
     if (accessToken) {
-      if (currentUser.role === 'User') {
+      if (currentUser.role === 'User' || currentUser.role === 'AdminReader') {
         router.push('/404');
       }
     }

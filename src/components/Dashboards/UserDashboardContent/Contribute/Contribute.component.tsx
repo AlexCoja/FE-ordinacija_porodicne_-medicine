@@ -8,7 +8,8 @@ import {
   alpha,
   Popover,
   Stack,
-  Slide
+  Slide,
+  Tooltip
 } from '@mui/material';
 
 // Hooks //
@@ -67,6 +68,7 @@ export const Contribute = () => {
 
   const handleClose = (): void => {
     setOpen(false);
+    setShowContributeDropdown(false);
   };
 
   const ContributeDropdownHandler = function (e) {
@@ -138,48 +140,55 @@ export const Contribute = () => {
           display: { xs: 'inline-flex', md: 'inline-flex' }
         }}
       >
-        <Button
-          disabled={kycStatus !== 'KycConfirmed'}
-          ref={ref}
-          onClick={handleOpen}
-          endIcon={
-            kycStatus !== 'KycConfirmed' ? null : (
-              <KeyboardArrowDownTwoToneIcon />
-            )
-          }
-          color="secondary"
-          size="small"
-          sx={{
-            px: 2,
-            py: '12px',
-            backgroundColor: `${
-              kycStatus !== 'KycConfirmed'
-                ? '#e8e8e8'
-                : theme.colors.success.main
-            }`,
-            color: `white`,
-            fontSize: '16px',
-            '.MuiSvgIcon-root': {
-              color: 'white',
-              transition: `${theme.transitions.create(['color'])}`
-            },
-
-            '&:hover': {
-              backgroundColor: `${theme.colors.secondary.main}`,
-              color: `${theme.palette.getContrastText(
-                theme.colors.secondary.main
-              )}`,
-
-              '.MuiSvgIcon-root': {
-                color: `${theme.palette.getContrastText(
-                  theme.colors.secondary.main
-                )}`
-              }
-            }
-          }}
+        <Tooltip
+          title={kycStatus !== 'KycConfirmed' ? 'Please verify KYC' : ''}
+          arrow
         >
-          {CONTRIBUTE_BUTTON_TEXT}
-        </Button>
+          <div>
+            <Button
+              disabled={kycStatus !== 'KycConfirmed'}
+              ref={ref}
+              onClick={handleOpen}
+              endIcon={
+                kycStatus !== 'KycConfirmed' ? null : (
+                  <KeyboardArrowDownTwoToneIcon />
+                )
+              }
+              color="secondary"
+              size="small"
+              sx={{
+                px: 2,
+                py: '12px',
+                backgroundColor: `${
+                  kycStatus !== 'KycConfirmed'
+                    ? '#e8e8e8'
+                    : theme.colors.success.main
+                }`,
+                color: `white`,
+                fontSize: '16px',
+                '.MuiSvgIcon-root': {
+                  color: 'white',
+                  transition: `${theme.transitions.create(['color'])}`
+                },
+
+                '&:hover': {
+                  backgroundColor: `${theme.colors.secondary.main}`,
+                  color: `${theme.palette.getContrastText(
+                    theme.colors.secondary.main
+                  )}`,
+
+                  '.MuiSvgIcon-root': {
+                    color: `${theme.palette.getContrastText(
+                      theme.colors.secondary.main
+                    )}`
+                  }
+                }
+              }}
+            >
+              {CONTRIBUTE_BUTTON_TEXT}
+            </Button>
+          </div>
+        </Tooltip>
       </Box>
       <Popover
         disableScrollLock

@@ -14,9 +14,13 @@ import {
   CODE_FIELD_REQUIRED_MESSAGE,
   CODE_PLACEHOLDER,
   DIALOG_BUTTON_TEXT,
+  DIALOG_INFO_MESSAGE1,
+  DIALOG_INFO_MESSAGE2,
+  DIALOG_INFO_MESSAGE3,
   DIALOG_MAIN_TITLE,
   DIALOG_SUBTITLE,
-  HEADER_TITLE
+  HEADER_TITLE,
+  INFO_TITLE
 } from './twoFactor.constants';
 
 // Utility //
@@ -25,10 +29,12 @@ import { useSnackbar } from 'notistack';
 import { useVerifyQRCode } from './hooks';
 
 // Styles //
-import { Card, CircularProgress, Grid, Slide } from '@mui/material';
+import { Card, CircularProgress, Grid, Link, Slide } from '@mui/material';
 import TwoFactorVerificationStyles, {
   DialogButtonStyleOverride,
+  DialogInfoTitleStyleOverride,
   DialogMainTitleStyleOverride,
+  DialogSubtitle1StyleOverride,
   DialogSubtitleStyleOverride,
   DialogWrapperStyleOverride
 } from './twoFactor.styles';
@@ -59,7 +65,7 @@ export const TwoFactorVerification = () => {
   useEffect(() => {
     if (verifyData) {
       if (verifyData.isValid) {
-        if (verifyData.currentUser.role === 'Admin') {
+        if (verifyData.currentUser.role !== 'User') {
           router.push(AdminDashboardRoute);
         } else {
           router.push(UserDashboardRoute);
@@ -174,6 +180,26 @@ export const TwoFactorVerification = () => {
                 </Formik>
               </TwoFactorVerificationStyles.DialogInnerWrapper>
             </Card>
+            <TwoFactorVerificationStyles.DialogSubtitle
+              variant="h4"
+              fontWeight="600"
+              color={'text.secondary'}
+              sx={DialogInfoTitleStyleOverride}
+            >
+              {INFO_TITLE}
+            </TwoFactorVerificationStyles.DialogSubtitle>
+            <TwoFactorVerificationStyles.DialogSubtitle
+              variant="h5"
+              fontWeight="normal"
+              color={'text.secondary'}
+              sx={DialogSubtitle1StyleOverride}
+            >
+              {DIALOG_INFO_MESSAGE1}
+              <Link href={'mailto: support@dexstar.io'}>
+                {DIALOG_INFO_MESSAGE2}
+              </Link>
+              {DIALOG_INFO_MESSAGE3}
+            </TwoFactorVerificationStyles.DialogSubtitle>
           </Grid>
         </Grid>
       </TwoFactorVerificationStyles.MainContent>

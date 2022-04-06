@@ -20,7 +20,8 @@ function Footer() {
   return (
     <FooterWrapper className="footer-wrapper">
       <Box
-        p={4}
+        py={2}
+        px={4}
         display={{ xs: 'block', md: 'flex' }}
         alignItems="center"
         textAlign={{ xs: 'center', md: 'left' }}
@@ -30,9 +31,11 @@ function Footer() {
           <Typography variant="subtitle1">{FOOTER_TITLE}</Typography>
         </Box>
         <Typography
-          sx={{
-            pt: { xs: 2, md: 0 }
-          }}
+          sx={
+            {
+              // pt: { xs: 2, md: 0 }
+            }
+          }
           variant="subtitle1"
         >
           <Link

@@ -27,8 +27,10 @@ export const API_URL = {
   getPropertiesDescription: 'api/Property/Get',
   getKYConfirmedUsers: 'api/User/VerifiedUserLookup',
   addNewTransaction: '',
-  addNewAddresses: 'api/AddressPool/CreateAddresses',
-  getTodaysContributions: 'api/Dashboard/TodaysContributions'
+  addNewAddresses: 'api/AddressPool/ImportAddresses',
+  getTodaysContributions: 'api/Analytics/TodaysContributions',
+  getAllProperties: 'api/Property/List',
+  updateProperty: 'api/Property/Update'
 };
 
 export const BASE_URL = 'https://api.dev.dexstar.xyz/';

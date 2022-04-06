@@ -120,7 +120,11 @@ export const AddNewAddresses = ({
                 value={values.address}
                 placeholder={ADDRESS_PLACEHOLDER}
                 maxRows={25}
-                style={{ width: '100%' }}
+                style={{
+                  width: '100%',
+                  paddingBottom: '30px',
+                  marginBottom: '10px'
+                }}
               />
 
               <AddNewAddressesStyles.AddNewAddressesButton
