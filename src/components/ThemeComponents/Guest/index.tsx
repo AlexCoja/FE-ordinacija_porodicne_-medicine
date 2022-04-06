@@ -3,8 +3,6 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import PropTypes from 'prop-types';
 import { useAuth } from 'src/hooks/useAuth';
-import jwt_decode from 'jwt-decode';
-import { CurrentUserData } from './guest.types';
 
 interface GuestProps {
   children: ReactNode;
@@ -13,6 +11,7 @@ interface GuestProps {
 export const Guest: FC<GuestProps> = (props) => {
   const { children } = props;
   const auth = useAuth();
+  const { logout } = useAuth();
   const router = useRouter();
   const [verified, setVerified] = useState(false);
 
@@ -24,12 +23,9 @@ export const Guest: FC<GuestProps> = (props) => {
     if (auth.isAuthenticated) {
       const accessToken = window.localStorage.getItem('accessToken');
       if (accessToken) {
-        const currentUser: CurrentUserData = jwt_decode(accessToken);
-        if (currentUser.role === 'Admin') {
-          router.push('/dashboards/admin');
-        } else {
-          router.push('/dashboards/user');
-        }
+        /* This is implemented on management request! 
+        When user is logged into system and jump out to guest route, will be automatically logged out! */
+        logout();
       }
     } else {
       setVerified(true);
