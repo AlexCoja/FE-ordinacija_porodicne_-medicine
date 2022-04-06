@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { Grid } from '@mui/material';
 
 /* Constants */
-import { APR_HEADING, EMPTY_APR_STATE } from './APR.constants';
+import { APR_HEADING } from './APR.constants';
 
 /* Styles */
 import { APRStyles } from './APR.styles';
@@ -19,8 +19,9 @@ export const APR = () => {
     useLatestTransactions();
   const [getPropertyAPR, { data: APRValue }] = useAPRProperty();
 
-  const [latestContributions, setLatestContributions] =
-    useState<APRTypes[]>(EMPTY_APR_STATE);
+  const [latestContributions, setLatestContributions] = useState<APRTypes[]>(
+    []
+  );
   const [aprValue, setAprValue] = useState('');
 
   useEffect(() => {

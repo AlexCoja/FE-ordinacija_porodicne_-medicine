@@ -45,7 +45,7 @@ export const APRCard = ({ amount, dateCreated, id, percent }: APRTypes) => {
             color="text.secondary"
             component="div"
           >
-            {'Date of contribution: ' + moment(dateCreated).format('YYYY, MM, DDDD')}
+            {'Date of contribution: ' + moment(dateCreated).format('YYYY, MMMM, DD')}
           </Typography>
         </Box>
         <Box

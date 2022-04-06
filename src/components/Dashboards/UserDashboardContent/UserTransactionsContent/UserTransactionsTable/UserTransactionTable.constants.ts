@@ -19,12 +19,12 @@ export const statusOptions = [
 
 export const EMPTY_TRANSACTIONS_LIST = [
   {
-    address: '',
+    address: '-',
     amount: 0,
     usdAmount: 0,
     dxtaAmount: 0,
-    txHash: '',
-    state: '',
-    dateCreated: ''
+    txHash: '-',
+    state: '-',
+    dateCreated: '-'
   }
 ];
