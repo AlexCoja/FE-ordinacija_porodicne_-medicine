@@ -51,8 +51,19 @@ const menuItems = () => {
           },
           {
             name: 'Reports',
-            link: '/dashboards/admin/reports',
-            icon: AnalyticsTwoToneIcon
+            icon: AnalyticsTwoToneIcon,
+            items: [
+              {
+                name: 'Users Report',
+                link: '/dashboards/admin/reports/user-reports',
+                icon: AnalyticsTwoToneIcon
+              },
+              {
+                name: 'Transactions Report',
+                link: '/dashboards/admin/reports/transaction-reports',
+                icon: AnalyticsTwoToneIcon
+              }
+            ]
           },
           {
             name: 'Settings',
@@ -105,8 +116,19 @@ const menuItems = () => {
             },
             {
               name: 'Reports',
-              link: '/dashboards/admin/reports',
-              icon: AnalyticsTwoToneIcon
+              icon: AnalyticsTwoToneIcon,
+              items: [
+                {
+                  name: 'Users Report',
+                  link: '/dashboards/admin/reports/user-reports',
+                  icon: AnalyticsTwoToneIcon
+                },
+                {
+                  name: 'Transactions Report',
+                  link: '/dashboards/admin/reports/transaction-reports',
+                  icon: AnalyticsTwoToneIcon
+                }
+              ]
             },
             {
               name: 'Settings',
