@@ -4,14 +4,16 @@ import router from 'next/router';
 import { useEffect } from 'react';
 
 // Layouts //
-import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
+import  ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import { Authenticated } from '@/components/ThemeComponents/Authenticated';
-import { ReportsContent } from '@/components/Dashboards/AdminDashboardContent';
+import { DashbaordContentWrapper } from '@/components/Dashboards/common/DashboardContentWrapper';
+import { TransactionReport } from '@/components/Dashboards/AdminDashboardContent/ReportsContent/TransactionReports/TransactionReports.component';
+import Footer from '@/components/ThemeComponents/Footer';
 
 // Types //
 import { AccessTokenData } from '@/common/types';
 
-function ReportsPage() {
+function TransactionReportsPage() {
   useEffect(() => {
     const accessToken = localStorage.getItem('accessToken');
     const currentUser: AccessTokenData = jwtDecode(accessToken);
@@ -25,17 +27,21 @@ function ReportsPage() {
   return (
     <>
       <Head>
-        <title> Reports | Dexstar</title>
+        <title> Transaction Reports | Dexstar</title>
       </Head>
-      <ReportsContent />
+
+      <DashbaordContentWrapper>
+        <TransactionReport />
+      </DashbaordContentWrapper>
+      <Footer />
     </>
   );
 }
 
-ReportsPage.getLayout = (page) => (
+TransactionReportsPage.getLayout = (page) => (
   <Authenticated>
     <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
   </Authenticated>
 );
 
-export default ReportsPage;
+export default TransactionReportsPage;
