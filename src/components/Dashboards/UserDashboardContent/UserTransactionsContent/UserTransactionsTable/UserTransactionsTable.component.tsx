@@ -58,6 +58,10 @@ export const UserTransactionsTable = () => {
         text: 'Failed',
         color: 'error'
       },
+      noData: {
+        text: 'No Data',
+        color: 'secondary'
+      },
       success: {
         text: 'Success',
         color: 'success'
@@ -126,7 +130,11 @@ export const UserTransactionsTable = () => {
 
   useEffect(() => {
     if (userTransactionsList) {
-      setUserTransactions(userTransactionsList);
+      setUserTransactions(
+        userTransactionsList.length
+          ? userTransactionsList
+          : EMPTY_TRANSACTIONS_LIST
+      );
     }
   }, [userTransactionsList]);
 
@@ -245,7 +253,9 @@ export const UserTransactionsTable = () => {
                         ? 'success'
                         : tableData.state === 'Pending'
                         ? 'pending'
-                        : 'failed'
+                        : tableData.state === 'Failed'
+                        ? 'failed'
+                        : 'noData'
                     )}
                   </TableCell>
                 </TableRow>
