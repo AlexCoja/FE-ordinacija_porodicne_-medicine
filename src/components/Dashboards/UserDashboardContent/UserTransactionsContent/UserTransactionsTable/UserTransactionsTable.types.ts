@@ -2,7 +2,7 @@ export interface Filters {
   status?: UserTableStatus;
 }
 
-export type UserTableStatus = 'success' | 'failed' | 'pending' | 'noData';
+export type UserTableStatus = 'success' | 'failed' | 'pending';
 
 export type TransactionDataTypes = {
   address: string;

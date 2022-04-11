@@ -91,7 +91,7 @@ export const TodaysContriubtionsTable = () => {
           <TableBody>
             {paginatedTableData.map((tableData) => {
               return (
-                <TableRow hover key={tableData.email}>
+                <TableRow hover key={Math.random()}>
                   <TableCell align="center">
                     <Typography
                       variant="body1"
@@ -100,7 +100,7 @@ export const TodaysContriubtionsTable = () => {
                       gutterBottom
                       noWrap
                     >
-                      {tableData.email}
+                      {tableData.userEmail}
                     </Typography>
                   </TableCell>
                   <TableCell align="center">
