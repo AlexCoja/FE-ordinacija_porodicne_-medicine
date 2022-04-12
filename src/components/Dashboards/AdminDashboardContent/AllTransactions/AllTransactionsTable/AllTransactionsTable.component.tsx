@@ -21,7 +21,6 @@ import {
   ADD_NEW_TRANSACTION,
   ALL_TRANSACTION_TABLE_HEADERS,
   ALL_TRANSACTION_TABLE_HEADERS_ADMIN_READER,
-  EMPTY_TRANSACTIONS_LIST,
   EMPTY_TRANSACTIONS_OBJECT_STATE
 } from './AllTransactionsTable.constants';
 
@@ -61,7 +60,7 @@ export const AllTransactionsTable = () => {
   );
   const [allTransactions, setAllTransactions] = useState<
     TransactionDataTypes[]
-  >(EMPTY_TRANSACTIONS_LIST);
+  >([]);
 
   const [isAddNewTransaction, setIsAddNewTransaction] = useState(false);
 
@@ -215,7 +214,7 @@ export const AllTransactionsTable = () => {
             <TableBody>
               {paginatedTableData.map((tableData, i) => {
                 return (
-                  <TableRow hover key={tableData.txHash}>
+                  <TableRow hover key={Math.random()}>
                     <TableCell align="center">
                       <Typography
                         variant="body1"
