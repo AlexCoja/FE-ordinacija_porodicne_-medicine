@@ -18,7 +18,11 @@ export type ConfirmedUsersTypes = [
 ];
 
 export type AddTransactionTypes = {
-  user: number;
+  userId: number;
+  currencyId: number;
   amount: number;
-  currency: number;
+  usdAmount: number;
+  dxtaAmount: number;
+  address: string;
+  txHash: string;
 };

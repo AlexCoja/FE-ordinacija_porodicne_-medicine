@@ -36,9 +36,10 @@ const MainWrapper = styled(Container)(
 const MainTitleWrapper = styled(Box)();
 const MainTitle = styled(Typography)();
 const Subtitle = styled(Typography)();
-const EmailInput = styled(TextField)();
 const AmountInput = styled(TextField)();
-const AddNewUserButton = styled(Button)();
+const AddressInput = styled(TextField)();
+const TXHashInput = styled(TextField)();
+const AddNewTransactionButton = styled(Button)();
 const DialogInnerWrapper = styled(Box)();
 
 const AddNewTransactionStyles = {
@@ -48,10 +49,11 @@ const AddNewTransactionStyles = {
   MainTitleWrapper,
   MainTitle,
   Subtitle,
-  EmailInput,
-  AddNewUserButton,
+  AddNewTransactionButton,
   DialogInnerWrapper,
-  AmountInput
+  AmountInput,
+  AddressInput,
+  TXHashInput
 };
 
 export default AddNewTransactionStyles;
@@ -74,5 +76,7 @@ export const SubtitleStyleOverride = {
 export const DialogWrapperStyleOverride = {
   px: 4,
   pb: 4,
-  pt: 5
+  pt: 5,
+  overflow: 'scroll',
+  scrollBehavior: 'smooth'
 };

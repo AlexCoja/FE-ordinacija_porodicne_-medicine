@@ -1,1 +1,2 @@
-export * from './ReportsContent.component';
+export * from './UserReports';
+export * from './TransactionReports';
