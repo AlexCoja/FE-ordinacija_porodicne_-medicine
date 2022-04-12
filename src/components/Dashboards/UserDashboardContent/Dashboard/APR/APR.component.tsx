@@ -9,7 +9,7 @@ import Link from 'next/link';
 import { Grid } from '@mui/material';
 
 /* Constants */
-import { APR_HEADING } from './APR.constants';
+import { APR_HEADING, APR_SEEALL_BTN, APR_SUBHEADING } from './APR.constants';
 
 /* Styles */
 import { APRStyles } from './APR.styles';
@@ -53,6 +53,7 @@ export const APR = () => {
           spacing={3}
         >
           <APRStyles.APRHeading>{APR_HEADING}</APRStyles.APRHeading>
+          <APRStyles.APRSubheading>{APR_SUBHEADING}</APRStyles.APRSubheading>
 
           <Grid item xs={12}>
             <Grid
@@ -78,7 +79,9 @@ export const APR = () => {
             </Grid>
             {latestContributions.length > 4 ? (
               <Link href={UserTransactionsRoute}>
-                <APRStyles.LinkAllTrans> See all</APRStyles.LinkAllTrans>
+                <APRStyles.LinkAllTrans>
+                  {APR_SEEALL_BTN}
+                </APRStyles.LinkAllTrans>
               </Link>
             ) : null}
           </Grid>

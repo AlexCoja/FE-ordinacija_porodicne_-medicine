@@ -7,6 +7,12 @@ const APRHeading = styled.h5`
   padding-left: 27px;
 `;
 
+const APRSubheading = styled.p`
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 8px;
+  padding-left: 27px;
+`;
 const LinkAllTrans = styled.a`
   color: rgb(3, 137, 250);
   font-size: 14px;
@@ -21,5 +27,6 @@ const LinkAllTrans = styled.a`
 
 export const APRStyles = {
   APRHeading,
-  LinkAllTrans
+  LinkAllTrans,
+  APRSubheading
 };
