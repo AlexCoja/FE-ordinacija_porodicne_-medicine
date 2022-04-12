@@ -1,5 +1,5 @@
 export type TodayContributionsTypes = {
-  email: string;
+  userEmail: string;
   address: string;
   amount: number;
   usdAmount: number;

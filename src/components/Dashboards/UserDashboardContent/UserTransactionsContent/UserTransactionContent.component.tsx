@@ -17,7 +17,7 @@ export const UserTransactionsContent = () => {
     <>
       <PageTitleWrapper>
         <PageHeader />
-        <Box sx={{ mt: 3 }}>
+        <Box sx={{ mt: 0 }}>
           <KYCBanner />
         </Box>
       </PageTitleWrapper>

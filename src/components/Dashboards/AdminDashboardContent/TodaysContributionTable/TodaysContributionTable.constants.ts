@@ -10,7 +10,7 @@ export const TODAY_CONTRIBUTIONS_TABLE_HEADERS = [
 
 export const EMPTY_TODAYS_CONTRIBUTIONS_STATE = [
   {
-    email: '-',
+    userEmail: '-',
     address: '-',
     amount: 0,
     usdAmount: 0,

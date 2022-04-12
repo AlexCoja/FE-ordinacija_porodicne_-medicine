@@ -14,10 +14,7 @@ import {
 } from './UserTransactionsTable.types';
 
 // Constants //
-import {
-  EMPTY_TRANSACTIONS_LIST,
-  statusOptions
-} from './UserTransactionTable.constants';
+import { statusOptions } from './UserTransactionTable.constants';
 
 // Styles //
 import {
@@ -44,7 +41,7 @@ export const UserTransactionsTable = () => {
     useUserTransactions();
   const [userTransactions, setUserTransactions] = useState<
     TransactionDataTypes[]
-  >(EMPTY_TRANSACTIONS_LIST);
+  >([]);
 
   const [page, setPage] = useState<number>(0);
   const [limit, setLimit] = useState<number>(5);
@@ -54,13 +51,9 @@ export const UserTransactionsTable = () => {
 
   const getStatusLabel = (userTableStatus: UserTableStatus): JSX.Element => {
     const map = {
-      failed: {
-        text: 'Failed',
+      canceled: {
+        text: 'Cancelled',
         color: 'error'
-      },
-      noData: {
-        text: 'No Data',
-        color: 'secondary'
       },
       success: {
         text: 'Success',
@@ -131,9 +124,7 @@ export const UserTransactionsTable = () => {
   useEffect(() => {
     if (userTransactionsList) {
       setUserTransactions(
-        userTransactionsList.length
-          ? userTransactionsList
-          : EMPTY_TRANSACTIONS_LIST
+        userTransactionsList.length ? userTransactionsList : []
       );
     }
   }, [userTransactionsList]);
@@ -253,9 +244,7 @@ export const UserTransactionsTable = () => {
                         ? 'success'
                         : tableData.state === 'Pending'
                         ? 'pending'
-                        : tableData.state === 'Failed'
-                        ? 'failed'
-                        : 'noData'
+                        : 'canceled'
                     )}
                   </TableCell>
                 </TableRow>

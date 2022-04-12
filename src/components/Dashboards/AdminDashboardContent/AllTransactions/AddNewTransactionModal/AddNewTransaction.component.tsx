@@ -4,7 +4,7 @@ import * as Yup from 'yup';
 
 /* Hooks */
 import { useSnackbar } from 'notistack';
-import { useAddNewTransaction, useCurrency, useUser } from './hook';
+import { useAddNewTransaction, useCurrency, useUser } from './hooks';
 
 /* Types */
 import {
@@ -15,17 +15,24 @@ import {
 
 /* Constants  */
 import {
+  ADDRESS_PLACEHOLDER,
   AMOUNT_PLACEHOLDER,
   AMOUNT_REQUIRED_MESSAGE,
   AMOUNT_VALIDATION_MESSAGE,
   BANNER_SUCCESS_MESSAGE,
   CHOOSE_CURRENCY_DROPDOWN_LABEL,
   CHOOSE_USER_DROPDOWN_LABEL,
+  DXTA_AMOUNT_PLACEHOLDER,
+  DXTA_AMOUNT_REQUIRED_MESSAGE,
   EMPTY_CONFIRMED_USERS_LIST,
   EMPTY_CURRENCY_LIST,
   MAIN_TITLE,
   REQUEST_BUTTON_PLACEHOLDER,
-  SUBTITLE
+  SUBTITLE,
+  TX_HASH_AMOUNT_PLACEHOLDER,
+  TX_HASH_REQUIRED_MESSAGE,
+  USD_AMOUNT_PLACEHOLDER,
+  USD_AMOUNT_REQUIRED_MESSAGE
 } from './AddNewTransaction.constants';
 
 /*  Styles  */
@@ -36,6 +43,7 @@ import AddNewTransactionStyles, {
   SubtitleStyleOverride
 } from './AddNewTransaction.styles';
 import { FormControl, InputLabel, Select, Slide } from '@mui/material';
+import { ADDRESS_REQUIRED_MESSAGE } from '../../AddressPoolContent/AddressPoolTable/AddNewAddresses/AddNewAddresses.constants';
 
 export const AddNewTransaction = ({
   isOpen,
@@ -150,17 +158,37 @@ export const AddNewTransaction = ({
         <Formik
           initialValues={{
             submit: null,
-            amount: 0
+            address: '',
+            amount: 0,
+            usdAmount: 0,
+            dxtaAmount: 0,
+            txhash: ''
           }}
           validationSchema={Yup.object().shape({
             amount: Yup.number()
               .min(0, AMOUNT_VALIDATION_MESSAGE)
-              .required(AMOUNT_REQUIRED_MESSAGE)
+              .required(AMOUNT_REQUIRED_MESSAGE),
+            usdAmount: Yup.number()
+              .min(0, AMOUNT_VALIDATION_MESSAGE)
+              .required(USD_AMOUNT_REQUIRED_MESSAGE),
+            dxtaAmount: Yup.number()
+              .min(0, AMOUNT_VALIDATION_MESSAGE)
+              .required(DXTA_AMOUNT_REQUIRED_MESSAGE),
+            txhash: Yup.string().required(TX_HASH_REQUIRED_MESSAGE),
+            address: Yup.string().required(ADDRESS_REQUIRED_MESSAGE)
           })}
           onSubmit={async (_values, { setErrors, setSubmitting }) => {
             try {
               setSubmitting(true);
-              addNewTransaction(selectedUser, _values.amount, selectedCurrency);
+              addNewTransaction(
+                selectedUser,
+                selectedCurrency,
+                _values.amount,
+                _values.usdAmount,
+                _values.dxtaAmount,
+                _values.address,
+                _values.txhash
+              );
             } catch (err) {
               setErrors({ submit: err.message });
               setSubmitting(false);
@@ -177,14 +205,14 @@ export const AddNewTransaction = ({
           }) => (
             <form noValidate onSubmit={handleSubmit}>
               <FormControl fullWidth variant="outlined" sx={{ mt: 2 }}>
-                <InputLabel htmlFor="choose_role">
+                <InputLabel htmlFor="choose_user">
                   {CHOOSE_USER_DROPDOWN_LABEL}
                 </InputLabel>
                 <Select
                   native
                   label={CHOOSE_USER_DROPDOWN_LABEL}
                   inputProps={{
-                    name: 'choose_role'
+                    name: 'choose_user'
                   }}
                   onChange={handleUserChange}
                 >
@@ -198,6 +226,19 @@ export const AddNewTransaction = ({
                   })}
                 </Select>
               </FormControl>
+              <AddNewTransactionStyles.AddressInput
+                fullWidth
+                label={ADDRESS_PLACEHOLDER}
+                error={Boolean(touched.address && errors.address)}
+                helperText={touched.address && errors.address}
+                margin="normal"
+                name="address"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="text"
+                value={values.address}
+                variant="outlined"
+              />
               <AddNewTransactionStyles.AmountInput
                 fullWidth
                 label={AMOUNT_PLACEHOLDER}
@@ -211,15 +252,54 @@ export const AddNewTransaction = ({
                 value={values.amount}
                 variant="outlined"
               />
+              <AddNewTransactionStyles.AmountInput
+                fullWidth
+                label={USD_AMOUNT_PLACEHOLDER}
+                error={Boolean(touched.usdAmount && errors.usdAmount)}
+                helperText={touched.usdAmount && errors.usdAmount}
+                margin="normal"
+                name="usdAmount"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="number"
+                value={values.usdAmount}
+                variant="outlined"
+              />
+              <AddNewTransactionStyles.AmountInput
+                fullWidth
+                label={DXTA_AMOUNT_PLACEHOLDER}
+                error={Boolean(touched.dxtaAmount && errors.dxtaAmount)}
+                helperText={touched.dxtaAmount && errors.dxtaAmount}
+                margin="normal"
+                name="dxtaAmount"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="number"
+                value={values.dxtaAmount}
+                variant="outlined"
+              />
+              <AddNewTransactionStyles.TXHashInput
+                fullWidth
+                label={TX_HASH_AMOUNT_PLACEHOLDER}
+                error={Boolean(touched.txhash && errors.txhash)}
+                helperText={touched.txhash && errors.txhash}
+                margin="normal"
+                name="txhash"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="text"
+                value={values.txhash}
+                variant="outlined"
+              />
               <FormControl fullWidth variant="outlined" sx={{ mt: 2 }}>
-                <InputLabel htmlFor="choose_role">
+                <InputLabel htmlFor="choose_currency">
                   {CHOOSE_CURRENCY_DROPDOWN_LABEL}
                 </InputLabel>
                 <Select
                   native
                   label={CHOOSE_CURRENCY_DROPDOWN_LABEL}
                   inputProps={{
-                    name: 'choose_role'
+                    name: 'choose_currency'
                   }}
                   onChange={handleCurrencyChange}
                 >
@@ -232,10 +312,16 @@ export const AddNewTransaction = ({
                   })}
                 </Select>
               </FormControl>
-              <AddNewTransactionStyles.AddNewUserButton
+              <AddNewTransactionStyles.AddNewTransactionButton
                 sx={ButtonStyleOverride}
                 disabled={
-                  errors.amount || selectedUser === 0 || selectedCurrency === 0
+                  errors.amount ||
+                  selectedUser === 0 ||
+                  selectedCurrency === 0 ||
+                  errors.address ||
+                  errors.dxtaAmount ||
+                  errors.usdAmount ||
+                  errors.txhash
                     ? true
                     : false
                 }
@@ -246,7 +332,7 @@ export const AddNewTransaction = ({
                 variant="contained"
               >
                 {REQUEST_BUTTON_PLACEHOLDER}
-              </AddNewTransactionStyles.AddNewUserButton>
+              </AddNewTransactionStyles.AddNewTransactionButton>
             </form>
           )}
         </Formik>

@@ -12,19 +12,7 @@ export const statusOptions = [
     name: 'Pending'
   },
   {
-    id: 'failed',
-    name: 'Failed'
-  }
-];
-
-export const EMPTY_TRANSACTIONS_LIST = [
-  {
-    address: '-',
-    amount: 0,
-    usdAmount: 0,
-    dxtaAmount: 0,
-    txHash: '-',
-    state: '-',
-    dateCreated: '-'
+    id: 'canceled',
+    name: 'Cancelled'
   }
 ];

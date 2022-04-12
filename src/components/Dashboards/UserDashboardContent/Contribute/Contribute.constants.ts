@@ -5,7 +5,7 @@ export const COPY_TEXT = 'Successfully copied!';
 export const CONTRIBUTE_BUTTON_TEXT = 'Contribute';
 export const CONTRIBUTE_MODAL_TITLE = 'Contribute with';
 export const CONTRIBUTE_MODAL_SUBTITLE =
-  'Please choose what you want to use for contribution';
+  'Please note that the minimum contribution amount is $25,000.00.';
 export const COPY_BUTTON_LABEL = 'Copy';
 export const CONTRIBUTE_INSTRUCTIONS = 'Contribute instructions';
 
