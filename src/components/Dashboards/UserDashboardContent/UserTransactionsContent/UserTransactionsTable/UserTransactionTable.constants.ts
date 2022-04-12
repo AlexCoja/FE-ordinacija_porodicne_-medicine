@@ -12,7 +12,7 @@ export const statusOptions = [
     name: 'Pending'
   },
   {
-    id: 'failed',
-    name: 'Failed'
+    id: 'canceled',
+    name: 'Cancelled'
   }
 ];

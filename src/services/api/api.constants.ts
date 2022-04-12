@@ -26,7 +26,7 @@ export const API_URL = {
   getAddressPool: 'api/AddressPool/ListAllAvailable',
   getPropertiesDescription: 'api/Property/Get',
   getKYConfirmedUsers: 'api/User/VerifiedUserLookup',
-  addNewTransaction: '',
+  addNewTransaction: 'api/Transaction/CreateTransaction',
   addNewAddresses: 'api/AddressPool/ImportAddresses',
   getTodaysContributions: 'api/Analytics/TodaysContributions',
   getAllProperties: 'api/Property/List',

@@ -51,8 +51,8 @@ export const UserTransactionsTable = () => {
 
   const getStatusLabel = (userTableStatus: UserTableStatus): JSX.Element => {
     const map = {
-      failed: {
-        text: 'Failed',
+      canceled: {
+        text: 'Cancelled',
         color: 'error'
       },
       success: {
@@ -244,7 +244,7 @@ export const UserTransactionsTable = () => {
                         ? 'success'
                         : tableData.state === 'Pending'
                         ? 'pending'
-                        : 'failed'
+                        : 'canceled'
                     )}
                   </TableCell>
                 </TableRow>

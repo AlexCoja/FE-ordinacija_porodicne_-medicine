@@ -139,7 +139,7 @@ export const PropertiesTable = () => {
                           gutterBottom
                           noWrap
                         >
-                          {tableData.value.length > 255
+                          {tableData.value.length > 100
                             ? tableData.value.substring(0, 80) + ' ...'
                             : tableData.value}
                         </Typography>
