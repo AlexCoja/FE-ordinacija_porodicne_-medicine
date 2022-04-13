@@ -4,30 +4,36 @@ import anna from '@/public/static/images/teammembers/anna.png';
 import branko from '@/public/static/images/teammembers/branko.png';
 import ignacio from '@/public/static/images/teammembers/ignacio.png';
 import badruz from '@/public/static/images/teammembers/badruz.png';
-
+import ben from '@/public/static/images/teammembers/ben.png';
 import dejanPeulic from '@/public/static/images/teammembers/dejan-peulic.png';
 import dejanRadic from '@/public/static/images/teammembers/dejan-radic.png';
 import dusan from '@/public/static/images/teammembers/dusan.png';
 import wee from '@/public/static/images/teammembers/wee.png';
-// import icon4 from '@/public/static/images/highlights-icons/icon-4.svg';
+
 export const TEAM_MEMBERS = [
   {
     name: 'Marko Balac',
-    title: 'CEO',
-    desc: 'Avid Crypto enthusiast with extensive experience in Commodities, Investment Banking, IT startups. Held positions in publicly listed companies and government entities.',
+    title: 'Founder and CEO',
+    desc: 'Ex-Glencore, Nasdaq, UHNW Family Office, IT startups. ',
     image: markoBalac
   },
   {
     name: 'Ignacio Quintana',
     title: 'CIO',
-    desc: 'Principal of Global Infrastructure Partners ($75Bn AUM Fund) with Board endorsement to help develop the DexStar project. Bringing notable institutional affirmation to the project.',
+    desc: 'Principal at Global Infrastructure Partners ($75Bn AUM Fund)',
     image: ignacio
   },
   {
     name: 'Badruz Jaman',
     title: 'COO',
-    desc: 'Senior Arbitrage trader at Sequoia Capital LLP, and ex-CISO development team for major credit card company. Crypto advisor of multiple platforms, including market making, OTC & funds.',
+    desc: 'Ex-Sequoia Capital LLP, CISO roles - Visa, Regulated Crypto Fund.',
     image: badruz
+  },
+  {
+    name: 'Ben Murison',
+    title: 'Head of Origination',
+    desc: 'Infrastructure and Energy Sector Investment Manager / credit underwriter, ex RBS and Barclays Capital Investment Banking',
+    image: ben
   },
   {
     name: 'Wee Liang',

@@ -8,19 +8,23 @@ const HIGHLIGHTS_SUBHEADING = `Creating access to the Real World`;
 
 const HIGHLIGHTS_ITEMS = [
   {
-    title: `Sustainable DeFi`,
+    title: `Yield Diversification`,
     iconURL: icon1
   },
   {
-    title: `Price Stability`,
+    title: `Access to Hard Asset Yields`,
     iconURL: icon2
   },
   {
-    title: `Real Yield Farming`,
+    title: `Supports Sustainable Projects`,
     iconURL: icon3
   },
   {
-    title: `Governance Driven`,
+    title: `Institutional Grade Investments`,
+    iconURL: icon4
+  },
+  {
+    title: `Made for Crypto Natives`,
     iconURL: icon4
   }
 ];

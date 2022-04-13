@@ -1,5 +1,8 @@
 import React, { useEffect, useRef } from 'react';
-import { HERO_SECTION_HEADING } from './HeroSection.constants';
+import {
+  HERO_SECTION_HEADING,
+  HERO_SECTION_SUBHEADING
+} from './HeroSection.constants';
 import HeroSectionStyles from './HeroSection.styles';
 import { SectionWrapper } from '../../UI/SectionWrapper';
 // import waveGridImg from '@/public/static/images/dexstar-hero.png';
@@ -7,6 +10,7 @@ import waveGridImgGreen from '@/public/static/images/dexstar-hero-green.png';
 import { Heading } from '@/components/UI/Heading';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
+import { Paragraph } from '@/components/UI/Paragraph';
 
 export const HomeHeroSection = () => {
   gsap.registerPlugin(ScrollTrigger);
@@ -50,6 +54,9 @@ export const HomeHeroSection = () => {
           <Heading as="h1" size="l">
             {HERO_SECTION_HEADING}
           </Heading>
+          <Paragraph as="p" size="l">
+            {HERO_SECTION_SUBHEADING}
+          </Paragraph>
         </HeroSectionStyles.Content>
         <HeroSectionStyles.Visual>
           {/* <HeroSectionStyles.VisualImg layout="fill" src={heroVisual} /> */}

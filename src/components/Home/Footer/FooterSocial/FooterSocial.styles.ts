@@ -18,23 +18,36 @@ const LinkList = styled.div`
   display: flex;
   flex-direction: column;
   a {
-    color: var(--primary1);
-    font-size: 18px;
-    font-weight: 500;
-    align-self: flex-start;
-    @media (min-width: 700px) {
-      font-size: 22px;
-    }
-    &:not(:last-child) {
-      margin-bottom: 24px;
-    }
-    &:hover {
-      color: var(--primary5);
-    }
+  }
+`;
+
+const LinkWrap = styled.a`
+  display: flex;
+  align-self: flex-start;
+  color: var(--primary1);
+  font-size: 18px;
+  font-weight: 500;
+  align-self: flex-start;
+
+  align-items: center;
+  img {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+  }
+  @media (min-width: 700px) {
+    font-size: 22px;
+  }
+  &:not(:last-child) {
+    margin-bottom: 24px;
+  }
+  &:hover {
+    color: var(--primary5);
   }
 `;
 
 export const FooterSocialStyles = {
   LinkList,
-  Wrapper
+  Wrapper,
+  LinkWrap
 };

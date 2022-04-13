@@ -1,12 +1,12 @@
 import React from 'react';
-import { ButtonPrimary } from '../../UI/ButtonPrimary';
 import { SectionWrapper } from '../../UI/SectionWrapper';
 import VissionConstants from './Vission.constants';
 import { Heading } from '../../UI/Heading';
 import { Paragraph } from '../../UI/Paragraph';
 import { VissionStyles } from './Vission.styles';
 import Image from 'next/image';
-import VissionImg from '@/assets/images/vission-image.png';
+// import VissionImg from '@/assets/images/vission-image.png';
+import VissionImg from '@/public/static/images/vission-cover.png';
 
 export const Vission = () => {
   return (
@@ -20,24 +20,11 @@ export const Vission = () => {
           <Paragraph size="xl" as="p">
             {VissionConstants.VISSION_SUBHEADING}
           </Paragraph>
-          <ButtonPrimary href="/static/dex.pdf" target="_blank">
-            {VissionConstants.BUTTON_TEXT}
-          </ButtonPrimary>
         </VissionStyles.VissionCTA>
 
         <div>
           <Paragraph size="m" as="p">
             {VissionConstants.TEXT_1}
-          </Paragraph>
-          <br />
-          <Paragraph size="m" as="p">
-            {VissionConstants.TEXT_2}
-          </Paragraph>
-          <br />
-          <br />
-          <br />
-          <Paragraph size="m" as="p">
-            {VissionConstants.TEXT_3}
           </Paragraph>
         </div>
       </VissionStyles.WrapperTop>

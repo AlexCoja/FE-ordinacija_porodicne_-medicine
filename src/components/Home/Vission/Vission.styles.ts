@@ -15,7 +15,7 @@ const WrapperTop = styled.div`
 `;
 
 const VissionCTA = styled.div`
-  padding-right: 48px;
+  padding-right: 96px;
   *:first-child {
     margin-bottom: 8px;
   }

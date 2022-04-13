@@ -16,7 +16,9 @@ const Wrapper = styled.div`
 
 const Content = styled.div`
   display: flex;
-  align-items: flex-end;
+  justify-content: flex-end;
+  flex-direction: column;
+  gap: 16px;
   padding-bottom: 96px;
   padding-right: 56px;
   @media (orientation: portrait) {

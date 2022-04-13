@@ -23,7 +23,7 @@ const HeadingWrapper = styled.div`
 
 const Items = styled.div`
   display: grid;
-  grid-template: auto / 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
   @media (orientation: portrait) {
     display: flex;
