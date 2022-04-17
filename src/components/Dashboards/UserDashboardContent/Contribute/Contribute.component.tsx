@@ -75,10 +75,12 @@ export const Contribute = () => {
     if (!showContributeDropdown) {
       if (
         e.target.value === 'Fiat' ||
-        e.target.value === 'BTC' ||
+        e.target.value === 'Bitcoin' ||
         e.target.value === 'Other'
       ) {
-        getPaymentInstruction(e.target.value);
+        getPaymentInstruction(
+          e.target.value === 'Bitcoin' ? 'BTC' : e.target.value
+        );
         setShowContributeDropdown(true);
       } else {
         setContributeKey(contributionAddress);
