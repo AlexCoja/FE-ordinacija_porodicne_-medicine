@@ -33,7 +33,8 @@ import {
   Select,
   MenuItem,
   Typography,
-  CardHeader
+  CardHeader,
+  Tooltip
 } from '@mui/material';
 
 export const UserTransactionsTable = () => {
@@ -51,8 +52,8 @@ export const UserTransactionsTable = () => {
 
   const getStatusLabel = (userTableStatus: UserTableStatus): JSX.Element => {
     const map = {
-      failed: {
-        text: 'Failed',
+      canceled: {
+        text: 'Cancelled',
         color: 'error'
       },
       success: {
@@ -217,15 +218,19 @@ export const UserTransactionsTable = () => {
                     </Typography>
                   </TableCell>
                   <TableCell align="center">
-                    <Typography
-                      variant="body1"
-                      fontWeight="normal"
-                      color="text.primary"
-                      gutterBottom
-                      noWrap
-                    >
-                      {tableData.txHash}
-                    </Typography>
+                    <Tooltip title={tableData.txHash} arrow>
+                      <Typography
+                        variant="body1"
+                        fontWeight="normal"
+                        color="text.primary"
+                        gutterBottom
+                        noWrap
+                      >
+                        {tableData.txHash.length > 30
+                          ? tableData.txHash.substring(0, 30) + ' ...'
+                          : tableData.txHash}
+                      </Typography>
+                    </Tooltip>
                   </TableCell>
                   <TableCell align="center">
                     <Typography
@@ -244,7 +249,7 @@ export const UserTransactionsTable = () => {
                         ? 'success'
                         : tableData.state === 'Pending'
                         ? 'pending'
-                        : 'failed'
+                        : 'canceled'
                     )}
                   </TableCell>
                 </TableRow>

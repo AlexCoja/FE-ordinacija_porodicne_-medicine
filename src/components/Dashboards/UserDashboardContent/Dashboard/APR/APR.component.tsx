@@ -47,7 +47,7 @@ export const APR = () => {
         <Grid
           sx={{ px: 4 }}
           container
-          direction="row"
+          direction="column"
           justifyContent="left"
           alignItems="stretch"
           spacing={3}

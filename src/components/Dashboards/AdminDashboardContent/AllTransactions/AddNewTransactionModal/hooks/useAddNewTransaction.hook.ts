@@ -15,13 +15,25 @@ export const useAddNewTransaction = () => {
   const jwtToken = localStorage.getItem('accessToken');
 
   const addNewTransaction = useCallback(
-    async (user: number, amount: number, currency: number) => {
+    async (
+      user: number,
+      currency: number,
+      amount: number,
+      usdAmount: number,
+      dxtaAmount: number,
+      address: string,
+      txHash: string
+    ) => {
       setLoading(true);
 
       const data: AddTransactionTypes = {
-        user: user,
+        userId: user,
+        currencyId: currency,
         amount: amount,
-        currency: currency
+        usdAmount: usdAmount,
+        dxtaAmount: dxtaAmount,
+        address: address,
+        txHash: txHash
       };
 
       try {
