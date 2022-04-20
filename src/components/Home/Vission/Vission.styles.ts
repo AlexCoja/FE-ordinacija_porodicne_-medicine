@@ -32,12 +32,12 @@ const VissionCTA = styled.div`
 `;
 
 const VissionVisual = styled.div`
-  height: 25vw;
   background-color: var(--primary9);
   position: relative;
-  max-height: 348px;
-  @media (orientation: portrait) {
-    height: 35vw;
+
+  img {
+    width: 100%;
+    display: block;
   }
 `;
 
