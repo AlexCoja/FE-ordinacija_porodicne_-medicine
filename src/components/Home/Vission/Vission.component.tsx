@@ -5,8 +5,7 @@ import { Heading } from '../../UI/Heading';
 import { Paragraph } from '../../UI/Paragraph';
 import { VissionStyles } from './Vission.styles';
 import Image from 'next/image';
-// import VissionImg from '@/assets/images/vission-image.png';
-import VissionImg from '@/public/static/images/vission-cover.png';
+import VissionImg from '@/public/static/images/vission.jpg';
 
 export const Vission = () => {
   return (
@@ -29,7 +28,7 @@ export const Vission = () => {
         </div>
       </VissionStyles.WrapperTop>
       <VissionStyles.VissionVisual>
-        <Image layout="fill" src={VissionImg} />
+        <Image layout="fill" priority src={VissionImg} />
       </VissionStyles.VissionVisual>
     </SectionWrapper>
   );

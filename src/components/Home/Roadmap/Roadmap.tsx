@@ -27,11 +27,6 @@ export const Roadmap = () => {
               >
                 {item.title}
               </Heading>
-              {item.paragraph && (
-                <Paragraph as="p" size="xl">
-                  {item.paragraph}
-                </Paragraph>
-              )}
               {item.list && (
                 <ul>
                   {item.list.map((itemList) => (

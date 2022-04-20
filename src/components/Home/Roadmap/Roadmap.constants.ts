@@ -49,7 +49,7 @@ const ROADMAP_ITEMS = [
     ]
   },
   {
-    id: '5',
+    id: '6',
     title: 'Q4 2022',
     list: [
       'Increase DXTA yield farming opportunities via partnerships',
