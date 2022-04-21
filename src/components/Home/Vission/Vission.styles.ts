@@ -45,7 +45,7 @@ const VissionVisual = styled.div`
 const VissionGradient = styled.div`
   position: absolute;
   left: 0;
-  top: 0;
+  top: -10%;
   background: rgb(228, 4, 4);
   background: linear-gradient(
     90deg,
@@ -63,7 +63,7 @@ const VissionGradient = styled.div`
     rgba(3, 137, 250, 1) 100%
   );
   width: 100%;
-  height: 70%;
+  height: 120%;
   opacity: 0.24;
   -webkit-mask-image: linear-gradient(
     rgba(0, 0, 0, 0) 0%,
@@ -71,9 +71,13 @@ const VissionGradient = styled.div`
     black 0%,
     rgba(0, 0, 0, 0) 100%
   );
-  @media (orientation: portrait) {
-    height: 60%;
-  }
+  -webkit-mask-image: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 1) 30%,
+    rgba(0, 0, 0, 1) 70%,
+    rgba(0, 0, 0, 0) 100%
+  );
 `;
 
 export const VissionStyles = {

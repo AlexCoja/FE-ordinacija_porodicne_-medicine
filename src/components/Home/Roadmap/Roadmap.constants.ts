@@ -16,14 +16,14 @@ const ROADMAP_ITEMS = [
     list: [
       'Starting DD on 1st digital mining operation',
       'Acquisition of the first Digital Miners',
-      'Create 1st physical sealed immersion cooled mining operation in U.A.E.'
+      'Creation of 1st physical, sealed immersion cooled mining operation in U.A.E.'
     ]
   },
   {
     id: '3',
     title: 'Q1 2022',
     list: [
-      'Launch pre-sale',
+      'Launch of Private Sale',
       'Architecture & Completion of Beta platform',
       'Legal counsel appointment to advisory board'
     ]
@@ -54,7 +54,7 @@ const ROADMAP_ITEMS = [
     list: [
       'Increase DXTA yield farming opportunities via partnerships',
       'Increasing scale of RWA projects',
-      'DD on further RWA projects including adding  decentralised underwriters'
+      'DD on further RWA projects including adding decentralised underwriters'
     ]
   }
 ];

@@ -68,10 +68,10 @@ const ContentItem = styled.div`
   }
 
   ul {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 500;
     @media (orientation: portrait) {
-      font-size: 18px;
+      font-size: 17px;
     }
   }
 `;

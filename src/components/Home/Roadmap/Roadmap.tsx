@@ -21,7 +21,7 @@ export const Roadmap = () => {
             <RoadmapStyles.ContentItem key={item.id}>
               <Heading
                 as="h6"
-                size="m"
+                size="s"
                 className="roadmap__content-item-heading"
               >
                 {item.title}
