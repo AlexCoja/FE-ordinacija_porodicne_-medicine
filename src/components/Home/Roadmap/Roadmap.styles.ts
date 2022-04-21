@@ -3,6 +3,7 @@ import styled from 'styled-components';
 const Wrapper = styled.div`
   display: grid;
   grid-template: auto / 1fr 1fr;
+
   @media (orientation: portrait) {
     display: flex;
     flex-direction: column;
