@@ -1,28 +1,29 @@
-export const visitors = {
-  current: [50, 10, 20, 32, 33, 15, 2, 60, 10, 12, 23, 0],
-  previous: [45, 5, 10, 15, 16, 7, 0, 30, 5, 6, 11, 2]
-};
+import { UserReportsTypes } from './UserReports.types';
 
-export const data = {
-  allUsers: 30,
-  kycApprovedUsers: 10
-};
+export const DOWNLOAD_CSV_BUTTON = 'Download .csv';
+export const USER_REPORT_TITLE = 'Users Report';
+export const APPLY_BUTTON = 'Apply Change';
+export const ALL_USERS_LABEL = 'All Users';
+export const KYC_APPROVED_USERS_LABEL = 'KYC Approved Users';
 
-export const generic = {
-  month: {
+export const CHART_WEEK = {
+  days: {
     labels: [
-      'Jan',
-      'Feb',
-      'Mar',
-      'Apr',
-      'May',
-      'Jun',
-      'Jul',
-      'Aug',
-      'Sep',
-      'Oct',
-      'Nov',
-      'Dec'
+      'Monday',
+      'Tuesday',
+      'Wednesday',
+      'Thursday',
+      'Friday',
+      'Saturday',
+      'Sunday'
     ]
   }
+};
+
+export const USER_REPORTS_TYPES_EMPTY_STATE: UserReportsTypes = {
+  contentType: '',
+  data: '',
+  usersCount: 0,
+  kycConfirmedUserCount: 0,
+  statisticsForPeriod: [{ date: '', dayInWeek: '', numberOfCreatedUsers: 0 }]
 };
