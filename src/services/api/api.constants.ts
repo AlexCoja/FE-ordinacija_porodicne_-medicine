@@ -35,4 +35,4 @@ export const API_URL = {
   getTransactionReport: 'api/Report/TransactionStatistics'
 };
 
-export const BASE_URL = 'https://api.dev.dexstar.xyz/';
+export const BASE_URL = 'https://api.dexstar.io/';
