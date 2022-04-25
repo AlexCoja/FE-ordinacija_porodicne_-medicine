@@ -1,7 +1,7 @@
 export const FOOTER_EXTRAS_LINKLIST = [
   {
     name: 'Whitepaper',
-    path: '/static/dex.pdf',
+    path: '/static/Dexstar-Whitepaper.pdf',
     newTab: true
   },
 

@@ -2,7 +2,7 @@ import twitter from '@/public/static/images/social-icons/twitter.svg';
 import ig from '@/public/static/images/social-icons/ig.svg';
 import telegram from '@/public/static/images/social-icons/telegram.svg';
 import fb from '@/public/static/images/social-icons/fb.svg';
-import pinterest from '@/public/static/images/social-icons/pinterest.svg';
+import discord from '@/public/static/images/social-icons/discord.svg';
 
 export const FOOTER_SOCIAL_LINKLIST = [
   {
@@ -28,9 +28,9 @@ export const FOOTER_SOCIAL_LINKLIST = [
     icon: ig
   },
   {
-    name: 'Pinterest',
-    path: 'https://www.pinterest.com/DexStarDeFi/',
-    icon: pinterest
+    name: 'Discord',
+    path: 'https://discord.gg/G3pHUqJQ',
+    icon: discord
   }
 ];
 
