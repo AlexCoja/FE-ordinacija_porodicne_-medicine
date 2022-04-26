@@ -9,6 +9,9 @@ import dejanPeulic from '@/public/static/images/teammembers/dejan-peulic.png';
 import dejanRadic from '@/public/static/images/teammembers/dejan-radic.png';
 import dusan from '@/public/static/images/teammembers/dusan.png';
 import wee from '@/public/static/images/teammembers/wee.png';
+import charls from '@/public/static/images/teammembers/charls.png';
+import ross from '@/public/static/images/teammembers/ross.png';
+import alex from '@/public/static/images/teammembers/alex.png';
 
 export const TEAM_MEMBERS = [
   {
@@ -36,16 +39,28 @@ export const TEAM_MEMBERS = [
     image: ben
   },
   {
+    name: 'Dejan Radic',
+    title: 'CTO',
+    desc: 'Experienced CTO with over 10 years experience in Software engineering and 5 years in blockchain solutions. Implementation of multiple end to end solution in blockchain environment.',
+    image: dejanRadic
+  },
+  {
     name: 'Wee Liang',
     title: 'Executive Director-Asia',
     desc: 'Ex investment director at Chinese Multi-National; Fortune 500 energy firm, Chinese state-owned enterprise CIMC.',
     image: wee
   },
   {
+    name: 'Aleksandar Gajic',
+    title: 'CDO',
+    desc: 'Senior Project Developer and Manager with a decade of experience within tech and blockchain companies. Launched multiple successful Blockchain projects.',
+    image: aleksandarGajic
+  },
+  {
     name: 'Charles Murray',
     title: 'CMO',
     desc: 'Ex-Head of Marketing and former Director of 888 Holdings PLC (iGaming operator with $1bn market cap). Currently COO of Xnumia (regulated digital asset fund) & advising multiple FinTech and Blockchain companies.',
-    image: ''
+    image: charls
   },
   {
     name: 'Branko Buhavac',
@@ -57,7 +72,7 @@ export const TEAM_MEMBERS = [
     name: 'Alex Ellwood',
     title: 'Financial Controller',
     desc: 'Consultant and Wealth Manager for multiple family offices. Multiple roles around trading, risk and operations management, accounting and regulated business frameworks for over 25 years.',
-    image: ''
+    image: alex
   },
   {
     name: 'Anna Hansson',
@@ -69,20 +84,9 @@ export const TEAM_MEMBERS = [
     name: 'Ross McGregor',
     title: 'Digital Mining Engineer',
     desc: '23 years running his own IT hardware and support business. In the last two years, developed a business building Mining Rigs for personal and commercial use.',
-    image: ''
+    image: ross
   },
-  {
-    name: 'Aleksandar Gajic',
-    title: 'CDO',
-    desc: 'Senior Project Developer and Manager with a decade of experience within tech and blockchain companies. Launched multiple successful Blockchain projects.',
-    image: aleksandarGajic
-  },
-  {
-    name: 'Dejan Radic',
-    title: 'CTO',
-    desc: 'Experienced CTO with over 10 years experience in Software engineering and 5 years in blockchain solutions. Implementation of multiple end to end solution in blockchain environment.',
-    image: dejanRadic
-  },
+
   {
     name: 'Dusan Djukic',
     title: 'Lead Blockchain Engineer',
