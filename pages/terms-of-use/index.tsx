@@ -2,16 +2,18 @@ import React from 'react';
 import { Header } from '@/components/Home/Header';
 import { Footer } from '@/components/Home/Footer';
 import { PageWrapper } from '@/components/UI/PageWrapper';
-import { Paragraph } from '@/components/UI/Paragraph';
-import { Heading } from '@/components/UI/Heading';
-import { SectionWrapper } from '@/components/UI/SectionWrapper';
-import { TERMS_ITEMS } from './Terms.constants';
+import TermsWrapper from '@/components/Subpages/TermsAndConditions/Terms.component';
+// import { Paragraph } from '@/components/UI/Paragraph';
+// import { Heading } from '@/components/UI/Heading';
+// import { SectionWrapper } from '@/components/UI/SectionWrapper';
+// import { TERMS_ITEMS } from './Terms.constants';
 
 function PrivacyPolicy() {
   return (
     <PageWrapper>
       <Header></Header>
-      <SectionWrapper classNames="vgap-all">
+      <TermsWrapper />
+      {/* <SectionWrapper classNames="vgap-all">
         {TERMS_ITEMS.map((item) => (
           <div key={item.title}>
             <Heading as="h1" size="s">
@@ -31,7 +33,7 @@ function PrivacyPolicy() {
             )}
           </div>
         ))}
-      </SectionWrapper>
+      </SectionWrapper> */}
 
       <Footer></Footer>
     </PageWrapper>
