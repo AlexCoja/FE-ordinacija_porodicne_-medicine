@@ -5,12 +5,25 @@ import { PageWrapper } from '@/components/UI/PageWrapper';
 import { Paragraph } from '@/components/UI/Paragraph';
 import { Heading } from '@/components/UI/Heading';
 import { SectionWrapper } from '@/components/UI/SectionWrapper';
+import { TERMS_ITEMS } from './Terms.constants';
 
 function PrivacyPolicy() {
   return (
     <PageWrapper>
       <Header></Header>
-
+      <SectionWrapper>
+        {TERMS_ITEMS.map((item) => (
+          <div>
+            <Heading as="h1" size="s">
+              {item.title}
+            </Heading>
+            <Paragraph as="p" size="m">
+              {item.desc}
+            </Paragraph>
+            <ul></ul>
+          </div>
+        ))}
+      </SectionWrapper>
       <SectionWrapper classNames="vgap-all">
         <Heading as="h1" size="xl">
           Terms of use
@@ -281,6 +294,7 @@ function PrivacyPolicy() {
           Disclaimers at the end of the White Paper.
         </Paragraph>
       </SectionWrapper>
+
       <Footer></Footer>
     </PageWrapper>
   );
