@@ -5,8 +5,7 @@ const ROADMAP_ITEMS = [
     title: 'H1 2021',
     list: [
       'Concept inception and legal entity incorporation',
-      'Discussions with potential team members to onboard',
-      'Partnerships with advisers and fine tuning of DexStar Vision'
+      'Discussions with potential team members to onboard'
     ]
   },
 
