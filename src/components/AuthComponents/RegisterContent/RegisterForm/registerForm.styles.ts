@@ -5,6 +5,7 @@ const LinearGradient =
 
 const EmailInput = styled(TextField)();
 const PasswordInput = styled(TextField)();
+const PasswordConfirm = styled(TextField)();
 const TermsAndConditionWrapper = styled(Typography)();
 const TermsAndConditionLink = styled(Link)(
   () => `
@@ -16,6 +17,7 @@ const SubmitButton = styled(Button)();
 const RegisterFormStyles = {
   EmailInput,
   PasswordInput,
+  PasswordConfirm,
   TermsAndConditionLink,
   TermsAndConditionWrapper,
   SubmitButton
