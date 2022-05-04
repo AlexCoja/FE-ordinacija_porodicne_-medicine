@@ -4,7 +4,7 @@ const Header = styled.div`
   text-align: center;
   max-width: 800px;
   margin: 0 auto;
-  margin-bottom: 144px;
+  margin-bottom: 24px;
   @media (orientation: portrait) {
     margin-bottom: 72px;
   }

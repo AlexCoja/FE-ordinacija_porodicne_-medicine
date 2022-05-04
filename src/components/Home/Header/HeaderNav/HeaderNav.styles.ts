@@ -14,9 +14,24 @@ const Ul = styled.ul`
     margin-right: 20px;
   }
   a {
+    --width: 0%;
     color: var(--primary1);
     font-size: 17px;
     font-weight: 600;
+    position: relative;
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: var(--width);
+      height: 2px;
+      background: var(--gradientRedToPurpleLTR);
+      transition: width ease-out 0.25s;
+    }
+    &:hover {
+      --width: 100%;
+    }
     &.active {
       color: var(--primary5);
     }

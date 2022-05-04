@@ -1,7 +1,8 @@
 import { FC } from 'react';
 import { Bar } from 'react-chartjs-2';
-import { useTheme, alpha } from '@mui/material';
+import { useTheme } from '@mui/material';
 import { UserReportsChartProps } from './UserReportsChart.types';
+import { useMediaQuery } from 'react-responsive';
 
 export const UserReportsChart: FC<UserReportsChartProps> = ({
   data: dataProp,
@@ -9,24 +10,16 @@ export const UserReportsChart: FC<UserReportsChartProps> = ({
   ...rest
 }) => {
   const theme = useTheme();
+  const isLargeScreen = useMediaQuery({ query: '(min-width: 600px)' });
 
   const data = {
     datasets: [
       {
-        label: 'Previous Period',
-        backgroundColor: alpha(theme.colors.primary.main, 0.4),
-        data: dataProp.previous,
-        barThickness: 14,
-        maxBarThickness: 14,
-        borderWidth: 2,
-        borderColor: 'transparent'
-      },
-      {
-        label: 'Current Period',
+        label: 'Number of Users',
         backgroundColor: theme.colors.primary.main,
-        data: dataProp.current,
-        barThickness: 14,
-        maxBarThickness: 14,
+        data: dataProp,
+        barThickness: 84,
+        maxBarThickness: isLargeScreen ? 84 : 24,
         borderWidth: 2,
         borderColor: 'transparent'
       }
@@ -37,7 +30,7 @@ export const UserReportsChart: FC<UserReportsChartProps> = ({
   const options = {
     responsive: true,
     maintainAspectRatio: false,
-    cornerRadius: 22,
+    cornerRadius: 4,
     legend: {
       display: false
     },

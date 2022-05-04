@@ -630,4 +630,52 @@ export class APIService {
     );
     return await response.json();
   };
+
+  public static getUserReport = async (
+    jwtToken: string,
+    startDate: string,
+    endDate: string
+  ) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL +
+        API_URL.getUserReport +
+        `?StartDate=${startDate}&EndDate=${endDate}`,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static getTransactionReport = async (
+    jwtToken: string,
+    startDate: string,
+    endDate: string
+  ) => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        Authorization: `Bearer ${jwtToken}`,
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL +
+        API_URL.getTransactionReport +
+        `?StartDate=${startDate}&EndDate=${endDate}`,
+      requestOptions
+    );
+    return await response.json();
+  };
 }

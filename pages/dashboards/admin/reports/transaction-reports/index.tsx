@@ -4,10 +4,10 @@ import router from 'next/router';
 import { useEffect } from 'react';
 
 // Layouts //
-import  ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
+import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 import { DashbaordContentWrapper } from '@/components/Dashboards/common/DashboardContentWrapper';
-import { TransactionReport } from '@/components/Dashboards/AdminDashboardContent/ReportsContent/TransactionReports/TransactionReports.component';
+import { TransactionReports } from '@/components/Dashboards/AdminDashboardContent/ReportsContent/TransactionReports/TransactionReports.component';
 import Footer from '@/components/ThemeComponents/Footer';
 
 // Types //
@@ -31,7 +31,7 @@ function TransactionReportsPage() {
       </Head>
 
       <DashbaordContentWrapper>
-        <TransactionReport />
+        <TransactionReports />
       </DashbaordContentWrapper>
       <Footer />
     </>

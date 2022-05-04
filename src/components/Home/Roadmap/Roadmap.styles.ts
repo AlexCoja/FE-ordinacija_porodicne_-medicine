@@ -3,6 +3,7 @@ import styled from 'styled-components';
 const Wrapper = styled.div`
   display: grid;
   grid-template: auto / 1fr 1fr;
+
   @media (orientation: portrait) {
     display: flex;
     flex-direction: column;
@@ -67,10 +68,10 @@ const ContentItem = styled.div`
   }
 
   ul {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 500;
     @media (orientation: portrait) {
-      font-size: 18px;
+      font-size: 17px;
     }
   }
 `;

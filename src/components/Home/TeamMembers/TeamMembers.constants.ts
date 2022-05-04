@@ -4,30 +4,45 @@ import anna from '@/public/static/images/teammembers/anna.png';
 import branko from '@/public/static/images/teammembers/branko.png';
 import ignacio from '@/public/static/images/teammembers/ignacio.png';
 import badruz from '@/public/static/images/teammembers/badruz.png';
-
+import ben from '@/public/static/images/teammembers/ben.png';
 import dejanPeulic from '@/public/static/images/teammembers/dejan-peulic.png';
 import dejanRadic from '@/public/static/images/teammembers/dejan-radic.png';
 import dusan from '@/public/static/images/teammembers/dusan.png';
 import wee from '@/public/static/images/teammembers/wee.png';
-// import icon4 from '@/public/static/images/highlights-icons/icon-4.svg';
+import charls from '@/public/static/images/teammembers/charls.png';
+import ross from '@/public/static/images/teammembers/ross.png';
+import alex from '@/public/static/images/teammembers/alex.png';
+
 export const TEAM_MEMBERS = [
   {
     name: 'Marko Balac',
-    title: 'CEO',
-    desc: 'Avid Crypto enthusiast with extensive experience in Commodities, Investment Banking, IT startups. Held positions in publicly listed companies and government entities.',
+    title: 'Founder and CEO',
+    desc: 'Ex-Glencore, Nasdaq, UHNW Family Office, IT startups. ',
     image: markoBalac
   },
   {
     name: 'Ignacio Quintana',
     title: 'CIO',
-    desc: 'Principal of Global Infrastructure Partners ($75Bn AUM Fund) with Board endorsement to help develop the DexStar project. Bringing notable institutional affirmation to the project.',
+    desc: 'Principal at Global Infrastructure Partners ($75Bn AUM Fund)',
     image: ignacio
   },
   {
     name: 'Badruz Jaman',
     title: 'COO',
-    desc: 'Senior Arbitrage trader at Sequoia Capital LLP, and ex-CISO development team for major credit card company. Crypto advisor of multiple platforms, including market making, OTC & funds.',
+    desc: 'Ex-Sequoia Capital LLP, CISO roles - Visa, Regulated Crypto Fund.',
     image: badruz
+  },
+  {
+    name: 'Ben Murison',
+    title: 'Head of Origination',
+    desc: 'Infrastructure and Energy Sector Investment Manager / credit underwriter, ex RBS and Barclays Capital Investment Banking',
+    image: ben
+  },
+  {
+    name: 'Dejan Radic',
+    title: 'CTO',
+    desc: 'Experienced CTO with over 10 years experience in Software engineering and 5 years in blockchain solutions. Implementation of multiple end to end solution in blockchain environment.',
+    image: dejanRadic
   },
   {
     name: 'Wee Liang',
@@ -36,10 +51,16 @@ export const TEAM_MEMBERS = [
     image: wee
   },
   {
+    name: 'Aleksandar Gajic',
+    title: 'CDO',
+    desc: 'Senior Project Developer and Manager with a decade of experience within tech and blockchain companies. Launched multiple successful Blockchain projects.',
+    image: aleksandarGajic
+  },
+  {
     name: 'Charles Murray',
     title: 'CMO',
     desc: 'Ex-Head of Marketing and former Director of 888 Holdings PLC (iGaming operator with $1bn market cap). Currently COO of Xnumia (regulated digital asset fund) & advising multiple FinTech and Blockchain companies.',
-    image: ''
+    image: charls
   },
   {
     name: 'Branko Buhavac',
@@ -51,7 +72,7 @@ export const TEAM_MEMBERS = [
     name: 'Alex Ellwood',
     title: 'Financial Controller',
     desc: 'Consultant and Wealth Manager for multiple family offices. Multiple roles around trading, risk and operations management, accounting and regulated business frameworks for over 25 years.',
-    image: ''
+    image: alex
   },
   {
     name: 'Anna Hansson',
@@ -63,20 +84,9 @@ export const TEAM_MEMBERS = [
     name: 'Ross McGregor',
     title: 'Digital Mining Engineer',
     desc: '23 years running his own IT hardware and support business. In the last two years, developed a business building Mining Rigs for personal and commercial use.',
-    image: ''
+    image: ross
   },
-  {
-    name: 'Aleksandar Gajic',
-    title: 'CDO',
-    desc: 'Senior Project Developer and Manager with a decade of experience within tech and blockchain companies. Launched multiple successful Blockchain projects.',
-    image: aleksandarGajic
-  },
-  {
-    name: 'Dejan Radic',
-    title: 'CTO',
-    desc: 'Experienced CTO with over 10 years experience in Software engineering and 5 years in blockchain solutions. Implementation of multiple end to end solution in blockchain environment.',
-    image: dejanRadic
-  },
+
   {
     name: 'Dusan Djukic',
     title: 'Lead Blockchain Engineer',
