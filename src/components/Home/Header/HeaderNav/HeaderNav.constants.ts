@@ -11,7 +11,7 @@ export const HEADER_NAV_LINKS = [
 
   {
     name: 'Whitepaper',
-    path: '/static/dex.pdf',
+    path: '/static/Dexstar-Whitepaper.pdf',
     newTab: true
   }
 ];

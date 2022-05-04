@@ -2,12 +2,13 @@
 :root {
   --primary10: #000;
   --primary9: #1c1c1c;
+  --primary8: #373737;
   --primary5: #83848d;
   --primary1: #ecebe4;
   --gradientRedToTransparent: linear-gradient(
     180deg,
-    rgba(3, 137, 250, 1) 100%,
-    rgba(49, 239, 167, 0.12931109943977592) 100%
+    rgba(3, 137, 250, 0.5) 0%,
+    rgba(49, 239, 167, 0.1) 100%
   );
   --gradientRedToPurple: linear-gradient(
     140deg,

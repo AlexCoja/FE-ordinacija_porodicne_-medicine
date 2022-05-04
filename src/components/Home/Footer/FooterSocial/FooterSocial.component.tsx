@@ -1,5 +1,4 @@
 import React from 'react';
-import Link from 'next/link';
 import { Heading } from '@/components/UI/Heading';
 import { FooterSocialStyles } from './FooterSocial.styles';
 import {
@@ -15,9 +14,14 @@ export const FooterSocial = () => {
       </Heading>
       <FooterSocialStyles.LinkList>
         {FOOTER_SOCIAL_LINKLIST.map((link) => (
-          <Link key={link.name} href={link.path}>
-            <a target="_blank"> {link.name}</a>
-          </Link>
+          <FooterSocialStyles.LinkWrap
+            key={link.name}
+            href={link.path}
+            target="_blank"
+          >
+            <img src={link.icon}></img>
+            <span>{link.name}</span>
+          </FooterSocialStyles.LinkWrap>
         ))}
       </FooterSocialStyles.LinkList>
     </FooterSocialStyles.Wrapper>

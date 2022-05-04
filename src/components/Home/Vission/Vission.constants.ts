@@ -1,8 +1,8 @@
 const BUTTON_TEXT = 'Get whitepaper';
-const VISSION_HEADING = 'Grand Vision';
-const VISSION_SUBHEADING = 'Tokenized Access to Real World Asset';
-const TEXT_1 = `To create an Ecosystems that allows for the rapid tokenized access of
-ANY REAL ASSET.`;
+const VISSION_HEADING = 'Vision';
+const VISSION_SUBHEADING =
+  'Access to institutional grade ESG investments to anybody in the world.';
+const TEXT_1 = `To establish the DeFi platform bringing real-world sustainable investments to crypto. We offer unprecedented access to institutional-grade, environmentally focussed investments, to anybody in the World. Invest to help grow proven businesses AND acquire a stake in the future of Sustainable DeFi.`;
 const TEXT_2 = `
 We intend to create Access tokens that ANYONE can invest.
 `;

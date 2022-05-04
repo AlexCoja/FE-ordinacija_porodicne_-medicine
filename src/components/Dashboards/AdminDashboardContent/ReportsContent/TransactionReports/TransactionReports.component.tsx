@@ -1,11 +1,31 @@
+import { Fragment, useEffect, useState } from 'react';
+
+/* Hooks */
+import { useTransactionsReport } from './hook';
+
+/* Types */
+import { TransactionReportsTypes } from './TransactionReport.types';
+
 /* Utility */
 import MoreVertTwoToneIcon from '@mui/icons-material/Download';
 import Gauge from '@/components/ThemeComponents/Gauge';
+import { DateRange, DateRangePicker, LocalizationProvider } from '@mui/lab';
+import AdapterDateFns from '@mui/lab/AdapterDateFns';
+import { addWeeks, format, subDays } from 'date-fns';
 
 /* Constants */
-import { data, generic, transactions } from './TransactionReports.constants';
+import {
+  ALL_TRANSACTIONS_LABEL,
+  APPLY_BUTTON,
+  DOWNLOAD_CSV_BUTTON,
+  CHART_WEEK,
+  CANCELLED_TRANSACTIONS_LEBEL,
+  TRANSACTION_REPORTS_TYPES_EMPTY_STATE,
+  TRANSACTIONS_REPORT_TITLE
+} from './TransactionReports.constants';
 
 /* Styles  */
+import TransactionReportStyled from './TransactionReportsChart.styles';
 import {
   CardContent,
   Box,
@@ -16,15 +36,93 @@ import {
   Divider,
   IconButton,
   useTheme,
-  Tooltip
+  Tooltip,
+  TextField
 } from '@mui/material';
-import { TransactionReportsChartWrpper } from './TransactionReportsChart.styles';
 
-export const TransactionReport = () => {
+export const TransactionReports = () => {
   const theme = useTheme();
+  const [getTransactionReport, { data: transactionsReportData }] =
+    useTransactionsReport();
+
+  const currentDate = new Date();
+  const subCurrentDate = subDays(currentDate, 7);
+
+  const [dateRangeValue, setDateRangeValue] = useState<DateRange<Date>>([
+    subCurrentDate,
+    currentDate
+  ]);
+  const [transactionsData, setTransactionsData] =
+    useState<TransactionReportsTypes>(TRANSACTION_REPORTS_TYPES_EMPTY_STATE);
+  const [transactionStatistics, setTransactionStatistics] = useState([]);
+
+  const getWeeksAfter = (date: Date | null, amount: number) => {
+    return date ? addWeeks(date, amount) : undefined;
+  };
+
+  const onApplyClickHandler = () => {
+    const formatedStartDate = format(dateRangeValue[0], 'yyyy-MM-dd');
+    const formatedEndDate = format(dateRangeValue[1], 'yyyy-MM-dd');
+
+    getTransactionReport(formatedStartDate, formatedEndDate);
+  };
+
+  const onDownloadClickHanlder = () => {
+    //.js hack for instant .csv download from base64
+    const linkSource = `data:text/${transactionsData.contentType};base64,${transactionsData.data}`;
+    const downloadLink = document.createElement('a');
+    downloadLink.href = linkSource;
+    downloadLink.download = 'transactions_report';
+    downloadLink.click();
+  };
+
+  useEffect(() => {
+    const formatedStartDate = format(subCurrentDate, 'yyyy-MM-dd');
+    const formatedEndDate = format(currentDate, 'yyyy-MM-dd');
+
+    getTransactionReport(formatedStartDate, formatedEndDate);
+  }, []);
+
+  useEffect(() => {
+    if (transactionsReportData) {
+      setTransactionsData(transactionsReportData);
+    }
+  }, [transactionsReportData]);
+
+  useEffect(() => {
+    if (transactionsData) {
+      const data = [0, 0, 0, 0, 0, 0];
+
+      transactionsData.statisticsForPeriod.map((item) => {
+        if (item.dayInWeek === 'Monday') {
+          data.splice(0, 0, item.numberOfCreatedTransactions);
+        }
+        if (item.dayInWeek === 'Tuesday') {
+          data.splice(1, 0, item.numberOfCreatedTransactions);
+        }
+        if (item.dayInWeek === 'Wednesday') {
+          data.splice(2, 0, item.numberOfCreatedTransactions);
+        }
+        if (item.dayInWeek === 'Thursday') {
+          data.splice(3, 0, item.numberOfCreatedTransactions);
+        }
+        if (item.dayInWeek === 'Friday') {
+          data.splice(4, 0, item.numberOfCreatedTransactions);
+        }
+        if (item.dayInWeek === 'Saturday') {
+          data.splice(5, 0, item.numberOfCreatedTransactions);
+        }
+        if (item.dayInWeek === 'Sunday') {
+          data.splice(6, 0, item.numberOfCreatedTransactions);
+        }
+      });
+
+      setTransactionStatistics(data);
+    }
+  }, [transactionsData]);
 
   return (
-    <Card sx={{ mt: 8 }}>
+    <Card sx={{ mt: 3 }}>
       <CardHeader
         sx={{ p: 3 }}
         titleTypographyProps={{
@@ -37,14 +135,46 @@ export const TransactionReport = () => {
           }
         }}
         action={
-          <Tooltip title="Download .csv" arrow>
-            <IconButton size="small" color="secondary">
+          <Tooltip title={DOWNLOAD_CSV_BUTTON} arrow>
+            <IconButton
+              size="small"
+              color="secondary"
+              onClick={onDownloadClickHanlder}
+            >
               <MoreVertTwoToneIcon />
             </IconButton>
           </Tooltip>
         }
-        title={'Transactions Report'}
+        title={TRANSACTIONS_REPORT_TITLE}
       />
+
+      {/* Date range picker */}
+      <TransactionReportStyled.DateWrapper>
+        <LocalizationProvider dateAdapter={AdapterDateFns}>
+          <DateRangePicker
+            calendars={1}
+            value={dateRangeValue}
+            maxDate={getWeeksAfter(dateRangeValue[0], 1)}
+            onChange={(newValue) => {
+              setDateRangeValue(newValue);
+            }}
+            renderInput={(startProps, endProps) => (
+              <Fragment>
+                <TextField {...startProps} />
+                <Box sx={{ mx: 2 }}> to </Box>
+                <TextField {...endProps} />
+              </Fragment>
+            )}
+          />
+        </LocalizationProvider>
+        <TransactionReportStyled.ApplyDateButton
+          variant="outlined"
+          onClick={onApplyClickHandler}
+        >
+          {APPLY_BUTTON}
+        </TransactionReportStyled.ApplyDateButton>
+      </TransactionReportStyled.DateWrapper>
+
       <CardContent
         sx={{
           pt: 0
@@ -55,9 +185,9 @@ export const TransactionReport = () => {
             height: 415
           }}
         >
-          <TransactionReportsChartWrpper
-            data={transactions}
-            labels={generic.month.labels}
+          <TransactionReportStyled.ChartWrpper
+            data={transactionStatistics}
+            labels={CHART_WEEK.days.labels}
           />
         </Box>
         <Stack
@@ -81,15 +211,15 @@ export const TransactionReport = () => {
                 color: `${theme.colors.info.main}`
               }}
             >
-              {'All Transactions'}
+              {ALL_TRANSACTIONS_LABEL}
             </Typography>
             <Gauge
               circleRatio={1}
-              value={data.allTransactions}
+              value={transactionsData.transactionsCount}
               strokeWidth={8}
-              text={`${data.allTransactions}`}
+              text={`${transactionsData.transactionsCount}`}
               color="info"
-              size="large"
+              size="medium"
             />
           </Box>
           <Box>
@@ -100,18 +230,18 @@ export const TransactionReport = () => {
               textAlign="center"
               sx={{
                 pb: 2,
-                color: `${theme.colors.error.main}`
+                color: `${theme.colors.primary.main}`
               }}
             >
-              {'Cancelled Transactions'}
+              {CANCELLED_TRANSACTIONS_LEBEL}
             </Typography>
             <Gauge
               circleRatio={1}
-              value={data.cancelledTransactions}
+              value={transactionsData.usdAmountSum}
               strokeWidth={8}
-              text={`${data.cancelledTransactions}`}
-              color="error"
-              size="large"
+              text={`${transactionsData.usdAmountSum.toFixed()}`}
+              color="primary"
+              size="medium"
             />
           </Box>
         </Stack>

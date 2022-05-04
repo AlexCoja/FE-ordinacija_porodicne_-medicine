@@ -6,9 +6,12 @@ import { useFormik } from 'formik';
 // Constants //
 import {
   BUTTON_PLACEHOLDER,
+  CONFIRM_PASSWORD_PLACEHOLDER,
+  CONFIRM_PASSWORD_REQUIRED_MESSAGE,
   EMAIL_LABEL_PLACEHOLDER,
   EMAIL_REQUIRED_MESSAGE,
   EMAIL_VALIDATION_MESSAGE,
+  PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE,
   PASSWORD_LABEL_PLACEHOLDER,
   PASSWORD_MATCHES_REQUIREMENT_ERROR_MESSAGE,
   PASSWORD_REQUIRED_MESSAGE,
@@ -45,6 +48,7 @@ export const RegisterForm = (props) => {
     initialValues: {
       email: '',
       password: '',
+      passwordConfirm: '',
       terms: false,
       submit: null
     },
@@ -61,6 +65,12 @@ export const RegisterForm = (props) => {
           PASSWORD_MATCHES_REQUIREMENT_ERROR_MESSAGE
         )
         .required(PASSWORD_REQUIRED_MESSAGE),
+      passwordConfirm: Yup.string()
+        .oneOf(
+          [Yup.ref('password'), null],
+          PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE
+        )
+        .required(CONFIRM_PASSWORD_REQUIRED_MESSAGE),
       terms: Yup.boolean().oneOf([true], TERMS_AND_CONDITION_REQUIRED_MESSAGE)
     }),
     onSubmit: async (values, helpers): Promise<void> => {
@@ -142,6 +152,23 @@ export const RegisterForm = (props) => {
         value={formik.values.password}
         variant="outlined"
       />
+      <RegisterFormStyles.PasswordConfirm
+        error={Boolean(
+          formik.touched.passwordConfirm && formik.errors.passwordConfirm
+        )}
+        fullWidth
+        margin="normal"
+        helperText={
+          formik.touched.passwordConfirm && formik.errors.passwordConfirm
+        }
+        label={CONFIRM_PASSWORD_PLACEHOLDER}
+        name="passwordConfirm"
+        onBlur={formik.handleBlur}
+        onChange={formik.handleChange}
+        type="password"
+        value={formik.values.passwordConfirm}
+        variant="outlined"
+      />
       <FormControlLabel
         control={
           <Checkbox
@@ -172,7 +199,17 @@ export const RegisterForm = (props) => {
         startIcon={
           formik.isSubmitting ? <CircularProgress size="1rem" /> : null
         }
-        disabled={formik.isSubmitting}
+        disabled={
+          formik.errors.email
+            ? true
+            : false || formik.errors.password
+            ? true
+            : false || formik.errors.passwordConfirm
+            ? true
+            : false || formik.errors.terms
+            ? true
+            : false
+        }
         type="submit"
         fullWidth
         size="large"

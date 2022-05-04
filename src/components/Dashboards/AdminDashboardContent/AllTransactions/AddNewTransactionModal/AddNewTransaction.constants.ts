@@ -6,7 +6,7 @@ export const ADDRESS_PLACEHOLDER = 'Address';
 export const AMOUNT_PLACEHOLDER = 'Amount';
 export const USD_AMOUNT_PLACEHOLDER = 'USD Amount';
 export const DXTA_AMOUNT_PLACEHOLDER = 'DXTA Amount';
-export const TX_HASH_AMOUNT_PLACEHOLDER = 'TX Hash Amount';
+export const TX_HASH_AMOUNT_PLACEHOLDER = 'TX Hash';
 export const CHOOSE_USER_DROPDOWN_LABEL = 'Choose User';
 export const CHOOSE_CURRENCY_DROPDOWN_LABEL = 'Choose Currency';
 

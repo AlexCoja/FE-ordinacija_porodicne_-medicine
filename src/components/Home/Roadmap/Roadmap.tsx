@@ -1,6 +1,5 @@
 import React from 'react';
 import { Heading } from '../../UI/Heading';
-import { Paragraph } from '../../UI/Paragraph';
 import { SectionWrapper } from '../../UI/SectionWrapper';
 import { RoadmapStyles } from './Roadmap.styles';
 import { RoadmapConstants } from './Roadmap.constants';
@@ -22,16 +21,11 @@ export const Roadmap = () => {
             <RoadmapStyles.ContentItem key={item.id}>
               <Heading
                 as="h6"
-                size="m"
+                size="s"
                 className="roadmap__content-item-heading"
               >
                 {item.title}
               </Heading>
-              {item.paragraph && (
-                <Paragraph as="p" size="xl">
-                  {item.paragraph}
-                </Paragraph>
-              )}
               {item.list && (
                 <ul>
                   {item.list.map((itemList) => (
