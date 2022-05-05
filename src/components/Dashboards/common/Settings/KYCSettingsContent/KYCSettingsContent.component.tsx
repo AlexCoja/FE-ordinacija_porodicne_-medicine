@@ -153,7 +153,8 @@ export const KYCSettingsContent = () => {
                   }}
                 />
               </ListItem>
-            ) : sumSubToken && kycStatus === 'EmailConfirmed' ? (
+            ) : (sumSubToken && kycStatus === 'EmailConfirmed') ||
+              (sumSubToken && kycStatus === 'KycFailed') ? (
               /* Initial section with sumSub integration */
               <>
                 <ListItem
