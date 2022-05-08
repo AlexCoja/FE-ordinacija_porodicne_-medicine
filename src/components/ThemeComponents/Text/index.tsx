@@ -15,6 +15,7 @@ interface TextProps {
     | 'black';
   flex?: boolean;
   children?: ReactNode;
+  style?: {};
 }
 
 const TextWrapper = styled('span')(

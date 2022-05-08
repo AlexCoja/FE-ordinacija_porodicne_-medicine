@@ -1,28 +1,35 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import router from 'next/router';
 
 // Components //
 import Text from '@/components/ThemeComponents/Text';
 import SumsubWebSdk from '@sumsub/websdk-react';
+import { SnsError } from '@sumsub/websdk/types/types';
 
 // Hooks //
 import { useKycStateUpdate, useSumSub } from '../hooks';
 import { updateKYCState } from '@/slices/kycVerified.slice';
 import { useDispatch, useSelector } from '@/store';
 import { useSnackbar } from 'notistack';
-import { UserDashboardRoute } from '@/common/routes';
 
 // Constants //
 import {
+  BUSINESS_KYC_BUTTON,
   KYC_ACTIVATED_LABEL,
+  KYC_BUSINESS_FILE_LINK,
+  KYC_BUSINESS_TEXT1,
+  KYC_BUSINESS_TEXT2,
+  KYC_BUSINESS_TEXT3,
   KYC_PENDING_LABEL,
+  KYC_ROLE_DROPDOWN,
   KYC_SETTINGS_HEADER,
   KYC_VERIFY_LABEL
 } from '../Settings.constants';
+import { UserDashboardRoute } from '@/common/routes';
 
 // Assets //
 import VerifiedUserIcon from '@mui/icons-material/VerifiedUserTwoTone';
-import { SnsError } from '@sumsub/websdk/types/types';
+import DocumentIcon from '@mui/icons-material/FileOpen';
 
 // Styles //
 import SettingsContentStyles from '../SettingsContent.styles';
@@ -34,7 +41,12 @@ import {
   Divider,
   ListItemAvatar,
   Grid,
-  Slide
+  Slide,
+  FormControl,
+  InputLabel,
+  Select,
+  Button,
+  Box
 } from '@mui/material';
 
 export const KYCSettingsContent = () => {
@@ -46,6 +58,8 @@ export const KYCSettingsContent = () => {
 
   const currentUserRole = useSelector((state) => state.userInfo.role);
   const kycStatus = useSelector((state) => state.kycVerified.kycStatus);
+
+  const [selectedKYCRole, setSelectedKYCRole] = useState('');
 
   const onKYCMessageHandler = (type: string) => {
     if (type === 'idCheck.onApplicantSubmitted') {
@@ -75,6 +89,14 @@ export const KYCSettingsContent = () => {
     });
   };
 
+  const handleKYCRoleChange = (e) => {
+    setSelectedKYCRole(e.target.value);
+  };
+
+  const onBusinessFileClick = () => {
+    window.open(KYC_BUSINESS_FILE_LINK, '_blank', 'noopener,noreferrer');
+  };
+
   useEffect(() => {
     if (currentUserRole === 'User') {
       getSumSubAccessToken();
@@ -97,8 +119,86 @@ export const KYCSettingsContent = () => {
             <CardHeader title={KYC_SETTINGS_HEADER} />
             <Divider />
 
-            {/* KYC Confirmed section */}
-            {kycStatus === 'KycConfirmed' ? (
+            {kycStatus === 'EmailConfirmed' ? (
+              <ListItem
+                sx={{
+                  py: 2
+                }}
+              >
+                <FormControl fullWidth variant="outlined" sx={{ mt: 2 }}>
+                  <InputLabel htmlFor="choose_kyc_role">
+                    {KYC_ROLE_DROPDOWN}
+                  </InputLabel>
+                  <Select
+                    native
+                    label={KYC_ROLE_DROPDOWN}
+                    inputProps={{
+                      name: 'choose_kyc_role'
+                    }}
+                    onChange={handleKYCRoleChange}
+                  >
+                    <option value={''} key={'0'}>
+                      {''}
+                    </option>
+                    <option value={'User'} key={'1'}>
+                      {'User'}
+                    </option>
+                    <option value={'Business'} key={'2'}>
+                      {'Business'}
+                    </option>
+                  </Select>
+                </FormControl>
+              </ListItem>
+            ) : null}
+
+            {/* KYC Business Section */}
+            {kycStatus === 'EmailConfirmed' &&
+            selectedKYCRole === 'Business' ? (
+              <ListItem
+                sx={{
+                  py: 2,
+                  display: 'flex',
+                  flexDirection: 'column'
+                }}
+              >
+                <ListItemText
+                  primary={
+                    <Box>
+                      <Text color="black">
+                        {KYC_BUSINESS_TEXT1}
+                        <Text color="success" style={{ fontWeight: 600 }}>
+                          {KYC_BUSINESS_TEXT2}
+                        </Text>
+                      </Text>
+                      <Text color="black">{KYC_BUSINESS_TEXT3}</Text>
+                    </Box>
+                  }
+                  primaryTypographyProps={{
+                    variant: 'subtitle2',
+                    fontWeight: 'regular',
+                    color: 'textPrimary',
+                    gutterBottom: true,
+                    noWrap: false
+                  }}
+                />
+                <Button
+                  onClick={onBusinessFileClick}
+                  startIcon={<DocumentIcon />}
+                  color="success"
+                  size="medium"
+                  variant="outlined"
+                  sx={{
+                    px: 2,
+                    py: '12px',
+                    mt: 3,
+                    mb: 2
+                  }}
+                >
+                  {BUSINESS_KYC_BUTTON}
+                </Button>
+              </ListItem>
+            ) : kycStatus === 'KycConfirmed' ? (
+              /*  KYC Confirmed section */
               <ListItem
                 sx={{
                   py: 2
@@ -153,7 +253,9 @@ export const KYCSettingsContent = () => {
                   }}
                 />
               </ListItem>
-            ) : (sumSubToken && kycStatus === 'EmailConfirmed') ||
+            ) : (sumSubToken &&
+                kycStatus === 'EmailConfirmed' &&
+                selectedKYCRole === 'User') ||
               (sumSubToken && kycStatus === 'KycFailed') ? (
               /* Initial section with sumSub integration */
               <>
