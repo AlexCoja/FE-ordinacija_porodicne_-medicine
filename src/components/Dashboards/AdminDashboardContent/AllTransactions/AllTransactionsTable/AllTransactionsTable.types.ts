@@ -13,6 +13,7 @@ export type TransactionDataTypes = {
   state?: string;
   dateCreated?: string;
   id: number;
+  apr?: number;
 };
 
 export type EditTransactionDataTypes = {
@@ -23,6 +24,7 @@ export type EditTransactionDataTypes = {
     amount: number;
     usdAmount: number;
     dxtaAmount: number;
+    apr: number;
     id: number;
     dateCreated?: string;
     index?: number;

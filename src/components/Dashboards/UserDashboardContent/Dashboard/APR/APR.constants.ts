@@ -2,7 +2,7 @@ export const APR_HEADING = 'Latest contributions';
 export const APR_STATUS = 'You dont have any contributions yet.';
 export const APR_SEEALL_BTN = 'See Transaction History';
 export const APR_SUBHEADING =
-  'Here is an overview of the past contributions made by this account so far. The contributions are categorized according to the type of currency used.';
+  'Here is an overview of the past contributions made by this account so far.';
 
 export const EMPTY_APR_STATE = [
   {
