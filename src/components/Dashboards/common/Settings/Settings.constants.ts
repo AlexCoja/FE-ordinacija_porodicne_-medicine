@@ -9,7 +9,7 @@ export const KYC_PENDING_LABEL = 'Pending';
 export const KYC_SETTINGS_HEADER = 'KYC Settings';
 export const KYC_ROLE_DROPDOWN =
   'Please let us know how you wish to be presented in the system';
-export const BUSINESS_KYC_BUTTON = 'KYC Form';
+export const BUSINESS_KYC_BUTTON = 'Form';
 export const KYC_BUSINESS_FILE_LINK =
   'https://dexstar.io/assets/onboarding_form_CORPORATE_LEGAL_PERSONS.pdf';
 export const KYC_BUSINESS_TEXT1 =

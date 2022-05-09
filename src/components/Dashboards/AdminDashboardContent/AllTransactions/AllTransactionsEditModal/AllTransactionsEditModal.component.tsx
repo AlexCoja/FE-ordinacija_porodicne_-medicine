@@ -34,6 +34,7 @@ export const AllTransactionsEditModal = ({
   const [currentAmount, setCurrentAmount] = useState(passData.amount);
   const [currentUsdAmount, setCurrentUsdAmount] = useState(passData.usdAmount);
   const [currentDXTA, setCurrentDXTA] = useState(passData.dxtaAmount);
+  const [currentAPR, setCurrentAPR] = useState(passData.apr);
   const [currentDate, setCurrentDate] = useState(passData.dateCreated);
 
   const currentAmountHandler = (e: any) => {
@@ -48,6 +49,10 @@ export const AllTransactionsEditModal = ({
     setCurrentDXTA(e.target.value);
   };
 
+  const currentAPRHandler = (e: any) => {
+    setCurrentAPR(e.target.value);
+  };
+
   const currentDateHandler = (e: any) => {
     setCurrentDate(e.target.value);
   };
@@ -59,6 +64,7 @@ export const AllTransactionsEditModal = ({
     setCurrentAmount(0);
     setCurrentUsdAmount(0);
     setCurrentDXTA(0);
+    setCurrentAPR(0);
   };
 
   const SaveModalHandler = () => {
@@ -66,6 +72,7 @@ export const AllTransactionsEditModal = ({
       amount: currentAmount !== 0 ? currentAmount : passData.amount,
       usdAmount: currentUsdAmount !== 0 ? currentUsdAmount : passData.usdAmount,
       dxtaAmount: currentDXTA !== 0 ? currentDXTA : passData.dxtaAmount,
+      apr: currentAPR !== 0 ? currentAPR : passData.apr,
       dateCreated: currentDate !== '' ? currentDate : passData.dateCreated,
       id: passData.id
     };
@@ -75,6 +82,7 @@ export const AllTransactionsEditModal = ({
       currentAmount,
       currentUsdAmount,
       currentDXTA,
+      currentAPR,
       currentDate,
       passData.index
     );
@@ -83,6 +91,7 @@ export const AllTransactionsEditModal = ({
     setCurrentAmount(0);
     setCurrentUsdAmount(0);
     setCurrentDXTA(0);
+    setCurrentAPR(0);
 
     closeModal;
   };
@@ -112,6 +121,12 @@ export const AllTransactionsEditModal = ({
             label="DXTA Amount"
             initialValue={passData.dxtaAmount}
             handler={currentDXTAHandler}
+            type="number"
+          />
+          <InputField
+            label="APR"
+            initialValue={passData.apr}
+            handler={currentAPRHandler}
             type="number"
           />
           <InputField

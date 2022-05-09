@@ -10,6 +10,7 @@ export type TransactionDataTypes = {
   usdAmount: number;
   dxtaAmount: number;
   txHash: string;
+  apr: number;
   state: string;
   dateCreated: string;
 };

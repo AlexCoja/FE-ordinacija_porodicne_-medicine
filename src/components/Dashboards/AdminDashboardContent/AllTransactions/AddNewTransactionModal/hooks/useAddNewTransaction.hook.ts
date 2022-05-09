@@ -21,6 +21,7 @@ export const useAddNewTransaction = () => {
       amount: number,
       usdAmount: number,
       dxtaAmount: number,
+      apr: number,
       address: string,
       txHash: string
     ) => {
@@ -32,6 +33,7 @@ export const useAddNewTransaction = () => {
         amount: amount,
         usdAmount: usdAmount,
         dxtaAmount: dxtaAmount,
+        apr: apr,
         address: address,
         txHash: txHash
       };
