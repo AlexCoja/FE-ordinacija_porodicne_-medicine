@@ -31,7 +31,14 @@ export const Header = () => {
   }
 
   return (
-    <SectionWrapper style={{ borderBottom: '1px solid var(--primary9)' }}>
+    <SectionWrapper
+      style={{
+        borderBottom: '1px solid var(--primary9)',
+        position: 'sticky',
+        top: 0,
+        zIndex: 99999
+      }}
+    >
       <HeaderStyles.Wrapper>
         <HeaderStyles.Logo href="/">
           <img src={logoPrimary} />
