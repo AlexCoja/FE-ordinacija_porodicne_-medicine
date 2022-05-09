@@ -5,19 +5,34 @@ const Wrapper = styled.div`
   max-width: 300px;
   height: auto;
   padding: 32px 24px;
-  border: 2px solid white;
+
   border-radius: 12px;
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 6px;
   margin-top: 24px;
+  background: var(--gradientRedToPurpleLTR);
+  position: relative;
+  z-index: 1;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 2px;
+    background-color: var(--primary10);
+    z-index: -1;
+    border-radius: 12px;
+  }
+  @media (orientation: portrait) {
+    max-width: 100%;
+  }
 `;
 
 const Heading = styled.h6`
   font-size: 26px;
   color: white;
   line-height: 110%;
+  font-weight: 500;
 `;
 
 const Subheading = styled.p`

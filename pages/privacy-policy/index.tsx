@@ -19,6 +19,7 @@ function PrivacyPolicy() {
             This is the Privacy Policy (“Policy”) of Dexstar Services Pte Ltd
             (together with our affiliates and/or subsidiaries from time to time,
             if any, which shall hereinafter be collectively called “DexStar”).
+            <span></span>
             <br />
             <br />
             You have been directed to this Policy because we are collecting,
