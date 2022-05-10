@@ -36,7 +36,7 @@ export const Instructions = () => {
       pb={4}
     >
       <Grid item lg={12} xs={24}>
-        <Card sx={{ mt: 1 }}>
+        <Card>
           <CardHeader title={INSTRUCTIONS_HEADING} />
           <Divider />
           <InstructionsStyles.Text>{description}</InstructionsStyles.Text>

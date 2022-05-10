@@ -6,6 +6,7 @@ import { PageHeader } from '@/components/Dashboards/common/PageHeader/PageHeader
 import { Instructions } from '@/components/Dashboards/UserDashboardContent/Dashboard/Instructions';
 import { DashbaordContentWrapper } from '../common/DashboardContentWrapper';
 import { APR } from './Dashboard/APR/APR.component';
+import { HeaderCards } from './Dashboard/HeaderCards/HeaderCards';
 
 export const UserDashboardContent = () => {
   return (
@@ -14,8 +15,10 @@ export const UserDashboardContent = () => {
         <PageHeader />
         <KYCBanner />
       </PageTitleWrapper>
-      <APR />
+
       <DashbaordContentWrapper>
+        <HeaderCards />
+        <APR />
         <Instructions />
       </DashbaordContentWrapper>
       <Footer />

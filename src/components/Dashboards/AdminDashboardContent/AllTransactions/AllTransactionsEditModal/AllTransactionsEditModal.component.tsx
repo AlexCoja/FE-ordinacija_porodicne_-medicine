@@ -1,4 +1,3 @@
-import { Paragraph } from '@/components/UI/Paragraph';
 import React, { useState } from 'react';
 import ReactDOM from 'react-dom';
 
@@ -7,6 +6,7 @@ import { useEditTransactions } from './hooks';
 
 /* Components */
 import { InputField } from './InputField';
+import { Paragraph } from '@/components/UI/Paragraph';
 
 /* Types */
 import {
