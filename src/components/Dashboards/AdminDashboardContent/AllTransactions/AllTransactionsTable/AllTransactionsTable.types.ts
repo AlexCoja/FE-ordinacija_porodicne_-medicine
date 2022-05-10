@@ -14,7 +14,6 @@ export type TransactionDataTypes = {
   state?: string;
   dateCreated?: string;
   id: number;
-  apr?: number;
 };
 
 export type EditTransactionDataTypes = {
