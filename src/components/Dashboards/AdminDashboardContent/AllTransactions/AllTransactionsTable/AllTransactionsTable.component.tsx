@@ -141,6 +141,7 @@ export const AllTransactionsTable = () => {
       } else {
         setOpenEditModal(false);
       }
+
       setTransObj({
         passData: {
           amount: amount,

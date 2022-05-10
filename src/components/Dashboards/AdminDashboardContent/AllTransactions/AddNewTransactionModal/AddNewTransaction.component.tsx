@@ -206,7 +206,7 @@ export const AddNewTransaction = ({
                 _values.amount,
                 _values.usdAmount,
                 _values.dxtaAmount,
-                _values.apr,
+                _values.apr ? _values.apr : aprValue,
                 _values.address,
                 _values.txhash
               );

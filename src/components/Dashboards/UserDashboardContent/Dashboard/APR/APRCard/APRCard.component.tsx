@@ -70,7 +70,7 @@ export const APRCard = ({ amount, dateCreated, id, percent }: APRTypes) => {
         >
           <APRCardStyles.ArrowWrapper>
             <ArrowUpwardWrapper />
-            <APRCardStyles.APRPercent>{percent}%</APRCardStyles.APRPercent>
+            <APRCardStyles.APRPercent>{percent}% APR</APRCardStyles.APRPercent>
           </APRCardStyles.ArrowWrapper>
         </Typography>
       </CardContent>

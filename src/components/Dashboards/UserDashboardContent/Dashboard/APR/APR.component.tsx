@@ -42,6 +42,7 @@ export const APR = () => {
           justifyContent="left"
           alignItems="stretch"
           spacing={3}
+          mb={1}
         >
           <APRStyles.APRHeading>{APR_HEADING}</APRStyles.APRHeading>
           <APRStyles.APRSubheading>{APR_SUBHEADING}</APRStyles.APRSubheading>
@@ -53,7 +54,7 @@ export const APR = () => {
               justifyContent="left"
               alignItems="stretch"
               spacing={3}
-              mb={2}
+              mb={1}
             >
               {latestContributions
                 .map((apr) => (
