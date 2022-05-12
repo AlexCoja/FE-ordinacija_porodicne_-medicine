@@ -3,6 +3,8 @@ import styled from 'styled-components';
 const Wrapper = styled.div`
   display: grid;
   grid-template: 72px / auto 1fr;
+  position: sticky;
+  top: 0;
 `;
 
 const Logo = styled.a`

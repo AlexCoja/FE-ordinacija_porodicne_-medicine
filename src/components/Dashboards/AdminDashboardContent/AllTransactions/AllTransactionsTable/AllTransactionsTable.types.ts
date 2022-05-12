@@ -9,6 +9,7 @@ export type TransactionDataTypes = {
   amount: number;
   usdAmount: number;
   dxtaAmount: number;
+  apr?: number;
   txHash?: string;
   state?: string;
   dateCreated?: string;
@@ -23,6 +24,7 @@ export type EditTransactionDataTypes = {
     amount: number;
     usdAmount: number;
     dxtaAmount: number;
+    apr: number;
     id: number;
     dateCreated?: string;
     index?: number;

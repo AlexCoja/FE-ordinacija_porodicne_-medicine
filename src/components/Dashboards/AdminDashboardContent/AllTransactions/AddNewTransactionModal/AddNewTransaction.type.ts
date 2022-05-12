@@ -23,6 +23,7 @@ export type AddTransactionTypes = {
   amount: number;
   usdAmount: number;
   dxtaAmount: number;
+  apr: number;
   address: string;
   txHash: string;
 };

@@ -85,7 +85,14 @@ export const AllTransactionsTable = () => {
 
   const paginatedTableData = applyPagination(allTransactions, page, limit);
 
-  const saveModalHandler = (amount, usdAmount, dxtaAmount, date, index) => {
+  const saveModalHandler = (
+    amount,
+    usdAmount,
+    dxtaAmount,
+    apr,
+    date,
+    index
+  ) => {
     if (amount) {
       allTransactions[index].amount = amount;
     }
@@ -97,11 +104,15 @@ export const AllTransactionsTable = () => {
       allTransactions[index].dxtaAmount = dxtaAmount;
     }
 
+    if (apr) {
+      allTransactions[index].apr = apr;
+    }
+
     if (date) {
       allTransactions[index].dateCreated = date;
     }
 
-    if (amount || usdAmount || dxtaAmount || date) {
+    if (amount || usdAmount || dxtaAmount || apr || date) {
       enqueueSnackbar('Transaction is successfully updated', {
         variant: 'success',
         anchorOrigin: {
@@ -119,6 +130,7 @@ export const AllTransactionsTable = () => {
       amount: number,
       usdAmount: number,
       dxtaAmount: number,
+      apr: number,
       id: number,
       dateCreated: string,
       i: number
@@ -129,11 +141,13 @@ export const AllTransactionsTable = () => {
       } else {
         setOpenEditModal(false);
       }
+
       setTransObj({
         passData: {
           amount: amount,
           usdAmount: usdAmount,
           dxtaAmount: dxtaAmount,
+          apr: apr,
           id: id,
           dateCreated: dateCreated,
           index: i
@@ -260,6 +274,17 @@ export const AllTransactionsTable = () => {
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
+                      <Typography
+                        variant="body1"
+                        fontWeight="normal"
+                        color="text.primary"
+                        gutterBottom
+                        noWrap
+                      >
+                        {tableData.apr}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="center">
                       <Tooltip title={tableData.txHash} arrow>
                         <Typography
                           variant="body1"
@@ -268,8 +293,8 @@ export const AllTransactionsTable = () => {
                           gutterBottom
                           noWrap
                         >
-                          {tableData.txHash.length > 30
-                            ? tableData.txHash.substring(0, 30) + ' ...'
+                          {tableData.txHash.length > 20
+                            ? tableData.txHash.substring(0, 20) + ' ...'
                             : tableData.txHash}
                         </Typography>
                       </Tooltip>
@@ -301,6 +326,7 @@ export const AllTransactionsTable = () => {
                               tableData.amount,
                               tableData.usdAmount,
                               tableData.dxtaAmount,
+                              tableData.apr,
                               tableData.id,
                               tableData.dateCreated,
                               i

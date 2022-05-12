@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { UserTransactionsRoute } from '@/common/routes';
-import { useAPRProperty, useLatestTransactions } from './hooks';
+import { useLatestTransactions } from './hooks';
 import { APRTypes } from './APR.types';
 
 /* Components */
@@ -17,16 +17,13 @@ import { APRStyles } from './APR.styles';
 export const APR = () => {
   const [getLatestContributions, { data: latestContributionsData }] =
     useLatestTransactions();
-  const [getPropertyAPR, { data: APRValue }] = useAPRProperty();
 
   const [latestContributions, setLatestContributions] = useState<APRTypes[]>(
     []
   );
-  const [aprValue, setAprValue] = useState('');
 
   useEffect(() => {
     getLatestContributions();
-    getPropertyAPR();
   }, []);
 
   useEffect(() => {
@@ -34,12 +31,6 @@ export const APR = () => {
       setLatestContributions(latestContributionsData);
     }
   }, [latestContributionsData]);
-
-  useEffect(() => {
-    if (APRValue) {
-      setAprValue(APRValue);
-    }
-  }, [APRValue]);
 
   return (
     <>
@@ -51,6 +42,7 @@ export const APR = () => {
           justifyContent="left"
           alignItems="stretch"
           spacing={3}
+          mb={1}
         >
           <APRStyles.APRHeading>{APR_HEADING}</APRStyles.APRHeading>
           <APRStyles.APRSubheading>{APR_SUBHEADING}</APRStyles.APRSubheading>
@@ -62,7 +54,7 @@ export const APR = () => {
               justifyContent="left"
               alignItems="stretch"
               spacing={3}
-              mb={2}
+              mb={1}
             >
               {latestContributions
                 .map((apr) => (
@@ -70,8 +62,8 @@ export const APR = () => {
                     <APRCard
                       id={apr.id}
                       dateCreated={apr.dateCreated}
-                      amount={apr.amount}
-                      percent={aprValue}
+                      amount={apr.usdAmount}
+                      percent={apr.apr}
                     />
                   </Grid>
                 ))

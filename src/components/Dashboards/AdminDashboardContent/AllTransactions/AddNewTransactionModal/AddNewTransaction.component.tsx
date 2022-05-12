@@ -4,7 +4,12 @@ import * as Yup from 'yup';
 
 /* Hooks */
 import { useSnackbar } from 'notistack';
-import { useAddNewTransaction, useCurrency, useUser } from './hooks';
+import {
+  useAddNewTransaction,
+  useAPRProperty,
+  useCurrency,
+  useUser
+} from './hooks';
 
 /* Types */
 import {
@@ -19,6 +24,8 @@ import {
   AMOUNT_PLACEHOLDER,
   AMOUNT_REQUIRED_MESSAGE,
   AMOUNT_VALIDATION_MESSAGE,
+  APR_PLACEHOLDER,
+  APR_REQUIRED_MESSAGE,
   BANNER_SUCCESS_MESSAGE,
   CHOOSE_CURRENCY_DROPDOWN_LABEL,
   CHOOSE_USER_DROPDOWN_LABEL,
@@ -53,10 +60,12 @@ export const AddNewTransaction = ({
 
   const [getCurrencyList, { data: currencyListData }] = useCurrency();
   const [getKYConfirmedUsers, { data: confirmedUsersData }] = useUser();
+  const [getPropertyAPR, { data: APRData }] = useAPRProperty();
   const [addNewTransaction, { data: addNewTransactionData }] =
     useAddNewTransaction();
 
   const [open, setOpen] = useState(false);
+  const [aprValue, setAprValue] = useState(0);
   const [currencyList, setCurrencyList] = useState<CurrencyListTypes>([
     EMPTY_CURRENCY_LIST
   ]);
@@ -83,6 +92,7 @@ export const AddNewTransaction = ({
   useEffect(() => {
     if (isOpen) {
       setOpen(true);
+      getPropertyAPR();
       getCurrencyList();
       getKYConfirmedUsers();
     }
@@ -107,6 +117,12 @@ export const AddNewTransaction = ({
       setConfirmedUsers(confirmedUsersData);
     }
   }, [confirmedUsersData]);
+
+  useEffect(() => {
+    if (APRData) {
+      setAprValue(APRData);
+    }
+  }, [APRData]);
 
   useEffect(() => {
     if (addNewTransactionData) {
@@ -162,6 +178,7 @@ export const AddNewTransaction = ({
             amount: 0,
             usdAmount: 0,
             dxtaAmount: 0,
+            apr: 0,
             txhash: ''
           }}
           validationSchema={Yup.object().shape({
@@ -174,6 +191,9 @@ export const AddNewTransaction = ({
             dxtaAmount: Yup.number()
               .min(0, AMOUNT_VALIDATION_MESSAGE)
               .required(DXTA_AMOUNT_REQUIRED_MESSAGE),
+            apr: Yup.number()
+              .min(0, AMOUNT_VALIDATION_MESSAGE)
+              .required(APR_REQUIRED_MESSAGE),
             txhash: Yup.string().required(TX_HASH_REQUIRED_MESSAGE),
             address: Yup.string().required(ADDRESS_REQUIRED_MESSAGE)
           })}
@@ -186,6 +206,7 @@ export const AddNewTransaction = ({
                 _values.amount,
                 _values.usdAmount,
                 _values.dxtaAmount,
+                _values.apr ? _values.apr : aprValue,
                 _values.address,
                 _values.txhash
               );
@@ -276,6 +297,17 @@ export const AddNewTransaction = ({
                 onChange={handleChange}
                 type="number"
                 value={values.dxtaAmount}
+                variant="outlined"
+              />
+              <AddNewTransactionStyles.AmountInput
+                fullWidth
+                label={APR_PLACEHOLDER}
+                margin="normal"
+                name="apr"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="number"
+                value={values.apr ? values.apr : aprValue}
                 variant="outlined"
               />
               <AddNewTransactionStyles.TXHashInput

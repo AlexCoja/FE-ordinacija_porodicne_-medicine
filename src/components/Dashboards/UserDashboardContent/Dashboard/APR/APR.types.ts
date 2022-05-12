@@ -5,8 +5,9 @@ export type APRTypes = {
   amount: number;
   usdAmount?: number;
   dxtaAmount?: number;
+  apr?: number;
   txHash?: number;
   state?: string;
   dateCreated: string;
-  percent?: string;
+  percent?: number;
 };

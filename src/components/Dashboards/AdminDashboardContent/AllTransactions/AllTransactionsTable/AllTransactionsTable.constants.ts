@@ -3,6 +3,7 @@ export const ALL_TRANSACTION_TABLE_HEADERS = [
   'AMOUNT',
   'USD AMOUNT',
   'DXTA AMOUNT',
+  'APR',
   'TX HASH',
   'DATE CREATED',
   'STATUS',
@@ -14,6 +15,7 @@ export const ALL_TRANSACTION_TABLE_HEADERS_ADMIN_READER = [
   'AMOUNT',
   'USD AMOUNT',
   'DXTA AMOUNT',
+  'APR',
   'TX HASH',
   'DATE CREATED'
 ];
@@ -45,6 +47,7 @@ export const EMPTY_TRANSACTIONS_OBJECT_STATE = {
     amount: 0,
     usdAmount: 0,
     dxtaAmount: 0,
+    apr: 0,
     txHash: '',
     id: 0,
     index: 0
