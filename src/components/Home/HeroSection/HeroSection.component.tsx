@@ -12,6 +12,8 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/dist/ScrollTrigger';
 import { Paragraph } from '@/components/UI/Paragraph';
 
+import HeroAPRCard from './HeroAPRCard/HeroAPRCard.component';
+
 export const HomeHeroSection = () => {
   gsap.registerPlugin(ScrollTrigger);
 
@@ -57,6 +59,7 @@ export const HomeHeroSection = () => {
           <Paragraph as="p" size="l">
             {HERO_SECTION_SUBHEADING}
           </Paragraph>
+          <HeroAPRCard />
         </HeroSectionStyles.Content>
         <HeroSectionStyles.Visual>
           {/* <HeroSectionStyles.VisualImg layout="fill" src={heroVisual} /> */}

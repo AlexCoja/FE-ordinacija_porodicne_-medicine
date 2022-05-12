@@ -164,6 +164,7 @@ export const UserTransactionsTable = () => {
               <TableCell align="center">{'Amount'}</TableCell>
               <TableCell align="center">{'USD Amount'}</TableCell>
               <TableCell align="center">{'DXTA Amount'}</TableCell>
+              <TableCell align="center">{'APR'}</TableCell>
               <TableCell align="center">{'TX Hash'}</TableCell>
               <TableCell align="center">{'Date Created'}</TableCell>
               <TableCell align="center">{'Status'}</TableCell>
@@ -218,6 +219,17 @@ export const UserTransactionsTable = () => {
                     </Typography>
                   </TableCell>
                   <TableCell align="center">
+                    <Typography
+                      variant="body1"
+                      fontWeight="normal"
+                      color="text.primary"
+                      gutterBottom
+                      noWrap
+                    >
+                      {tableData.apr}
+                    </Typography>
+                  </TableCell>
+                  <TableCell align="center">
                     <Tooltip title={tableData.txHash} arrow>
                       <Typography
                         variant="body1"
@@ -226,8 +238,8 @@ export const UserTransactionsTable = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.txHash.length > 30
-                          ? tableData.txHash.substring(0, 30) + ' ...'
+                        {tableData.txHash.length > 20
+                          ? tableData.txHash.substring(0, 20) + ' ...'
                           : tableData.txHash}
                       </Typography>
                     </Tooltip>

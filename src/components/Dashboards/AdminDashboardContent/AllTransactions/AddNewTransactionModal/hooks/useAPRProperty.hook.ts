@@ -13,7 +13,7 @@ export const useAPRProperty = () => {
 
   const getPropertyAPR = useCallback(async () => {
     setLoading(true);
-    const propertyKey = 'APR';
+    const propertyKey = 'apr';
 
     try {
       const result = await APIService.getPropertiesDescription(
