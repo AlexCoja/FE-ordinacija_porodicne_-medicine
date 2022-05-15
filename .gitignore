@@ -6,7 +6,6 @@
 # misc
 .DS_Store
 .env.development.local
-.env.production
 .env.development
 
 npm-debug.log*
