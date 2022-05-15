@@ -11,6 +11,7 @@ import { LoginRoute } from '@/common/routes';
 // Constants //
 import {
   FOOTER_CALL_TO_ACTION_TEXT,
+  FOOTER_INFO_TEXT,
   FOOTER_SIGN_IN_TEXT,
   HEADER_TITLE,
   MAIN_TITLE,
@@ -53,6 +54,7 @@ export const RegisterContent = () => {
               </RegisterStyles.MainTitleWrapper>
 
               <RegisterForm />
+              {/* Card footer */}
               <RegisterStyles.FooterWrapper mt={4}>
                 <RegisterStyles.FooterSignInText
                   variant="subtitle2"
@@ -66,6 +68,17 @@ export const RegisterContent = () => {
                 </Link>
               </RegisterStyles.FooterWrapper>
             </RegisterStyles.InnerWrapper>
+            {/* Footer help text */}
+            <RegisterStyles.FooterWrapper mt={3} textAlign="center">
+              <RegisterStyles.FooterSignInText
+                variant="subtitle1"
+                color="text.secondary"
+                fontWeight="500"
+                mr={1}
+              >
+                {FOOTER_INFO_TEXT}
+              </RegisterStyles.FooterSignInText>
+            </RegisterStyles.FooterWrapper>
           </RegisterStyles.MainWrapper>
         </RegisterStyles.TopWrapper>
       </RegisterStyles.MainContent>

@@ -94,8 +94,8 @@ export const HeaderCards = () => {
               <CountUp
                 start={0}
                 end={userDxtaAmountSum}
-                duration={4}
-                separator=""
+                duration={2}
+                separator=" "
                 delay={0.5}
                 decimals={3}
                 decimal="."
