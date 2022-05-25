@@ -95,7 +95,7 @@ export const HeaderCards = () => {
                 start={0}
                 end={userDxtaAmountSum}
                 duration={2}
-                separator=" "
+                separator=","
                 delay={0.5}
                 decimals={3}
                 decimal="."
@@ -125,7 +125,8 @@ export const HeaderCards = () => {
             >
               <Button
                 sx={{
-                  fontSize: `${theme.typography.pxToRem(12)}`
+                  fontSize: `${theme.typography.pxToRem(12)}`,
+                  pointerEvents: 'none'
                 }}
                 variant="text"
                 color="success"
