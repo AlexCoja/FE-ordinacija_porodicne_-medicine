@@ -104,7 +104,7 @@ function ChangePassword() {
                   .min(8)
                   .max(255)
                   .matches(
-                    /^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d@$!%*#?&]{8,}$/,
+                    /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/,
                     PASSWORD_MATCHES_REQUIREMENT_ERROR_MESSAGE
                   )
                   .required(PASSWORD_FIELD_VALIDATION_MESSAGE),
