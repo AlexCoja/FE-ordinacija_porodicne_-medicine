@@ -5,7 +5,7 @@ export const PASSWORD_REQUIRED_MESSAGE = 'The password field is required';
 export const CONFIRM_PASSWORD_REQUIRED_MESSAGE =
   'The confirm password field is required';
 export const PASSWORD_MATCHES_REQUIREMENT_ERROR_MESSAGE =
-  'Must contain at least 8 characters, one uppercase, one lowercase and one number! No special characters (ex.: .,:/+=_!@#$%^&*?)!';
+  'Must contain at least 8 characters, one uppercase, one lowercase, one number and at least one special character (@$!%*?&)!';
 export const PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE = 'Passwords must match';
 export const TERMS_AND_CONDITION_REQUIRED_MESSAGE =
   'You must agree to our terms and conditions';
