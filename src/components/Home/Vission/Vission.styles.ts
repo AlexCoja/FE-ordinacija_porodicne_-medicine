@@ -33,12 +33,8 @@ const VissionCTA = styled.div`
 
 const VissionVisual = styled.div`
   background-color: var(--primary9);
-  position: relative;
-
-  img {
-    width: 100%;
-    display: block;
-  }
+  width: 100%;
+  display: block;
 `;
 
 //overlays with multi gradients

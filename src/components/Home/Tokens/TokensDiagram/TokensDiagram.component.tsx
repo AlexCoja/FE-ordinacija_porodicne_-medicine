@@ -1,28 +1,20 @@
-// import Image from 'next/image';
-import React, { useEffect, useState } from 'react';
-import diagramMob from '@/public/static/images/diagram-mob.svg';
-import diagramDes from '@/public/static/images/diagram.svg';
+import { useMediaQuery } from 'react-responsive';
+
+import DiagramMobile from '@/public/static/images/updated-diagram-mobile.jpg';
+import DiagramDesktop from '@/public/static/images/updated-diagram-desktop.jpg';
+
+import TokensDiagramStyles from './TokensDiagram.styles';
+
 export const TokensDiagram = () => {
-  let windowWidth = window.innerWidth;
-  let windowHeight = window.innerHeight;
+  const isDesktopScreen = useMediaQuery({ query: '(min-width: 600px)' });
 
-  const [isPortrait, setIsPortrait] = useState(true);
-  useEffect(() => {
-    if (windowWidth > windowHeight) {
-      setIsPortrait(false);
-    } else {
-      setIsPortrait(true);
-    }
-    window.addEventListener('resize', () => {
-      windowWidth = window.innerWidth;
-      windowHeight = window.innerHeight;
-      if (windowWidth > windowHeight) {
-        setIsPortrait(false);
-      } else {
-        setIsPortrait(true);
-      }
-    });
-  });
-
-  return <img src={isPortrait ? diagramMob : diagramDes} />;
+  return (
+    <>
+      {isDesktopScreen ? (
+        <TokensDiagramStyles.DiagramImage src={DiagramDesktop} />
+      ) : (
+        <TokensDiagramStyles.DiagramImage src={DiagramMobile} />
+      )}
+    </>
+  );
 };
