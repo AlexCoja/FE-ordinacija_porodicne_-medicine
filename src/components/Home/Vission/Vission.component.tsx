@@ -1,9 +1,18 @@
 import React from 'react';
+import Image from 'next/image';
+
+/* Components */
 import { SectionWrapper } from '../../UI/SectionWrapper';
-import VissionConstants from './Vission.constants';
 import { Heading } from '../../UI/Heading';
 import { Paragraph } from '../../UI/Paragraph';
+
+/* Constants */
+import VissionConstants from './Vission.constants';
+
+/* Styles */
 import { VissionStyles } from './Vission.styles';
+
+/* Assets */
 import VissionImg from '@/public/static/images/vission.png';
 
 export const Vission = () => {
@@ -34,7 +43,14 @@ export const Vission = () => {
         style={{ backgroundColor: 'transparent' }}
       >
         <VissionStyles.VissionVisual>
-          <img src={VissionImg} />
+          <Image
+            layout="responsive"
+            loading="eager"
+            src={VissionImg}
+            width={'100%'}
+            height={'30%'}
+            priority
+          />
         </VissionStyles.VissionVisual>
       </SectionWrapper>
     </>
