@@ -1,61 +1,40 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
+import CountUp from 'react-countup';
+
+/* Constants */
+import {
+  APR_CURRENT_VALUE,
+  APR_HERO_CARD_TITLE,
+  APR_HERO_INFO_TEXT,
+  APR_HERO_SUBTITLE
+} from './HeroAPRCard.constants';
+
+/* Styles */
 import { HeroAPRCardStyles } from './HeroAPRCard.styles';
-import { gsap } from 'gsap';
 
 const HeroAPRCard = () => {
-  const valueField = useRef<HTMLDivElement>(null);
-
-  //GSAP helper function
-  function numberWithCommas(x) {
-    return x.toString().replace(/\B(?=(\d{10})+(?!\d))/g, '.');
-  }
-  // function getRandomArbitrary(min, max) {
-  //   return Math.random() * (max - min) + min;
-  // }
-  // let valueNumber = 12;
-  // valueNumber = getRandomArbitrary(12, 12.4).toFixed(1);
-  // const [number, setNumber] = useState(valueNumber > 12.0 ? valueNumber : 12);
-
-  useEffect(() => {
-    // setInterval(function () {
-    //   valueNumber = getRandomArbitrary(12, 12.4).toFixed(1);
-    //   setNumber(valueNumber > 12.0 ? valueNumber : 12);
-    // }, 100000);
-
-    // const items = document.querySelectorAll('.data');
-
-    gsap.from(valueField.current, {
-      textContent: 0,
-      duration: 1.25,
-      ease: 'power1.in',
-      snap: { textContent: 1 },
-      stagger: {
-        each: 1.0,
-        onUpdate: function () {
-          this.targets()[0].innerHTML = numberWithCommas(
-            Math.ceil(this.targets()[0].textContent)
-          );
-        }
-      },
-      onComplete: () => {
-        gsap.to(valueField.current, {
-          textContent: 12.3,
-          duration: 0
-        });
-      }
-    });
-  });
-
   return (
     <>
       <HeroAPRCardStyles.Wrapper>
         <HeroAPRCardStyles.Heading>
-          GREEN DIGITAL MINING
+          {APR_HERO_CARD_TITLE}
         </HeroAPRCardStyles.Heading>
-        <HeroAPRCardStyles.Subheading>Live beta</HeroAPRCardStyles.Subheading>
-        <HeroAPRCardStyles.Label>Avg APR</HeroAPRCardStyles.Label>
+        <HeroAPRCardStyles.Subheading>
+          {APR_HERO_SUBTITLE}
+        </HeroAPRCardStyles.Subheading>
+        <HeroAPRCardStyles.Label>{APR_HERO_INFO_TEXT}</HeroAPRCardStyles.Label>
         <HeroAPRCardStyles.Amount>
-          <span ref={valueField}>12</span>%
+          <CountUp
+            start={0}
+            end={APR_CURRENT_VALUE}
+            duration={1.5}
+            separator=","
+            delay={0.3}
+            decimals={2}
+            decimal="."
+            prefix=""
+            suffix="%"
+          />
         </HeroAPRCardStyles.Amount>
       </HeroAPRCardStyles.Wrapper>
     </>
