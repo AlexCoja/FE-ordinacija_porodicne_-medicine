@@ -34,7 +34,7 @@ const ROADMAP_ITEMS = [
       'Launch Private Beta for Access Tokens',
       'Launch Pre-sale',
       'Complete UI/UX development',
-      'DD on next individual RWA project'
+      'DD on Landfill Gas site as one of the first projects'
     ]
   },
   {
