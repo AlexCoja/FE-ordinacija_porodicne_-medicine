@@ -20,6 +20,7 @@ const Content = styled.div`
   flex-direction: column;
   gap: 16px;
   padding-bottom: 96px;
+  margin-bottom: 70px; //TODO: When returning GREEN MINING section remove margin-bottom
   padding-right: 56px;
   @media (orientation: portrait) {
     padding: 0;
