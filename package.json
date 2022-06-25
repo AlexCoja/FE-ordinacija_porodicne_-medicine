@@ -48,6 +48,7 @@
     "context-api": "0.0.2",
     "country-flag-icons": "1.4.16",
     "date-fns": "2.26.0",
+    "dotenv": "^16.0.1",
     "envalid": "^7.3.0",
     "firebase": "^8.2.3",
     "formik": "2.2.9",
