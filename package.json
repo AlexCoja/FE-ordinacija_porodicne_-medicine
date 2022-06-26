@@ -94,7 +94,7 @@
     "open-browser": "open http://localhost:3000",
     "dev:open": "next dev -p 3000 & $npm_execpath open-browser",
     "dev": "next",
-    "build": "next build --max-old-space-size=2048",
+    "build": "next build",
     "start": "next start",
     "export": "next export",
     "lint": "next lint",
