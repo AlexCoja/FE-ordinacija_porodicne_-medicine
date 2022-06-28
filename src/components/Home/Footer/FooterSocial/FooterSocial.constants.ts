@@ -13,7 +13,7 @@ export const FOOTER_SOCIAL_LINKLIST = [
 
   {
     name: 'Twitter',
-    path: 'https://twitter.com/dexstardefi',
+    path: 'https://twitter.com/dexstar_io',
     icon: twitter
   },
 
