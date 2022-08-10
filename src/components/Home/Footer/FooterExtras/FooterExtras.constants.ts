@@ -1,6 +1,6 @@
 export const FOOTER_EXTRAS_LINKLIST = [
   {
-    name: 'Whitepaper',
+    name: 'Docs',
     // path: '/static/Dexstar_Whitepaper_June_update.pdf',
     path: 'https://dexstar.gitbook.io/dexstar-whitepaper/introduction/introduction-and-overview',
     newTab: true
