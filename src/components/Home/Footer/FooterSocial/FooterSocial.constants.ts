@@ -29,7 +29,7 @@ export const FOOTER_SOCIAL_LINKLIST = [
   },
   {
     name: 'Discord',
-    path: 'https://discord.gg/G3pHUqJQ',
+    path: 'https://discord.com/invite/ek7jgZpz8y',
     icon: discord
   }
 ];
