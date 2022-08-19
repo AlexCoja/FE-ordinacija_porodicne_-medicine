@@ -8,7 +8,7 @@ export const FOOTER_EXTRAS_LINKLIST = [
 
   {
     name: 'Litepaper',
-    path: '/static/DexStar_Litepaper_AUG_V13.pdf',
+    path: '/static/DexStar_Litepaper_AUG_V14.pdf',
     newTab: true
   },
 
