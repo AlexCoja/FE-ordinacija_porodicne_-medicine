@@ -8,7 +8,6 @@ import ben from '@/public/static/images/teammembers/ben.png';
 import dejanPeulic from '@/public/static/images/teammembers/dejan-peulic.png';
 import dejanRadic from '@/public/static/images/teammembers/dejan-radic.png';
 import dusan from '@/public/static/images/teammembers/dusan.png';
-import wee from '@/public/static/images/teammembers/wee.png';
 import charls from '@/public/static/images/teammembers/charls.png';
 import ross from '@/public/static/images/teammembers/ross.png';
 import alex from '@/public/static/images/teammembers/alex.png';
@@ -43,12 +42,6 @@ export const TEAM_MEMBERS = [
     title: 'CTO',
     desc: 'Experienced CTO with over 10 years experience in Software engineering and 5 years in blockchain solutions. Implementation of multiple end to end solution in blockchain environment.',
     image: dejanRadic
-  },
-  {
-    name: 'Wee Liang',
-    title: 'Executive Director-Asia',
-    desc: 'Ex investment director at Chinese Multi-National; Fortune 500 energy firm, Chinese state-owned enterprise CIMC.',
-    image: wee
   },
   {
     name: 'Aleksandar Gajic',
