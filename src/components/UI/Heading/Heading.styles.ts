@@ -16,7 +16,7 @@ const mobileFontSize = {
 };
 
 const Heading = styled.p<HeadingProps>`
-  color: var(--primary1);
+  color: var(--primary5);
   font-size: 30px;
   font-size: ${(props) => fontSizes[props.size]};
   font-weight: 700;

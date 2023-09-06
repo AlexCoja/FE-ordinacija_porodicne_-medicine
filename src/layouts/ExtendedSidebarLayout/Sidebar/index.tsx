@@ -4,7 +4,6 @@ import { SidebarContext } from 'src/contexts/SidebarContext';
 
 import { Box, Drawer, styled, Divider, useTheme } from '@mui/material';
 
-import SidebarTopSection from './SidebarTopSection';
 import SidebarMenu from './SidebarMenu';
 import SidebarFooter from './SidebarFooter';
 import Logo from '@/components/ThemeComponents/LogoSign';
@@ -55,7 +54,6 @@ function Sidebar() {
               background: theme.colors.alpha.trueWhite[10]
             }}
           />
-          <SidebarTopSection />
           <Divider
             sx={{
               my: theme.spacing(3),
@@ -101,7 +99,6 @@ function Sidebar() {
                 background: theme.colors.alpha.trueWhite[10]
               }}
             />
-            <SidebarTopSection />
             <Divider
               sx={{
                 my: theme.spacing(3),

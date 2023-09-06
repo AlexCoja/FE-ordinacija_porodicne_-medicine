@@ -1,5 +1,5 @@
 import styled from 'styled-components';
-import dexLogo from '@/public/static/images/logo/logo-primary.svg';
+import logo from '@/public/medical_logo.png';
 
 const LogoWrapper = styled.div`
   width: 100%;
@@ -11,7 +11,7 @@ const LogoWrapper = styled.div`
 function Logo() {
   return (
     <LogoWrapper>
-      <img src={dexLogo} alt="" />
+      <img src={logo} alt="" />
     </LogoWrapper>
   );
 }

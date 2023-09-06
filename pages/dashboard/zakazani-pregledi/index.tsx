@@ -1,47 +1,28 @@
-import { useEffect } from 'react';
-import router from 'next/router';
 import Head from 'next/head';
-import jwtDecode from 'jwt-decode';
 
 import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
-import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 /* Components  */
 import Footer from '@/components/ThemeComponents/Footer';
-import { DashbaordContentWrapper } from '@/components/Dashboards/common/DashboardContentWrapper';
-import { AddressPoolContent } from '@/components/Dashboards/AdminDashboardContent';
+import { DashbaordContentWrapper } from '@/components/Dashboards/DashboardContentWrapper';
+import { ZakazaniTerminiSadrzaj } from '@/components/Dashboards/ZakazaniTerminiSadrzaj';
 
-/* Types */
-import { AccessTokenData } from '@/common/types';
-
-function AddressPool() {
-  useEffect(() => {
-    const accessToken = localStorage.getItem('accessToken');
-    const currentUser: AccessTokenData = jwtDecode(accessToken);
-    if (accessToken) {
-      if (currentUser.role === 'User' || currentUser.role === 'AdminReader') {
-        router.push('/404');
-      }
-    }
-  }, []);
-
+function ZakazaniPregledi() {
   return (
     <>
       <Head>
-        <title> Address Pool | Dexstar</title>
+        <title> Zakazani Termini | Ordinacija porodicne medicine </title>
       </Head>
       <DashbaordContentWrapper>
-        <AddressPoolContent />
+        <ZakazaniTerminiSadrzaj />
       </DashbaordContentWrapper>
       <Footer />
     </>
   );
 }
 
-AddressPool.getLayout = (page) => (
-  <Authenticated>
-    <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
-  </Authenticated>
+ZakazaniPregledi.getLayout = (page) => (
+  <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
 );
 
-export default AddressPool;
+export default ZakazaniPregledi;

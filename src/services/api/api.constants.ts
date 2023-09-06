@@ -32,7 +32,10 @@ export const API_URL = {
   getAllProperties: 'api/Property/List',
   updateProperty: 'api/Property/Update',
   getUserReport: 'api/Report/UserStatistics',
-  getTransactionReport: 'api/Report/TransactionStatistics'
+  getTransactionReport: 'api/Report/TransactionStatistics',
+  dohvatiSveZakazaneTermine: 'zakazivanje',
+  dohvatiSveSestre: 'sestra',
+  dohvatiSvePacijente: 'pacijent'
 };
 
 export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
