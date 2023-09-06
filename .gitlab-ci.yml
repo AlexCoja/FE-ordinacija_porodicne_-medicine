@@ -1,7 +1,0 @@
-
-include:
-  - project: 'dexstar/infrastructure/pipelines'
-    ref: main
-    file: '/dexstarbetafrontend/.gitlab-ci.yml'
-
-

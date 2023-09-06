@@ -3,8 +3,7 @@ import type { ReactElement, ReactNode } from 'react';
 import type { NextPage } from 'next';
 import type { AppProps } from 'next/app';
 import Head from 'next/head';
-import Router from 'next/router';
-import nProgress from 'nprogress';
+
 import 'nprogress/nprogress.css';
 import ThemeProvider from 'src/theme/ThemeProvider';
 import CssBaseline from '@mui/material/CssBaseline';
@@ -23,9 +22,6 @@ import { SnackbarProvider } from 'notistack';
 import { AuthConsumer, AuthProvider } from 'src/contexts/JWTAuthContext';
 import 'src/global.css';
 import 'src/reset.css';
-import { AccessTokenData } from '@/common/types';
-import jwtDecode from 'jwt-decode';
-import router from 'next/router';
 
 const clientSideEmotionCache = createEmotionCache();
 
@@ -43,39 +39,10 @@ function MyApp(props: MyAppProps) {
   const getLayout = Component.getLayout ?? ((page) => page);
   useScrollTop();
 
-  const handleLogout = () => {
-    try {
-      localStorage.removeItem('accessToken');
-      sessionStorage.removeItem('currentState');
-      sessionStorage.removeItem('current2FV');
-      router.push('/');
-    } catch (err) {
-      console.error(err);
-    }
-  };
-
-  const checkExpiration = () => {
-    const jwtToken = localStorage.getItem('accessToken');
-
-    if (jwtToken) {
-      const tokenData: AccessTokenData = jwtDecode(jwtToken);
-
-      if (tokenData.exp * 1000 < Date.now()) {
-        Router.events.off('routeChangeStart', checkExpiration);
-        handleLogout();
-      }
-    }
-  };
-
-  Router.events.on('routeChangeStart', nProgress.start);
-  Router.events.on('routeChangeError', nProgress.done);
-  Router.events.on('routeChangeComplete', nProgress.done);
-  Router.events.on('routeChangeStart', checkExpiration);
-
   return (
     <CacheProvider value={emotionCache}>
       <Head>
-        <title>DexStar Sustainable DeFi</title>
+        <title>Ordinacija porodične medicine</title>
         <meta
           name="viewport"
           content="width=device-width, initial-scale=1, shrink-to-fit=no"

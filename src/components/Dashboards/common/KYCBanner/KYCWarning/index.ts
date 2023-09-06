@@ -1,1 +1,0 @@
-export * from './KYCWarning.component'
