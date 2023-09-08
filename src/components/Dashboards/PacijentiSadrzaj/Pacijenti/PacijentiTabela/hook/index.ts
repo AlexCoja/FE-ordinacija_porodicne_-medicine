@@ -1,1 +1,1 @@
-export * from './zakazaniTermini.hook';
+export * from './useBrisiPacijntaHook';
