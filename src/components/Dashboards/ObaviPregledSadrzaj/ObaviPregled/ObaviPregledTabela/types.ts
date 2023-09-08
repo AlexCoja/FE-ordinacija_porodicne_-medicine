@@ -1,4 +1,5 @@
 export type DijagnozaTipovi = {
-  naziv_dijagnoze: string;
-  createdAt: string;
+  id: string;
+  naziv_dijagnoze?: string;
+  createdAt?: string;
 };

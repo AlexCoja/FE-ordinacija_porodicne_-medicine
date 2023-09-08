@@ -19,7 +19,6 @@ export const useIzbrisiTerminHook = () => {
       const data: IzbrisanTerminTipovi = {
         id: id
       };
-      console.log('🚀 ~ file: izbrisiZakazanTermin.ts:22 ~ data:', data);
 
       try {
         const result = await APIService.izbrisiTermin(data);

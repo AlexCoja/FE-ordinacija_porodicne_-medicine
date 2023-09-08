@@ -41,7 +41,7 @@ const menuItems = () => {
             },
             {
               name: 'Obavljeni pregledi',
-              link: '/dashboard/pregledi',
+              link: '/dashboard/obavljeni-pregledi',
               icon: AnalyticsTwoToneIcon
             }
           ]

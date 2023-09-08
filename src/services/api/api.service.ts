@@ -5,6 +5,12 @@ import { DodajTerminTipovi } from '@/components/Dashboards/ZakazaniTerminiSadrza
 import { API_URL, BASE_URL } from './api.constants';
 import { IzbrisanTerminTipovi } from '@/components/Dashboards/ZakazaniTerminiSadrzaj/ZakazaniTermini/ZakazaniTerminiTabela/IzbrisiTermin/types';
 import { DodajNovuDijagnozuTip } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/DodajNovuDijagnozu/types';
+import { PregledTipovi } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/KreirajPregled/types';
+import { BrisiDijagnozuTip } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/BrisiDijagnozu/types';
+import {
+  BrisiPregledTip,
+  BrisiPregledTipovi
+} from '@/components/Dashboards/ObavljeniPreglediSadrzaj/ObavljeniPregledi/ObavljeniPreglediTabela/BrisiPregled/types';
 
 export class APIService {
   public static izbrisiTermin = async (termin: IzbrisanTerminTipovi) => {
@@ -100,6 +106,24 @@ export class APIService {
     return await response.json();
   };
 
+  public static dohvatiSveDoktore = async () => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.dohvatiSveDoktore,
+      requestOptions
+    );
+    return await response.json();
+  };
+
   public static dohvatiSveDijagnoze = async () => {
     const requestOptions = {
       method: 'GET',
@@ -133,6 +157,79 @@ export class APIService {
 
     const response = await fetch(
       BASE_URL + API_URL.dodajNovuDijagnozu,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static dodajNoviPregled = async (noviPregled: PregledTipovi) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      },
+      body: JSON.stringify(noviPregled)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.dodajNoviPregled,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static brisiDijagnozu = async (dijganoza: BrisiDijagnozuTip) => {
+    const requestOptions = {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      `${BASE_URL + API_URL.brisiDijagnozu}/${dijganoza.id}`,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static dohvatiSvePreglede = async () => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.dohvatiSvePreglede,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static brisiPregled = async (pregled: BrisiPregledTip) => {
+    const requestOptions = {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      `${BASE_URL + API_URL.brisiPregled}/${pregled.id}`,
       requestOptions
     );
 

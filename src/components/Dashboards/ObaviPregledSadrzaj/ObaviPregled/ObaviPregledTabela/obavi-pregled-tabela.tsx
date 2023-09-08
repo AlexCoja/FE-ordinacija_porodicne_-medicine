@@ -1,11 +1,13 @@
 import { ChangeEvent, useEffect, useState } from 'react';
 
 // Hooks //
-import { useListaDijagnozaHook } from './hook';
+import { useListaDijagnozaHook } from './hook/useListaDijagnozaHook';
 
 // Components //
 import { DodajNovuDijagnozu } from './DodajNovuDijagnozu';
 import PlusIcon from '@mui/icons-material/AddCircleOutlineTwoTone';
+import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
+import { KreirajPregled } from './KreirajPregled';
 
 /* Types */
 import { DijagnozaTipovi } from './types';
@@ -15,7 +17,8 @@ import {
   TABLE_HEADERS,
   DIJAFNOZA_BUTTON_TEXT,
   PREGLED_BUTTON_TEXT,
-  DIJAGNOZA_PRAZAN_STATE
+  DIJAGNOZA_PRAZAN_STATE,
+  DIJAGNOZA_PRAZAN_STATE_
 } from './constants';
 
 // Styles //
@@ -33,8 +36,11 @@ import {
   CardHeader,
   useTheme,
   Box,
-  Button
+  Button,
+  Tooltip,
+  IconButton
 } from '@mui/material';
+import { BrisiDijagnozu } from './BrisiDijagnozu';
 
 export const ObaviPregledTabela = () => {
   const [dohvatiSveDijagnoze, { data: listaDijagnoza }] =
@@ -45,7 +51,10 @@ export const ObaviPregledTabela = () => {
     DIJAGNOZA_PRAZAN_STATE
   );
   const [isNovaDijagnoza, setIsNovaDijagnoza] = useState(false);
-
+  const [isKreirajPregled, setKreirajPregled] = useState(false);
+  const [brisiDijagnozu, setBrisiDijagnozu] = useState<DijagnozaTipovi>(
+    DIJAGNOZA_PRAZAN_STATE_
+  );
   const [page, setPage] = useState<number>(0);
   const [limit, setLimit] = useState<number>(5);
 
@@ -67,6 +76,14 @@ export const ObaviPregledTabela = () => {
 
   const handleNovaDijagnoza = () => {
     setIsNovaDijagnoza(true);
+  };
+
+  const handleKreirajPregled = () => {
+    setKreirajPregled(true);
+  };
+
+  const handledBrisiDijagnozu = (id: string) => {
+    setBrisiDijagnozu({ id: id });
   };
 
   const paginatedTableData = applyPagination(dijagnoze, page, limit);
@@ -107,7 +124,7 @@ export const ObaviPregledTabela = () => {
       </Button>
 
       <Button
-        onClick={() => {}}
+        onClick={handleKreirajPregled}
         color="primary"
         size="small"
         startIcon={<PlusIcon />}
@@ -172,6 +189,23 @@ export const ObaviPregledTabela = () => {
                         {tableData.createdAt.substring(0, 10)}
                       </Typography>
                     </TableCell>
+                    <TableCell align="center">
+                      <Tooltip title={'Izbrisi dijagnozu'} arrow>
+                        <IconButton
+                          sx={{
+                            '&:hover': {
+                              background: theme.colors.error.lighter
+                            },
+                            color: theme.palette.error.main
+                          }}
+                          color="inherit"
+                          size="small"
+                          onClick={() => handledBrisiDijagnozu(tableData.id)}
+                        >
+                          <DeleteTwoToneIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                    </TableCell>
                   </TableRow>
                 );
               })}
@@ -196,6 +230,20 @@ export const ObaviPregledTabela = () => {
         <DodajNovuDijagnozu
           isOpen={true}
           setIsNovaDijagnoza={setIsNovaDijagnoza}
+        />
+      ) : null}
+
+      {/* Invoke KreirajPregled modal */}
+      {isKreirajPregled ? (
+        <KreirajPregled isOpen={true} setKreirajPregled={setKreirajPregled} />
+      ) : null}
+
+      {/* Invoke BrisiDijagnozu modal */}
+      {brisiDijagnozu !== DIJAGNOZA_PRAZAN_STATE_ ? (
+        <BrisiDijagnozu
+          isOpen={true}
+          id={brisiDijagnozu.id}
+          setBrisiDijagnozu={setBrisiDijagnozu}
         />
       ) : null}
     </>

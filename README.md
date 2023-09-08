@@ -21,6 +21,3 @@ Pobrinite se da imate zadnju stabilnu verziju Node.js i NPM-a instalirane. Posli
 <p>
     Nakon završenih promjena obevezno pokrenite komandu <code> yarn build  </code> kako bi Next.js detektovao potencijalne probleme u kodu koji bi kasnije rezultirali rušenjem aplikacije ili 404 greškama.
 </p>
-<p>
-  If issues occures please check theme documentation at link above.
-</p>

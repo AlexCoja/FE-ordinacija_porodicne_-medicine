@@ -5,7 +5,12 @@ export const API_URL = {
   dodajNoviTermin: 'zakazivanje',
   izbrisiTermin: 'zakazivanje',
   dohvatiSveDijagnoze: 'dijagnoza',
-  dodajNovuDijagnozu: 'dijagnoza'
+  dodajNovuDijagnozu: 'dijagnoza',
+  dohvatiSveDoktore: 'doktor',
+  dodajNoviPregled: 'pregled',
+  brisiDijagnozu: 'dijagnoza',
+  dohvatiSvePreglede: 'pregled',
+  brisiPregled: 'pregled'
 };
 
 export const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;

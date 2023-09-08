@@ -7,7 +7,14 @@ export const TABLE_HEADERS = ['Naziv Dijagnoze', 'Kreirana na dan'];
 
 export const DIJAGNOZA_PRAZAN_STATE = [
   {
+    id: '',
     naziv_dijagnoze: '',
     createdAt: ''
   }
 ];
+
+export const DIJAGNOZA_PRAZAN_STATE_ = {
+  id: '',
+  naziv_dijagnoze: '',
+  createdAt: ''
+};
