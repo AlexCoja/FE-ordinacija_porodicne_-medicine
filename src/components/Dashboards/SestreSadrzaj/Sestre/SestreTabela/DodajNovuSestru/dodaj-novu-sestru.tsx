@@ -1,0 +1,234 @@
+import { useEffect, useState } from 'react';
+import { Formik } from 'formik';
+import * as Yup from 'yup';
+
+/* Hooks */
+import { useSnackbar } from 'notistack';
+import { useDodajNovuSestruHook } from './hooks';
+
+/* Types */
+import { DodajNovuSestruTipovi } from './types';
+
+/* Constants  */
+import {
+  BANNER_SUCCESS_MESSAGE,
+  BROJ_TELEFONA_PLACHEOLDER,
+  DATUM_RODJENJA_PLACHEOLDER,
+  IME_PLACHEOLDER,
+  JMBG_PLACHEOLDER,
+  MAIN_TITLE,
+  PREZIME_PLACHEOLDER,
+  SUBMIT_BUTTON_PLACEHOLDER,
+  SUBTITLE,
+  VALIDACIJA_PORUKA
+} from './constants';
+
+/*  Styles  */
+import NewAppointmentStyles, {
+  ButtonStyleOverride,
+  DialogWrapperStyleOverride,
+  MainTitleStyleOverride,
+  SubtitleStyleOverride
+} from './styles';
+import { Slide } from '@mui/material';
+
+export const DodajNovuSestru = ({
+  isOpen,
+  setIsNovaSestra
+}: DodajNovuSestruTipovi) => {
+  const { enqueueSnackbar } = useSnackbar();
+
+  const [dodajNovuSestru, { data: novaSestra }] = useDodajNovuSestruHook();
+  const [open, setOpen] = useState(false);
+
+  const handleOnModalClose = () => {
+    setOpen(false);
+    setIsNovaSestra(false);
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      setOpen(true);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (novaSestra) {
+      enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
+        variant: 'success',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
+
+      setOpen(false);
+      setTimeout(() => {
+        window.location.reload();
+      }, 800);
+    }
+  }, [novaSestra]);
+
+  return (
+    <NewAppointmentStyles.DialogWrapper
+      open={open}
+      maxWidth="sm"
+      fullWidth
+      keepMounted
+      onClose={handleOnModalClose}
+    >
+      <NewAppointmentStyles.DialogInnerWrapper sx={DialogWrapperStyleOverride}>
+        <NewAppointmentStyles.MainTitleWrapper>
+          <NewAppointmentStyles.MainTitle
+            variant="h2"
+            sx={MainTitleStyleOverride}
+          >
+            {MAIN_TITLE}
+          </NewAppointmentStyles.MainTitle>
+          <NewAppointmentStyles.Subtitle
+            variant="h5"
+            color="text.secondary"
+            fontWeight="normal"
+            sx={SubtitleStyleOverride}
+          >
+            {SUBTITLE}
+          </NewAppointmentStyles.Subtitle>
+        </NewAppointmentStyles.MainTitleWrapper>
+
+        <Formik
+          initialValues={{
+            ime: '',
+            prezime: '',
+            jmbg: '',
+            datum_rodjenja: '',
+            broj_telefona: ''
+          }}
+          validationSchema={Yup.object().shape({
+            ime: Yup.string().required(VALIDACIJA_PORUKA),
+            prezime: Yup.string().required(VALIDACIJA_PORUKA),
+            jmbg: Yup.string().required(VALIDACIJA_PORUKA),
+            datum_rodjenja: Yup.string().required(VALIDACIJA_PORUKA),
+            broj_telefona: Yup.string().required(VALIDACIJA_PORUKA)
+          })}
+          onSubmit={async (_values, { setErrors, setSubmitting }) => {
+            try {
+              setSubmitting(true);
+              dodajNovuSestru(
+                _values.ime,
+                _values.prezime,
+                _values.jmbg,
+                _values.datum_rodjenja,
+                _values.broj_telefona
+              );
+            } catch (err) {
+              setSubmitting(false);
+            }
+          }}
+        >
+          {({
+            handleBlur,
+            handleChange,
+            handleSubmit,
+            values,
+            touched,
+            errors
+          }) => (
+            <form noValidate onSubmit={handleSubmit}>
+              <NewAppointmentStyles.Input
+                fullWidth
+                label={IME_PLACHEOLDER}
+                error={Boolean(touched.ime && errors.ime)}
+                helperText={touched.ime && errors.ime}
+                margin="normal"
+                name="ime"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="text"
+                value={values.ime}
+                variant="outlined"
+              />
+
+              <NewAppointmentStyles.Input
+                fullWidth
+                label={PREZIME_PLACHEOLDER}
+                error={Boolean(touched.prezime && errors.prezime)}
+                helperText={touched.prezime && errors.prezime}
+                margin="normal"
+                name="prezime"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="text"
+                value={values.prezime}
+                variant="outlined"
+              />
+
+              <NewAppointmentStyles.Input
+                fullWidth
+                label={JMBG_PLACHEOLDER}
+                error={Boolean(touched.jmbg && errors.jmbg)}
+                helperText={touched.jmbg && errors.jmbg}
+                margin="normal"
+                name="jmbg"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="text"
+                value={values.jmbg}
+                variant="outlined"
+              />
+
+              <NewAppointmentStyles.Input
+                fullWidth
+                label={DATUM_RODJENJA_PLACHEOLDER}
+                error={Boolean(touched.datum_rodjenja && errors.datum_rodjenja)}
+                helperText={touched.datum_rodjenja && errors.datum_rodjenja}
+                margin="normal"
+                name="datum_rodjenja"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="text"
+                value={values.datum_rodjenja}
+                variant="outlined"
+              />
+
+              <NewAppointmentStyles.Input
+                fullWidth
+                label={BROJ_TELEFONA_PLACHEOLDER}
+                error={Boolean(touched.broj_telefona && errors.broj_telefona)}
+                helperText={touched.broj_telefona && errors.broj_telefona}
+                margin="normal"
+                name="broj_telefona"
+                onBlur={handleBlur}
+                onChange={handleChange}
+                type="text"
+                value={values.broj_telefona}
+                variant="outlined"
+              />
+
+              <NewAppointmentStyles.AddNewTransactionButton
+                sx={ButtonStyleOverride}
+                disabled={
+                  errors.ime ||
+                  errors.prezime ||
+                  errors.jmbg ||
+                  errors.datum_rodjenja ||
+                  errors.broj_telefona
+                    ? true
+                    : false
+                }
+                color="primary"
+                type="submit"
+                fullWidth
+                size="large"
+                variant="contained"
+              >
+                {SUBMIT_BUTTON_PLACEHOLDER}
+              </NewAppointmentStyles.AddNewTransactionButton>
+            </form>
+          )}
+        </Formik>
+      </NewAppointmentStyles.DialogInnerWrapper>
+    </NewAppointmentStyles.DialogWrapper>
+  );
+};

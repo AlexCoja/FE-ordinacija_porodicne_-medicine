@@ -5,12 +5,15 @@ import { DodajTerminTipovi } from '@/components/Dashboards/ZakazaniTerminiSadrza
 import { API_URL, BASE_URL } from './api.constants';
 import { IzbrisanTerminTipovi } from '@/components/Dashboards/ZakazaniTerminiSadrzaj/ZakazaniTermini/ZakazaniTerminiTabela/IzbrisiTermin/types';
 import { DodajNovuDijagnozuTip } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/DodajNovuDijagnozu/types';
-import { PregledTipovi } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/KreirajPregled/types';
-import { BrisiDijagnozuTip } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/BrisiDijagnozu/types';
 import {
-  BrisiPregledTip,
-  BrisiPregledTipovi
-} from '@/components/Dashboards/ObavljeniPreglediSadrzaj/ObavljeniPregledi/ObavljeniPreglediTabela/BrisiPregled/types';
+  DoktorTipovi,
+  PregledTipovi
+} from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/KreirajPregled/types';
+import { BrisiDijagnozuTip } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/BrisiDijagnozu/types';
+import { BrisiPregledTip } from '@/components/Dashboards/ObavljeniPreglediSadrzaj/ObavljeniPregledi/ObavljeniPreglediTabela/BrisiPregled/types';
+import { DoktoriTipovi } from '@/components/Dashboards/DoktoriSadrzaj/Doktori/DoktoriTabela/DodajNovogDoktora/types';
+import { PacijentiTipovi } from '@/components/Dashboards/PacijentiSadrzaj/Pacijenti/PacijentiTabela/DodajNovogPacijenta/types';
+import { SestreTipovi } from '@/components/Dashboards/SestreSadrzaj/Sestre/SestreTabela/DodajNovuSestru/types';
 
 export class APIService {
   public static izbrisiTermin = async (termin: IzbrisanTerminTipovi) => {
@@ -230,6 +233,117 @@ export class APIService {
 
     const response = await fetch(
       `${BASE_URL + API_URL.brisiPregled}/${pregled.id}`,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static brisiDoktora = async (id: string) => {
+    const requestOptions = {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      `${BASE_URL + API_URL.brisiDoktora}/${id}`,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static dodajNovogDoktora = async (doktor: DoktoriTipovi) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      },
+      body: JSON.stringify(doktor)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.dodajNovogDoktora,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static dodajNovogPacijenta = async (pacijent: PacijentiTipovi) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      },
+      body: JSON.stringify(pacijent)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.dodajNovogPacijenta,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static brisiPacijenta = async (id: string) => {
+    const requestOptions = {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      `${BASE_URL + API_URL.brisiPacijenta}/${id}`,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static dodajNovuSestru = async (sestra: SestreTipovi) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      },
+      body: JSON.stringify(sestra)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.dodajNovuSestru,
+      requestOptions
+    );
+
+    return await response.json();
+  };
+
+  public static brisiSestru = async (id: string) => {
+    const requestOptions = {
+      method: 'DELETE',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
+    };
+
+    const response = await fetch(
+      `${BASE_URL + API_URL.brisiSestru}/${id}`,
       requestOptions
     );
 

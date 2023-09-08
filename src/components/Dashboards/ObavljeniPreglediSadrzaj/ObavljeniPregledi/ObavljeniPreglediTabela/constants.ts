@@ -2,7 +2,8 @@ export const TABLE_HEADERS = [
   'Ime Pacijenta',
   'Ime Doktora',
   'Data dijagnoza',
-  'Datum pregleda'
+  'Datum pregleda',
+  ''
 ];
 
 export const PRAZAN_NIZ_PREGLED = [

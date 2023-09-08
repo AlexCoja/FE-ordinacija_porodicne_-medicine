@@ -14,16 +14,15 @@ export type PacijentiTipovi = [
   }
 ];
 
-export type DoktorTipovi = [
-  {
-    id: string;
-    ime: string;
-    prezime: string;
-    jmbg: string;
-    datum_rodjenja: string;
-    broj_telefona: string;
-  }
-];
+export type DoktorTipovi = {
+  id: string;
+  ime: string;
+  prezime: string;
+  jmbg: string;
+  datum_rodjenja: string;
+  broj_telefona: string;
+  createdAt: string;
+};
 
 export type DijagnozaTipovi = [
   {

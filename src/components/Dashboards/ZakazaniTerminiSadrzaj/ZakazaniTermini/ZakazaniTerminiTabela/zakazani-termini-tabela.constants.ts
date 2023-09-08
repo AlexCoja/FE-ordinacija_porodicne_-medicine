@@ -4,7 +4,8 @@ export const STATUS_LABEL = 'Status';
 export const TABLE_HEADERS = [
   'Ime Pacijenta',
   'Ime Medicinske Sestre',
-  'Zakazani datum'
+  'Zakazani datum',
+  ''
 ];
 
 export const EMPTY_ZAKAZIVANJE_TERMINA_STATE = [
