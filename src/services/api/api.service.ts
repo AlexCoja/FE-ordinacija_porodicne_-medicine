@@ -1,48 +1,47 @@
 // Types //
-import {
-  AddNewUserTypes,
-  LoginDataParams,
-  RegisterDataParams
-} from './api.types';
+import { DodajTerminTipovi } from '@/components/Dashboards/ZakazaniTerminiSadrzaj/ZakazaniTermini/ZakazaniTerminiTabela/DodajNoviTermin/types';
 
 // Consatns //
 import { API_URL, BASE_URL } from './api.constants';
+import { IzbrisanTerminTipovi } from '@/components/Dashboards/ZakazaniTerminiSadrzaj/ZakazaniTermini/ZakazaniTerminiTabela/IzbrisiTermin/types';
+import { DodajNovuDijagnozuTip } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/DodajNovuDijagnozu/types';
 
 export class APIService {
-  /*    >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> ZAKAZIVANJE PREGLEDA  <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<  */
-
-  public static banUser = async (jwtToken: string, userId: string) => {
+  public static izbrisiTermin = async (termin: IzbrisanTerminTipovi) => {
     const requestOptions = {
-      method: 'PATCH',
+      method: 'DELETE',
       headers: {
+        'Content-Type': 'application/json',
         Accept: '*/*',
-        Authorization: `Bearer ${jwtToken}`,
-        'Accept-Encoding': 'gzip, deflate, br',
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ userId: userId })
+        'Accept-Encoding': 'gzip, deflate, br'
+      }
     };
 
-    const response = await fetch(BASE_URL + API_URL.banUser, requestOptions);
+    const response = await fetch(
+      `${BASE_URL + API_URL.izbrisiTermin}/${termin.id}`,
+      requestOptions
+    );
+
     return await response.json();
   };
 
-  public static addNewUser = async (
-    jwtToken: string,
-    AddNewUserData: AddNewUserTypes
+  public static dodajNoviTermin = async (
+    NoviTerminPodaci: DodajTerminTipovi
   ) => {
     const requestOptions = {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
         Accept: '*/*',
-        Authorization: `Bearer ${jwtToken}`,
         'Accept-Encoding': 'gzip, deflate, br'
       },
-      body: JSON.stringify(AddNewUserData)
+      body: JSON.stringify(NoviTerminPodaci)
     };
 
-    const response = await fetch(BASE_URL + API_URL.addNewUser, requestOptions);
+    const response = await fetch(
+      BASE_URL + API_URL.dodajNoviTermin,
+      requestOptions
+    );
 
     return await response.json();
   };
@@ -98,6 +97,45 @@ export class APIService {
       BASE_URL + API_URL.dohvatiSveSestre,
       requestOptions
     );
+    return await response.json();
+  };
+
+  public static dohvatiSveDijagnoze = async () => {
+    const requestOptions = {
+      method: 'GET',
+      headers: {
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br',
+        'Content-Type': 'application/json',
+        'Access-Control-Allow-Origin': '*'
+      }
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.dohvatiSveDijagnoze,
+      requestOptions
+    );
+    return await response.json();
+  };
+
+  public static dodajNovuDijagnozu = async (
+    novaDijagnoza: DodajNovuDijagnozuTip
+  ) => {
+    const requestOptions = {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: '*/*',
+        'Accept-Encoding': 'gzip, deflate, br'
+      },
+      body: JSON.stringify(novaDijagnoza)
+    };
+
+    const response = await fetch(
+      BASE_URL + API_URL.dodajNovuDijagnozu,
+      requestOptions
+    );
+
     return await response.json();
   };
 }

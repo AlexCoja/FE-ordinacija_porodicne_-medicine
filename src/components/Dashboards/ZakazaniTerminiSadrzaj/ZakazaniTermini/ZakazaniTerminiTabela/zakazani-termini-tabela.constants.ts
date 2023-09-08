@@ -15,3 +15,7 @@ export const EMPTY_ZAKAZIVANJE_TERMINA_STATE = [
     zakazaniDatum: ''
   }
 ];
+
+export const PRAZNA_STATE_ZA_BRISANJE = {
+  id: ''
+};

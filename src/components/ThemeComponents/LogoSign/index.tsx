@@ -11,7 +11,7 @@ const LogoWrapper = styled.div`
 function Logo() {
   return (
     <LogoWrapper>
-      <img src={logo} alt="" />
+      <img src={logo} alt="" style={{ width: '200px', height: '100%' }} />
     </LogoWrapper>
   );
 }

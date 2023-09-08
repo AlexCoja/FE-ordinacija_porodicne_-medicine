@@ -31,9 +31,41 @@ const menuItems = () => {
           link: '/dashboard/zakazani-pregledi'
         },
         {
-          name: 'Doktor',
-          link: '/dashboard/doktor',
-          icon: AnalyticsTwoToneIcon
+          name: 'Doktorska sekcija',
+          icon: AnalyticsTwoToneIcon,
+          items: [
+            {
+              name: 'Obavi pregled',
+              link: '/dashboard/obavi-pregled',
+              icon: AnalyticsTwoToneIcon
+            },
+            {
+              name: 'Obavljeni pregledi',
+              link: '/dashboard/pregledi',
+              icon: AnalyticsTwoToneIcon
+            }
+          ]
+        },
+        {
+          name: 'Podaci ambulante',
+          icon: AnalyticsTwoToneIcon,
+          items: [
+            {
+              name: 'Lista Doktora',
+              link: '/dashboard/doktori',
+              icon: AnalyticsTwoToneIcon
+            },
+            {
+              name: 'Lista Sestara',
+              link: '/dashboard/sestre',
+              icon: AnalyticsTwoToneIcon
+            },
+            {
+              name: 'Lista Pacijenata',
+              link: '/dashboard/pacijenti',
+              icon: AnalyticsTwoToneIcon
+            }
+          ]
         }
       ]
     }

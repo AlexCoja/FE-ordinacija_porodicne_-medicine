@@ -4,42 +4,44 @@ import * as Yup from 'yup';
 
 /* Hooks */
 import { useSnackbar } from 'notistack';
-import { useAddNewAddress } from './hook';
+import { useDodajNovuDijagnozuHook } from './hooks';
 
 /* Types */
-import { AddNewAddressesTypes } from './AddNewAddresses.type';
+import { DodajNovuDijagnozuTipovi } from './types';
 
 /* Constants  */
 import {
-  ADDRESS_PLACEHOLDER,
-  ADDRESS_REQUIRED_MESSAGE,
   BANNER_SUCCESS_MESSAGE,
+  DATUM_ZAKAZIVANJA_VALIDACIJA,
+  INPUT_PLACEHOLDER,
   MAIN_TITLE,
-  REQUEST_BUTTON_PLACEHOLDER,
+  SUBMIT_BUTTON_PLACEHOLDER,
   SUBTITLE
-} from './AddNewAddresses.constants';
+} from './constants';
 
 /*  Styles  */
-import AddNewAddressesStyles, {
+import NewAppointmentStyles, {
   ButtonStyleOverride,
   DialogWrapperStyleOverride,
   MainTitleStyleOverride,
   SubtitleStyleOverride
-} from './AddNewAddresses.styles';
+} from './styles';
 import { Slide } from '@mui/material';
 
-export const AddNewAddresses = ({
+export const DodajNovuDijagnozu = ({
   isOpen,
-  setIsAddNewAddress
-}: AddNewAddressesTypes) => {
+  setIsNovaDijagnoza
+}: DodajNovuDijagnozuTipovi) => {
   const { enqueueSnackbar } = useSnackbar();
-  const [addNewAddresses, { data: addNewAddressesData }] = useAddNewAddress();
+
+  const [dodajNovuDijagnozu, { data: novaDijagnoza }] =
+    useDodajNovuDijagnozuHook();
 
   const [open, setOpen] = useState(false);
 
   const handleOnModalClose = () => {
     setOpen(false);
-    setIsAddNewAddress(false);
+    setIsNovaDijagnoza(false);
   };
 
   useEffect(() => {
@@ -49,7 +51,7 @@ export const AddNewAddresses = ({
   }, [isOpen]);
 
   useEffect(() => {
-    if (addNewAddressesData) {
+    if (novaDijagnoza) {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -65,83 +67,80 @@ export const AddNewAddresses = ({
         window.location.reload();
       }, 800);
     }
-  }, [addNewAddressesData]);
+  }, [novaDijagnoza]);
 
   return (
-    <AddNewAddressesStyles.DialogWrapper
+    <NewAppointmentStyles.DialogWrapper
       open={open}
       maxWidth="sm"
       fullWidth
       keepMounted
       onClose={handleOnModalClose}
     >
-      <AddNewAddressesStyles.DialogInnerWrapper sx={DialogWrapperStyleOverride}>
-        <AddNewAddressesStyles.MainTitleWrapper>
-          <AddNewAddressesStyles.MainTitle
+      <NewAppointmentStyles.DialogInnerWrapper sx={DialogWrapperStyleOverride}>
+        <NewAppointmentStyles.MainTitleWrapper>
+          <NewAppointmentStyles.MainTitle
             variant="h2"
             sx={MainTitleStyleOverride}
           >
             {MAIN_TITLE}
-          </AddNewAddressesStyles.MainTitle>
-          <AddNewAddressesStyles.Subtitle
+          </NewAppointmentStyles.MainTitle>
+          <NewAppointmentStyles.Subtitle
             variant="h5"
             color="text.secondary"
             fontWeight="normal"
             sx={SubtitleStyleOverride}
           >
             {SUBTITLE}
-          </AddNewAddressesStyles.Subtitle>
-        </AddNewAddressesStyles.MainTitleWrapper>
+          </NewAppointmentStyles.Subtitle>
+        </NewAppointmentStyles.MainTitleWrapper>
 
         <Formik
           initialValues={{
-            address: '',
-            submit: null
+            naziv_dijagnoze: ''
           }}
           validationSchema={Yup.object().shape({
-            address: Yup.string().max(255).required(ADDRESS_REQUIRED_MESSAGE)
+            naziv_dijagnoze: Yup.string().required(DATUM_ZAKAZIVANJA_VALIDACIJA)
           })}
-          onSubmit={async (_values, { setErrors, setSubmitting }) => {
+          onSubmit={async (_values, { setSubmitting }) => {
             try {
               setSubmitting(true);
-              addNewAddresses(_values.address);
+              dodajNovuDijagnozu(_values.naziv_dijagnoze);
             } catch (err) {
-              setErrors({ submit: err.message });
               setSubmitting(false);
             }
           }}
         >
-          {({ handleBlur, handleChange, handleSubmit, values }) => (
+          {({ handleBlur, handleChange, handleSubmit, values, errors }) => (
             <form noValidate onSubmit={handleSubmit}>
-              <AddNewAddressesStyles.AddressField
-                name="address"
+              <NewAppointmentStyles.Input
+                placeholder={INPUT_PLACEHOLDER}
+                name="naziv_dijagnoze"
                 onBlur={handleBlur}
                 onChange={handleChange}
-                value={values.address}
-                placeholder={ADDRESS_PLACEHOLDER}
-                maxRows={25}
+                value={values.naziv_dijagnoze}
                 style={{
                   width: '100%',
-                  paddingBottom: '30px',
+                  paddingBottom: '130px',
                   marginBottom: '10px'
                 }}
               />
 
-              <AddNewAddressesStyles.AddNewAddressesButton
+              <NewAppointmentStyles.AddNewTransactionButton
                 sx={ButtonStyleOverride}
-                disabled={values.address !== '' ? false : true}
+                disabled={errors.naziv_dijagnoze ? true : false}
                 color="primary"
                 type="submit"
                 fullWidth
                 size="large"
                 variant="contained"
               >
-                {REQUEST_BUTTON_PLACEHOLDER}
-              </AddNewAddressesStyles.AddNewAddressesButton>
+                {SUBMIT_BUTTON_PLACEHOLDER}
+              </NewAppointmentStyles.AddNewTransactionButton>
             </form>
           )}
         </Formik>
-      </AddNewAddressesStyles.DialogInnerWrapper>
-    </AddNewAddressesStyles.DialogWrapper>
+      </NewAppointmentStyles.DialogInnerWrapper>
+    </NewAppointmentStyles.DialogWrapper>
   );
 };

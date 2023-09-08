@@ -1,11 +1,12 @@
 import {
   Box,
-  TextareaAutosize,
+  TextField,
   Typography,
   Container,
   Dialog,
   Button,
-  styled
+  styled,
+  TextareaAutosize
 } from '@mui/material';
 
 const LinearGradient =
@@ -36,23 +37,23 @@ const MainWrapper = styled(Container)(
 const MainTitleWrapper = styled(Box)();
 const MainTitle = styled(Typography)();
 const Subtitle = styled(Typography)();
-const AddressField = styled(TextareaAutosize)();
-const AddNewAddressesButton = styled(Button)();
+const Input = styled(TextareaAutosize)();
+const AddNewTransactionButton = styled(Button)();
 const DialogInnerWrapper = styled(Box)();
 
-const AddNewAddressesStyles = {
+const NewAppointmentStyles = {
   MainContent,
   DialogWrapper,
   MainWrapper,
   MainTitleWrapper,
   MainTitle,
   Subtitle,
-  AddressField,
-  AddNewAddressesButton,
-  DialogInnerWrapper
+  AddNewTransactionButton,
+  DialogInnerWrapper,
+  Input
 };
 
-export default AddNewAddressesStyles;
+export default NewAppointmentStyles;
 
 export const ButtonStyleOverride = {
   mt: 3,
@@ -72,5 +73,7 @@ export const SubtitleStyleOverride = {
 export const DialogWrapperStyleOverride = {
   px: 4,
   pb: 4,
-  pt: 5
+  pt: 5,
+  overflow: 'scroll',
+  scrollBehavior: 'smooth'
 };

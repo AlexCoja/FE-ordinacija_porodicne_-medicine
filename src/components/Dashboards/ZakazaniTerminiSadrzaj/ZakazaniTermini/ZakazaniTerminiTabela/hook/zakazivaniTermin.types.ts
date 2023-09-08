@@ -1,6 +1,6 @@
 export type TipoviZaPodatke = {
   id: string;
-  nazivPacijenta: string;
+  nazivPacijenta?: string;
   nazivSestre?: string;
-  zakazaniDatum: string;
+  zakazaniDatum?: string;
 };

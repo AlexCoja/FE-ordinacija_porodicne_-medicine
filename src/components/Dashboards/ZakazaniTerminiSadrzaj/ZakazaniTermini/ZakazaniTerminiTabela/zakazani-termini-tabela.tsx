@@ -4,7 +4,9 @@ import { ChangeEvent, useEffect, useState } from 'react';
 import { useZakazaniTerminiHook } from './hook';
 
 // Components //
-import { AddNewAddresses } from './AddNewAddresses';
+import { DodajNoviTermin } from './DodajNoviTermin';
+import PlusIcon from '@mui/icons-material/AddCircleOutlineTwoTone';
+import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 
 // Types //
 import { TipoviZaPodatke } from './hook/zakazivaniTermin.types';
@@ -13,7 +15,8 @@ import { TipoviZaPodatke } from './hook/zakazivaniTermin.types';
 import {
   TABLE_HEADERS,
   NOVI_PREGLED_BUTTON_TEXT,
-  EMPTY_ZAKAZIVANJE_TERMINA_STATE
+  EMPTY_ZAKAZIVANJE_TERMINA_STATE,
+  PRAZNA_STATE_ZA_BRISANJE
 } from './zakazani-termini-tabela.constants';
 
 // Styles //
@@ -31,19 +34,24 @@ import {
   CardHeader,
   useTheme,
   Box,
-  Button
+  Button,
+  Tooltip,
+  IconButton
 } from '@mui/material';
-import PlusIcon from '@mui/icons-material/AddCircleOutlineTwoTone';
+import { IzbrisiTermin } from './IzbrisiTermin';
 
 export const ZakazaniTerminiTabela = () => {
   const [dohvatiSveZakazaneTermine, { data: zakazaniTermini }] =
     useZakazaniTerminiHook();
   const theme = useTheme();
 
-  const [addressPool, setAddressPool] = useState<TipoviZaPodatke[]>(
-    EMPTY_ZAKAZIVANJE_TERMINA_STATE
+  const [listaZakazanihTermina, setListuZakazanihTermina] = useState<
+    TipoviZaPodatke[]
+  >(EMPTY_ZAKAZIVANJE_TERMINA_STATE);
+  const [isNewTermin, setIsNewTermin] = useState(false);
+  const [izbrisanTermin, setIzbrisanTermin] = useState<TipoviZaPodatke>(
+    PRAZNA_STATE_ZA_BRISANJE
   );
-  const [isAddNewAddress, setIsAddNewAddress] = useState(false);
 
   const [page, setPage] = useState<number>(0);
   const [limit, setLimit] = useState<number>(5);
@@ -64,11 +72,19 @@ export const ZakazaniTerminiTabela = () => {
     setLimit(parseInt(event.target.value));
   };
 
-  const handleAddNewAddress = () => {
-    setIsAddNewAddress(true);
+  const handleAddNewTermin = () => {
+    setIsNewTermin(true);
   };
 
-  const paginatedTableData = applyPagination(addressPool, page, limit);
+  const handledIzbrisanTermin = (id: string) => {
+    setIzbrisanTermin({ id: id });
+  };
+
+  const paginatedTableData = applyPagination(
+    listaZakazanihTermina,
+    page,
+    limit
+  );
 
   useEffect(() => {
     dohvatiSveZakazaneTermine();
@@ -76,7 +92,7 @@ export const ZakazaniTerminiTabela = () => {
 
   useEffect(() => {
     if (zakazaniTermini) {
-      setAddressPool(
+      setListuZakazanihTermina(
         zakazaniTermini.length
           ? zakazaniTermini
           : EMPTY_ZAKAZIVANJE_TERMINA_STATE
@@ -87,7 +103,7 @@ export const ZakazaniTerminiTabela = () => {
   return (
     <>
       <Button
-        onClick={handleAddNewAddress}
+        onClick={handleAddNewTermin}
         color="primary"
         size="small"
         startIcon={<PlusIcon />}
@@ -164,6 +180,23 @@ export const ZakazaniTerminiTabela = () => {
                         {tableData.zakazaniDatum.substring(0, 10)}
                       </Typography>
                     </TableCell>
+                    <TableCell align="center">
+                      <Tooltip title={'Izbrisi termin'} arrow>
+                        <IconButton
+                          sx={{
+                            '&:hover': {
+                              background: theme.colors.error.lighter
+                            },
+                            color: theme.palette.error.main
+                          }}
+                          color="inherit"
+                          size="small"
+                          onClick={() => handledIzbrisanTermin(tableData.id)}
+                        >
+                          <DeleteTwoToneIcon fontSize="small" />
+                        </IconButton>
+                      </Tooltip>
+                    </TableCell>
                   </TableRow>
                 );
               })}
@@ -173,7 +206,7 @@ export const ZakazaniTerminiTabela = () => {
         <Box p={2}>
           <TablePagination
             component="div"
-            count={addressPool.length}
+            count={listaZakazanihTermina.length}
             onPageChange={handlePageChange}
             onRowsPerPageChange={handleLimitChange}
             page={page}
@@ -183,11 +216,17 @@ export const ZakazaniTerminiTabela = () => {
         </Box>
       </Card>
 
-      {/* Invoke AddNewAddress modal */}
-      {isAddNewAddress ? (
-        <AddNewAddresses
+      {/* Invoke DodajNoviTermin modal */}
+      {isNewTermin ? (
+        <DodajNoviTermin isOpen={true} setIsNewTermin={setIsNewTermin} />
+      ) : null}
+
+      {/* Invoke BanUser modal */}
+      {izbrisanTermin !== PRAZNA_STATE_ZA_BRISANJE ? (
+        <IzbrisiTermin
           isOpen={true}
-          setIsAddNewAddress={setIsAddNewAddress}
+          id={izbrisanTermin.id}
+          setIzbrisanTermin={setIzbrisanTermin}
         />
       ) : null}
     </>
