@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
+import { Slide } from '@mui/material';
+import { useMutation } from '@apollo/client';
 
 /* Hooks */
 import { useSnackbar } from 'notistack';
-import { useDodajNovogDoktoraHook } from './hooks';
 
 /* Types */
 import { DodajNovogDrTipovi } from './types';
+import KREIRAJ_NOVI_UNOS_DOKTORA from '@/graphql/mutations/kreirajNoviUnosDoktora';
 
 /* Constants  */
 import {
@@ -30,7 +32,6 @@ import NewAppointmentStyles, {
   MainTitleStyleOverride,
   SubtitleStyleOverride
 } from './styles';
-import { Slide } from '@mui/material';
 
 export const DodajNovogDoktora = ({
   isOpen,
@@ -38,22 +39,8 @@ export const DodajNovogDoktora = ({
 }: DodajNovogDrTipovi) => {
   const { enqueueSnackbar } = useSnackbar();
 
-  const [dodajNovogDoktora, { data: noviDoktor }] = useDodajNovogDoktoraHook();
-  const [open, setOpen] = useState(false);
-
-  const handleOnModalClose = () => {
-    setOpen(false);
-    setIsNoviDr(false);
-  };
-
-  useEffect(() => {
-    if (isOpen) {
-      setOpen(true);
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (noviDoktor) {
+  const [kreirajNovogDoktora] = useMutation(KREIRAJ_NOVI_UNOS_DOKTORA, {
+    onCompleted: () => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -68,8 +55,32 @@ export const DodajNovogDoktora = ({
       setTimeout(() => {
         window.location.reload();
       }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
     }
-  }, [noviDoktor]);
+  });
+
+  const [open, setOpen] = useState(false);
+
+  const handleOnModalClose = () => {
+    setOpen(false);
+    setIsNoviDr(false);
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      setOpen(true);
+    }
+  }, [isOpen]);
 
   return (
     <NewAppointmentStyles.DialogWrapper
@@ -115,13 +126,16 @@ export const DodajNovogDoktora = ({
           onSubmit={async (_values, { setErrors, setSubmitting }) => {
             try {
               setSubmitting(true);
-              dodajNovogDoktora(
-                _values.ime,
-                _values.prezime,
-                _values.jmbg,
-                _values.datum_rodjenja,
-                _values.broj_telefona
-              );
+
+              kreirajNovogDoktora({
+                variables: {
+                  ime: _values.ime,
+                  prezime: _values.prezime,
+                  jmbg: _values.jmbg,
+                  datumRodjenja: _values.datum_rodjenja,
+                  brojTelefona: _values.broj_telefona
+                }
+              });
             } catch (err) {
               setSubmitting(false);
             }

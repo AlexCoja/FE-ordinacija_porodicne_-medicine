@@ -22,6 +22,4 @@ export const PRAZNA_LISTA = [
   }
 ];
 
-export const PRAZNA_STATE_ZA_BRISANJE = {
-  id: ''
-};
+export const PRAZNA_STATE_ZA_BRISANJE = '';

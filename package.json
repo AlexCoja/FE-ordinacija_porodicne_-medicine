@@ -9,6 +9,7 @@
   },
   "private": true,
   "dependencies": {
+    "@apollo/client": "^3.9.6",
     "@auth0/auth0-spa-js": "^1.19.2",
     "@emotion/cache": "11.6.0",
     "@emotion/react": "11.7.0",
@@ -52,6 +53,8 @@
     "formik": "2.2.9",
     "formik-mui": "^4.0.0-alpha.3",
     "formik-mui-lab": "^1.0.0-alpha.3",
+    "graphql": "^16.8.1",
+    "graphql-request": "^6.1.0",
     "gsap": "^3.9.1",
     "i18next-browser-languagedetector": "6.1.2",
     "jsonwebtoken": "8.5.1",

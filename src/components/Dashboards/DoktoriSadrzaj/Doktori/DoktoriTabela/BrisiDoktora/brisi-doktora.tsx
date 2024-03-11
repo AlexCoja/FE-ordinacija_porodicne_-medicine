@@ -1,11 +1,12 @@
+import { useMutation } from '@apollo/client';
 import { forwardRef, ReactElement, Ref, useEffect, useState } from 'react';
 
 /*  Hooks  */
-import { useBrisiDoktoraHook } from '../hook/useBrisiDoktoraHook';
 import { useSnackbar } from 'notistack';
 
 /* Types */
 import { BrisiDoktoraTipovi } from './types';
+import IZBRISI_DOKTORA from '@/graphql/mutations/izbrisiDoktora';
 
 /* Constants */
 import {
@@ -27,7 +28,36 @@ export const BrisiDoktora = ({
   id,
   setBrisiDoktora
 }: BrisiDoktoraTipovi) => {
-  const [brisiDoktora, { data: doktor }] = useBrisiDoktoraHook();
+  const [izbrisiDoktora] = useMutation(IZBRISI_DOKTORA, {
+    onCompleted: () => {
+      enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
+        variant: 'success',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
+
+      setOpen(false);
+      setTimeout(() => {
+        window.location.reload();
+      }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
+    }
+  });
+
   const { enqueueSnackbar } = useSnackbar();
   const [open, setOpen] = useState(false);
 
@@ -44,31 +74,12 @@ export const BrisiDoktora = ({
   };
 
   const handleIzbrisiTermin = () => {
-    brisiDoktora(id);
+    izbrisiDoktora({ variables: { izbrisiDoktoraId: id } });
   };
 
   useEffect(() => {
     setOpen(isOpen);
   }, [isOpen]);
-
-  useEffect(() => {
-    if (doktor) {
-      enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
-        variant: 'success',
-        anchorOrigin: {
-          vertical: 'bottom',
-          horizontal: 'right'
-        },
-        autoHideDuration: 3000,
-        TransitionComponent: Slide
-      });
-
-      setOpen(false);
-      setTimeout(() => {
-        window.location.reload();
-      }, 800);
-    }
-  }, [doktor]);
 
   return (
     <DeleteAppointmentStyles.DialogWrapper

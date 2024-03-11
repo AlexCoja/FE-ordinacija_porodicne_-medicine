@@ -20,6 +20,7 @@ import { SnackbarProvider } from 'notistack';
 import { AuthConsumer, AuthProvider } from 'src/contexts/JWTAuthContext';
 import 'src/global.css';
 import 'src/reset.css';
+import ApolloProviderContext from '@/graphql/ApolloProviderContext';
 
 const clientSideEmotionCache = createEmotionCache();
 
@@ -38,41 +39,43 @@ function MyApp(props: MyAppProps) {
   useScrollTop();
 
   return (
-    <CacheProvider value={emotionCache}>
-      <Head>
-        <title>Ordinacija porodične medicine</title>
-        <meta
-          name="viewport"
-          content="width=device-width, initial-scale=1, shrink-to-fit=no"
-        />
-      </Head>
-      <SidebarProvider>
-        <ThemeProvider>
-          <LocalizationProvider dateAdapter={AdapterDateFns}>
-            <AuthProvider>
-              <SnackbarProvider
-                maxSnack={6}
-                anchorOrigin={{
-                  vertical: 'bottom',
-                  horizontal: 'right'
-                }}
-              >
-                <CssBaseline />
-                <AuthConsumer>
-                  {(auth) =>
-                    !auth.isInitialized ? (
-                      <Loader />
-                    ) : (
-                      getLayout(<Component {...pageProps} />)
-                    )
-                  }
-                </AuthConsumer>
-              </SnackbarProvider>
-            </AuthProvider>
-          </LocalizationProvider>
-        </ThemeProvider>
-      </SidebarProvider>
-    </CacheProvider>
+    <ApolloProviderContext>
+      <CacheProvider value={emotionCache}>
+        <Head>
+          <title>Kuća zdravlja Ličanin </title>
+          <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1, shrink-to-fit=no"
+          />
+        </Head>
+        <SidebarProvider>
+          <ThemeProvider>
+            <LocalizationProvider dateAdapter={AdapterDateFns}>
+              <AuthProvider>
+                <SnackbarProvider
+                  maxSnack={6}
+                  anchorOrigin={{
+                    vertical: 'bottom',
+                    horizontal: 'right'
+                  }}
+                >
+                  <CssBaseline />
+                  <AuthConsumer>
+                    {(auth) =>
+                      !auth.isInitialized ? (
+                        <Loader />
+                      ) : (
+                        getLayout(<Component {...pageProps} />)
+                      )
+                    }
+                  </AuthConsumer>
+                </SnackbarProvider>
+              </AuthProvider>
+            </LocalizationProvider>
+          </ThemeProvider>
+        </SidebarProvider>
+      </CacheProvider>
+    </ApolloProviderContext>
   );
 }
 

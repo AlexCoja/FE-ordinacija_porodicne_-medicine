@@ -1,7 +1,5 @@
+import { useQuery } from '@apollo/client';
 import { ChangeEvent, useEffect, useState } from 'react';
-
-// Hooks //
-import { useDohvatiListuDoktoraHook } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/KreirajPregled/hooks/dohvatiListuDoktora.hook';
 
 // Components //
 import { DodajNovogDoktora } from './DodajNovogDoktora';
@@ -11,6 +9,7 @@ import { BrisiDoktora } from './BrisiDoktora';
 
 // Types //
 import { DoktorTipovi } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/KreirajPregled/types';
+import DOHVATI_LISTU_DOKTORA from '@/graphql/queries/dohvatiListuDoktora';
 
 // Constants //
 import {
@@ -40,7 +39,10 @@ import {
 } from '@mui/material';
 
 export const DoktoriTabela = () => {
-  const [dohvatiListuDoktora, { data: doktori }] = useDohvatiListuDoktoraHook();
+  const { data: doktorPodaci } = useQuery(DOHVATI_LISTU_DOKTORA, {
+    fetchPolicy: 'no-cache'
+  });
+
   const theme = useTheme();
 
   const [listaDoktora, setListaDoktora] =
@@ -79,14 +81,10 @@ export const DoktoriTabela = () => {
   const paginatedTableData = applyPagination(listaDoktora, page, limit);
 
   useEffect(() => {
-    dohvatiListuDoktora();
-  }, []);
-
-  useEffect(() => {
-    if (doktori) {
-      setListaDoktora(doktori.data);
+    if (doktorPodaci?.listaSvihDoktora.length) {
+      setListaDoktora(doktorPodaci.listaSvihDoktora);
     }
-  }, [doktori]);
+  }, [doktorPodaci]);
 
   return (
     <>

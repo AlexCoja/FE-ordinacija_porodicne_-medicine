@@ -11,14 +11,14 @@ export const Home = () => {
     <MainWrapper>
       <WelcomeLogo src={logo} alt="..." />
       <Heading as="h1" size="xl" style={{ marginBottom: '10rem' }}>
-        {'Ordinacija porodične medicine'}
+        {'Kuća Zdravlja Ličanin'}
       </Heading>
       <ButtonDashPrimary
         onClick={() => {
           router.push('/dashboard/zakazani-pregledi');
         }}
       >
-        Udji u ordinaciju
+        Prijavi se
       </ButtonDashPrimary>
     </MainWrapper>
   );
