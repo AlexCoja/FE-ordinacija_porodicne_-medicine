@@ -1,14 +1,14 @@
 import { ChangeEvent, useEffect, useState } from 'react';
-
-// Hooks //
-import { useDohvatiSvePregledeHook } from './hook';
+import { useQuery } from '@apollo/client';
+import moment from 'moment';
 
 // Components //
 import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 import { BrisiPregled } from './BrisiPregled';
 
 // Types //
-import { PreglediTypes } from './hook/types';
+import { PreglediTypes } from './types';
+import DOHVATI_LISTU_PREGLEDA from '@/graphql/queries/dohvatiListuPregleda';
 
 // Constants //
 import {
@@ -37,9 +37,11 @@ import {
 } from '@mui/material';
 
 export const ObavljeniPreglediTabela = () => {
-  const [dohvatiSvePreglede, { data: obavljeniPregledi }] =
-    useDohvatiSvePregledeHook();
   const theme = useTheme();
+
+  const { data: preglediData } = useQuery(DOHVATI_LISTU_PREGLEDA, {
+    fetchPolicy: 'no-cache'
+  });
 
   const [listaPregleda, setListaPregleda] =
     useState<PreglediTypes[]>(PRAZAN_NIZ_PREGLED);
@@ -73,14 +75,10 @@ export const ObavljeniPreglediTabela = () => {
   const paginatedTableData = applyPagination(listaPregleda, page, limit);
 
   useEffect(() => {
-    dohvatiSvePreglede();
-  }, []);
-
-  useEffect(() => {
-    if (obavljeniPregledi) {
-      setListaPregleda(obavljeniPregledi);
+    if (preglediData?.listaSvihPregleda.length) {
+      setListaPregleda(preglediData?.listaSvihPregleda);
     }
-  }, [obavljeniPregledi]);
+  }, [preglediData]);
 
   return (
     <>
@@ -112,9 +110,7 @@ export const ObavljeniPreglediTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.nazivPacijenta
-                          ? tableData.nazivPacijenta
-                          : '-'}
+                        {tableData.Pacijent ? tableData.Pacijent : '-'}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
@@ -125,7 +121,7 @@ export const ObavljeniPreglediTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.nazivDoktora ? tableData.nazivDoktora : '-'}
+                        {tableData.Doktor ? tableData.Doktor : '-'}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
@@ -136,9 +132,7 @@ export const ObavljeniPreglediTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.nazivDijagnoze
-                          ? tableData.nazivDijagnoze
-                          : '-'}
+                        {tableData.Dijagnoza ? tableData.Dijagnoza : '-'}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
@@ -149,7 +143,10 @@ export const ObavljeniPreglediTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.createdAt.substring(0, 10)}
+                        {/* @ts-ignore */}
+                        {moment(tableData.createdAt / 1).format(
+                          'MMMM, d YYYY, h:mm a'
+                        )}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">

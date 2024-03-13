@@ -1,11 +1,12 @@
 import { forwardRef, ReactElement, Ref, useEffect, useState } from 'react';
+import { useMutation } from '@apollo/client';
 
 /*  Hooks  */
-import { useBrisiPregledHook } from '../hook/useBrisiPregledHook';
 import { useSnackbar } from 'notistack';
 
 /* Types */
 import { BrisiPregledTipovi } from './types';
+import IZBRISI_PREGLED from '@/graphql/mutations/IzbrisiPregled';
 
 /* Constants */
 import {
@@ -26,32 +27,11 @@ export const BrisiPregled = ({
   id,
   setBrisiPregled
 }: BrisiPregledTipovi) => {
-  const [brisiPregled, { data: pregled }] = useBrisiPregledHook();
   const { enqueueSnackbar } = useSnackbar();
   const [open, setOpen] = useState(false);
 
-  const Transition = forwardRef(function Transition(
-    props: TransitionProps & { children: ReactElement<any, any> },
-    ref: Ref<unknown>
-  ) {
-    return <Slide direction="down" ref={ref} {...props} />;
-  });
-
-  const handleOnClose = () => {
-    setOpen(false);
-    setBrisiPregled({ id: '' });
-  };
-
-  const handleBrisiPregled = () => {
-    brisiPregled(id);
-  };
-
-  useEffect(() => {
-    setOpen(isOpen);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (pregled) {
+  const [izbrisiPregled] = useMutation(IZBRISI_PREGLED, {
+    onCompleted: () => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -66,8 +46,39 @@ export const BrisiPregled = ({
       setTimeout(() => {
         window.location.reload();
       }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
     }
-  }, [pregled]);
+  });
+
+  const Transition = forwardRef(function Transition(
+    props: TransitionProps & { children: ReactElement<any, any> },
+    ref: Ref<unknown>
+  ) {
+    return <Slide direction="down" ref={ref} {...props} />;
+  });
+
+  const handleOnClose = () => {
+    setOpen(false);
+    setBrisiPregled({ id: '' });
+  };
+
+  const handleBrisiPregled = () => {
+    izbrisiPregled({ variables: { izbrisiPregledId: id } });
+  };
+
+  useEffect(() => {
+    setOpen(isOpen);
+  }, [isOpen]);
 
   return (
     <DeleteAppointmentStyles.DialogWrapper

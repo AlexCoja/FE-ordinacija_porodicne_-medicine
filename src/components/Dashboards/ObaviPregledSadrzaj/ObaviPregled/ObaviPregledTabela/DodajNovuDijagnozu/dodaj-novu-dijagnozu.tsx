@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
+import { useMutation } from '@apollo/client';
 
 /* Hooks */
 import { useSnackbar } from 'notistack';
-import { useDodajNovuDijagnozuHook } from './hooks';
 
 /* Types */
 import { DodajNovuDijagnozuTipovi } from './types';
+import KREIRAJ_DIJAGNOZU from '@/graphql/mutations/kreirajDijagnozu';
 
 /* Constants  */
 import {
@@ -34,24 +35,8 @@ export const DodajNovuDijagnozu = ({
 }: DodajNovuDijagnozuTipovi) => {
   const { enqueueSnackbar } = useSnackbar();
 
-  const [dodajNovuDijagnozu, { data: novaDijagnoza }] =
-    useDodajNovuDijagnozuHook();
-
-  const [open, setOpen] = useState(false);
-
-  const handleOnModalClose = () => {
-    setOpen(false);
-    setIsNovaDijagnoza(false);
-  };
-
-  useEffect(() => {
-    if (isOpen) {
-      setOpen(true);
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (novaDijagnoza) {
+  const [kreirajNovuDijagnozu] = useMutation(KREIRAJ_DIJAGNOZU, {
+    onCompleted: () => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -66,8 +51,32 @@ export const DodajNovuDijagnozu = ({
       setTimeout(() => {
         window.location.reload();
       }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
     }
-  }, [novaDijagnoza]);
+  });
+
+  const [open, setOpen] = useState(false);
+
+  const handleOnModalClose = () => {
+    setOpen(false);
+    setIsNovaDijagnoza(false);
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      setOpen(true);
+    }
+  }, [isOpen]);
 
   return (
     <NewAppointmentStyles.DialogWrapper
@@ -105,7 +114,9 @@ export const DodajNovuDijagnozu = ({
           onSubmit={async (_values, { setSubmitting }) => {
             try {
               setSubmitting(true);
-              dodajNovuDijagnozu(_values.naziv_dijagnoze);
+              kreirajNovuDijagnozu({
+                variables: { nazivDijagnoze: _values.naziv_dijagnoze }
+              });
             } catch (err) {
               setSubmitting(false);
             }

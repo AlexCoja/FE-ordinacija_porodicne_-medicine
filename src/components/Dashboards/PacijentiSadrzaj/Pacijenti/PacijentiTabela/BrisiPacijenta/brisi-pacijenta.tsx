@@ -20,38 +20,19 @@ import DeleteAppointmentStyles from './styles';
 import CloseIcon from '@mui/icons-material/Close';
 import { Box, Button, Slide, Typography } from '@mui/material';
 import { TransitionProps } from '@mui/material/transitions';
+import { useMutation } from '@apollo/client';
+import IZBRISI_PACIJENTA from '@/graphql/mutations/izbrisiPacijenta';
 
 export const BrisiPacijenta = ({
   isOpen,
   id,
   setBrisiPacijenta
 }: BrisiPacijentaTipovi) => {
-  const [brisiPacijenta, { data: pacijent }] = useBrisiPacijntaHook();
   const { enqueueSnackbar } = useSnackbar();
   const [open, setOpen] = useState(false);
 
-  const Transition = forwardRef(function Transition(
-    props: TransitionProps & { children: ReactElement<any, any> },
-    ref: Ref<unknown>
-  ) {
-    return <Slide direction="down" ref={ref} {...props} />;
-  });
-
-  const handleOnClose = () => {
-    setOpen(false);
-    setBrisiPacijenta('');
-  };
-
-  const handleIzbrisiTermin = () => {
-    brisiPacijenta(id);
-  };
-
-  useEffect(() => {
-    setOpen(isOpen);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (pacijent) {
+  const [izbrisiPacijenta] = useMutation(IZBRISI_PACIJENTA, {
+    onCompleted: () => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -66,8 +47,39 @@ export const BrisiPacijenta = ({
       setTimeout(() => {
         window.location.reload();
       }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
     }
-  }, [pacijent]);
+  });
+
+  const Transition = forwardRef(function Transition(
+    props: TransitionProps & { children: ReactElement<any, any> },
+    ref: Ref<unknown>
+  ) {
+    return <Slide direction="down" ref={ref} {...props} />;
+  });
+
+  const handleOnClose = () => {
+    setOpen(false);
+    setBrisiPacijenta('');
+  };
+
+  const handleIzbrisiTermin = () => {
+    izbrisiPacijenta({ variables: { izbrisiPacijentaId: id } });
+  };
+
+  useEffect(() => {
+    setOpen(isOpen);
+  }, [isOpen]);
 
   return (
     <DeleteAppointmentStyles.DialogWrapper

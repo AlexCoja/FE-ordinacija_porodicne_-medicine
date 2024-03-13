@@ -1,16 +1,17 @@
 import { ChangeEvent, useEffect, useState } from 'react';
-
-// Hooks //
-import { useListaDijagnozaHook } from './hook/useListaDijagnozaHook';
+import moment from 'moment';
+import { useQuery } from '@apollo/client';
 
 // Components //
 import { DodajNovuDijagnozu } from './DodajNovuDijagnozu';
 import PlusIcon from '@mui/icons-material/AddCircleOutlineTwoTone';
 import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 import { KreirajPregled } from './KreirajPregled';
+import { BrisiDijagnozu } from './BrisiDijagnozu';
 
 /* Types */
 import { DijagnozaTipovi } from './types';
+import DOHVATI_LISTU_DIJAGNOZA from '@/graphql/queries/dohvatiListuDijagnoza';
 
 // Constants //
 import {
@@ -40,12 +41,13 @@ import {
   Tooltip,
   IconButton
 } from '@mui/material';
-import { BrisiDijagnozu } from './BrisiDijagnozu';
 
 export const ObaviPregledTabela = () => {
-  const [dohvatiSveDijagnoze, { data: listaDijagnoza }] =
-    useListaDijagnozaHook();
   const theme = useTheme();
+
+  const { data: dijagnozaPodaci } = useQuery(DOHVATI_LISTU_DIJAGNOZA, {
+    fetchPolicy: 'no-cache'
+  });
 
   const [dijagnoze, setDijagnoze] = useState<DijagnozaTipovi[]>(
     DIJAGNOZA_PRAZAN_STATE
@@ -89,14 +91,10 @@ export const ObaviPregledTabela = () => {
   const paginatedTableData = applyPagination(dijagnoze, page, limit);
 
   useEffect(() => {
-    dohvatiSveDijagnoze();
-  }, []);
-
-  useEffect(() => {
-    if (listaDijagnoza) {
-      setDijagnoze(listaDijagnoza);
+    if (dijagnozaPodaci?.listaSvihDijagnoza.length) {
+      setDijagnoze(dijagnozaPodaci?.listaSvihDijagnoza);
     }
-  }, [listaDijagnoza]);
+  }, [dijagnozaPodaci]);
 
   return (
     <>
@@ -186,7 +184,10 @@ export const ObaviPregledTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.createdAt.substring(0, 10)}
+                        {/* @ts-ignore */}
+                        {moment(tableData.createdAt / 1).format(
+                          'MMMM, d YYYY, h:mm a'
+                        )}{' '}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">

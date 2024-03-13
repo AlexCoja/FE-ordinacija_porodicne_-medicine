@@ -5,8 +5,8 @@ const DOHVATI_LISTU_ZAKAZANIH_PREGLEDA = gql`
     listaSvihZakazanihPregleda {
       id
       datum_zakazivanja
-      PacijentId
-      SestraId
+      Pacijent
+      Sestra
     }
   }
 `;

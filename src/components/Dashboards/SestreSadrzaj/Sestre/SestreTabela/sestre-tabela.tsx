@@ -1,8 +1,5 @@
 import { ChangeEvent, useEffect, useState } from 'react';
 
-// Hooks //
-import { useDohvatiListuSestaraHook } from '@/components/Dashboards/ZakazaniTerminiSadrzaj/ZakazaniTermini/ZakazaniTerminiTabela/DodajNoviTermin/hooks/dohvatiListuSestara.hook';
-
 // Components //
 import { DodajNovuSestru } from './DodajNovuSestru';
 import PlusIcon from '@mui/icons-material/AddCircleOutlineTwoTone';
@@ -38,10 +35,15 @@ import {
   Tooltip,
   IconButton
 } from '@mui/material';
+import { useQuery } from '@apollo/client';
+import DOHVATI_LISTU_SESTARA from '@/graphql/queries/dohvatiListuSestara';
 
 export const SestreTabela = () => {
-  const [dohvatiListuSestara, { data: sestre }] = useDohvatiListuSestaraHook();
   const theme = useTheme();
+
+  const { data: sestraPodaci } = useQuery(DOHVATI_LISTU_SESTARA, {
+    fetchPolicy: 'no-cache'
+  });
 
   const [listaSestara, setListaSestara] =
     useState<SestraTipovi[]>(PRAZNA_LISTA);
@@ -79,14 +81,10 @@ export const SestreTabela = () => {
   const paginatedTableData = applyPagination(listaSestara, page, limit);
 
   useEffect(() => {
-    dohvatiListuSestara();
-  }, []);
-
-  useEffect(() => {
-    if (sestre) {
-      setListaSestara(sestre.data);
+    if (sestraPodaci?.listaSvihSestara.length) {
+      setListaSestara(sestraPodaci.listaSvihSestara);
     }
-  }, [sestre]);
+  }, [sestraPodaci]);
 
   return (
     <>

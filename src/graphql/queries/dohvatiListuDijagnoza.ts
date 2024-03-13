@@ -5,6 +5,7 @@ const DOHVATI_LISTU_DIJAGNOZA = gql`
     listaSvihDijagnoza {
       id
       naziv_dijagnoze
+      createdAt
     }
   }
 `;

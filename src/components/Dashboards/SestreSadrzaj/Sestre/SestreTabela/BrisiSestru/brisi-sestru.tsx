@@ -1,11 +1,12 @@
 import { forwardRef, ReactElement, Ref, useEffect, useState } from 'react';
+import { useMutation } from '@apollo/client';
 
 /*  Hooks  */
-import { useBrisiSestruHook } from '../hook/useBrisiSestruHook';
 import { useSnackbar } from 'notistack';
 
 /* Types */
 import { BrisiSestruTipovi } from './types';
+import IZBRISI_SESTRU from '@/graphql/mutations/IzbrisiSestru';
 
 /* Constants */
 import {
@@ -26,32 +27,11 @@ export const BrisiSestru = ({
   id,
   setBrisiSestru
 }: BrisiSestruTipovi) => {
-  const [brisiSestru, { data: sestra }] = useBrisiSestruHook();
   const { enqueueSnackbar } = useSnackbar();
   const [open, setOpen] = useState(false);
 
-  const Transition = forwardRef(function Transition(
-    props: TransitionProps & { children: ReactElement<any, any> },
-    ref: Ref<unknown>
-  ) {
-    return <Slide direction="down" ref={ref} {...props} />;
-  });
-
-  const handleOnClose = () => {
-    setOpen(false);
-    setBrisiSestru('');
-  };
-
-  const handleIzbrisiSestru = () => {
-    brisiSestru(id);
-  };
-
-  useEffect(() => {
-    setOpen(isOpen);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (sestra) {
+  const [izbrisiSestru] = useMutation(IZBRISI_SESTRU, {
+    onCompleted: () => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -66,8 +46,39 @@ export const BrisiSestru = ({
       setTimeout(() => {
         window.location.reload();
       }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
     }
-  }, [sestra]);
+  });
+
+  const Transition = forwardRef(function Transition(
+    props: TransitionProps & { children: ReactElement<any, any> },
+    ref: Ref<unknown>
+  ) {
+    return <Slide direction="down" ref={ref} {...props} />;
+  });
+
+  const handleOnClose = () => {
+    setOpen(false);
+    setBrisiSestru('');
+  };
+
+  const handleIzbrisiSestru = () => {
+    izbrisiSestru({ variables: { izbrisiSestraEntitetId: id } });
+  };
+
+  useEffect(() => {
+    setOpen(isOpen);
+  }, [isOpen]);
 
   return (
     <DeleteAppointmentStyles.DialogWrapper

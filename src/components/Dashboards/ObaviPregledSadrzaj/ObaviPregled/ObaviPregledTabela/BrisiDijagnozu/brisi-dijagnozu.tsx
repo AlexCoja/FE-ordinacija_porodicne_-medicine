@@ -1,11 +1,12 @@
 import { forwardRef, ReactElement, Ref, useEffect, useState } from 'react';
+import { useMutation } from '@apollo/client';
 
 /*  Hooks  */
-import { useBrisiDijagnozuHook } from '../hook/useBrisiDijagnozuHook';
 import { useSnackbar } from 'notistack';
 
 /* Types */
 import { BrisiDijagnozuTipovi } from './types';
+import IZBRISI_DIJAGNOZU from '@/graphql/mutations/izbrisiDijagnozu';
 
 /* Constants */
 import {
@@ -26,32 +27,11 @@ export const BrisiDijagnozu = ({
   id,
   setBrisiDijagnozu
 }: BrisiDijagnozuTipovi) => {
-  const [brisiDijagnozu, { data: dijagnoza }] = useBrisiDijagnozuHook();
   const { enqueueSnackbar } = useSnackbar();
   const [open, setOpen] = useState(false);
 
-  const Transition = forwardRef(function Transition(
-    props: TransitionProps & { children: ReactElement<any, any> },
-    ref: Ref<unknown>
-  ) {
-    return <Slide direction="down" ref={ref} {...props} />;
-  });
-
-  const handleOnClose = () => {
-    setOpen(false);
-    setBrisiDijagnozu({ id: '' });
-  };
-
-  const handleBrisiDijagnozu = () => {
-    brisiDijagnozu(id);
-  };
-
-  useEffect(() => {
-    setOpen(isOpen);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (dijagnoza) {
+  const [izbrisiDijagnozu] = useMutation(IZBRISI_DIJAGNOZU, {
+    onCompleted: () => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -66,8 +46,39 @@ export const BrisiDijagnozu = ({
       setTimeout(() => {
         window.location.reload();
       }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
     }
-  }, [dijagnoza]);
+  });
+
+  const Transition = forwardRef(function Transition(
+    props: TransitionProps & { children: ReactElement<any, any> },
+    ref: Ref<unknown>
+  ) {
+    return <Slide direction="down" ref={ref} {...props} />;
+  });
+
+  const handleOnClose = () => {
+    setOpen(false);
+    setBrisiDijagnozu({ id: '' });
+  };
+
+  const handleBrisiDijagnozu = () => {
+    izbrisiDijagnozu({ variables: { izbrisiDijagnozuId: id } });
+  };
+
+  useEffect(() => {
+    setOpen(isOpen);
+  }, [isOpen]);
 
   return (
     <DeleteAppointmentStyles.DialogWrapper

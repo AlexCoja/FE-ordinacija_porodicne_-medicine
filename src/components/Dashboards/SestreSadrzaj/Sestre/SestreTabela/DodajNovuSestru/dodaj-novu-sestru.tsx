@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
+import { useMutation } from '@apollo/client';
 
 /* Hooks */
 import { useSnackbar } from 'notistack';
-import { useDodajNovuSestruHook } from './hooks';
 
 /* Types */
 import { DodajNovuSestruTipovi } from './types';
+import KREIRAJ_NOVI_UNOS_SESTRE from '@/graphql/mutations/kreirajNoviUnosSestra';
 
 /* Constants  */
 import {
@@ -38,22 +39,10 @@ export const DodajNovuSestru = ({
 }: DodajNovuSestruTipovi) => {
   const { enqueueSnackbar } = useSnackbar();
 
-  const [dodajNovuSestru, { data: novaSestra }] = useDodajNovuSestruHook();
   const [open, setOpen] = useState(false);
 
-  const handleOnModalClose = () => {
-    setOpen(false);
-    setIsNovaSestra(false);
-  };
-
-  useEffect(() => {
-    if (isOpen) {
-      setOpen(true);
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (novaSestra) {
+  const [kreirajNoviUnosSestre] = useMutation(KREIRAJ_NOVI_UNOS_SESTRE, {
+    onCompleted: () => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -68,8 +57,30 @@ export const DodajNovuSestru = ({
       setTimeout(() => {
         window.location.reload();
       }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
     }
-  }, [novaSestra]);
+  });
+
+  const handleOnModalClose = () => {
+    setOpen(false);
+    setIsNovaSestra(false);
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      setOpen(true);
+    }
+  }, [isOpen]);
 
   return (
     <NewAppointmentStyles.DialogWrapper
@@ -115,13 +126,15 @@ export const DodajNovuSestru = ({
           onSubmit={async (_values, { setErrors, setSubmitting }) => {
             try {
               setSubmitting(true);
-              dodajNovuSestru(
-                _values.ime,
-                _values.prezime,
-                _values.jmbg,
-                _values.datum_rodjenja,
-                _values.broj_telefona
-              );
+              kreirajNoviUnosSestre({
+                variables: {
+                  ime: _values.ime,
+                  prezime: _values.prezime,
+                  jmbg: _values.jmbg,
+                  datumRodjenja: _values.datum_rodjenja,
+                  brojTelefona: _values.broj_telefona
+                }
+              });
             } catch (err) {
               setSubmitting(false);
             }

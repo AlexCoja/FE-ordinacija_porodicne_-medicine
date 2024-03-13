@@ -1,13 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/router';
 import { Formik } from 'formik';
+import { useMutation, useQuery } from '@apollo/client';
 
 /* Hooks */
 import { useSnackbar } from 'notistack';
-import { useDohvatiListuPacijenataHook } from './hooks/dohvatiListuPacijenata.hook';
-import { useDohvatiListuDoktoraHook } from './hooks/dohvatiListuDoktora.hook';
-import { useDodajNoviPregledHook } from './hooks';
-import { useListaDijagnozaHook } from '../hook/useListaDijagnozaHook';
 
 /* Types */
 import {
@@ -16,6 +13,10 @@ import {
   PacijentiTipovi,
   DijagnozaTipovi
 } from './types';
+import DOHVATI_LISTU_DOKTORA from '@/graphql/queries/dohvatiListuDoktora';
+import DOHVATI_LISTU_PACIJENATA from '@/graphql/queries/dohvatiListuPacijenata';
+import DOHVATI_LISTU_DIJAGNOZA from '@/graphql/queries/dohvatiListuDijagnoza';
+import KREIRAJ_NOVI_PREGLED from '@/graphql/mutations/kreirajNoviPregled';
 
 /* Constants  */
 import {
@@ -38,6 +39,7 @@ import NewAppointmentStyles, {
   SubtitleStyleOverride
 } from './styles';
 import { FormControl, InputLabel, Select, Slide } from '@mui/material';
+import { route } from 'next/dist/server/router';
 
 export const KreirajPregled = ({
   isOpen,
@@ -46,17 +48,49 @@ export const KreirajPregled = ({
   const { enqueueSnackbar } = useSnackbar();
   const router = useRouter();
 
-  const [dohvatiListuPacijenata, { data: listaPacijenata }] =
-    useDohvatiListuPacijenataHook();
-  const [dohvatiListuDoktora, { data: listaDoktora }] =
-    useDohvatiListuDoktoraHook();
-  const [dohvatiListuDijagnoza, { data: listaDijagnoza }] =
-    useListaDijagnozaHook();
-  const [dodajNoviPregled, { data: noviPregled }] = useDodajNoviPregledHook();
+  const { data: pacijentPodaci } = useQuery(DOHVATI_LISTU_PACIJENATA, {
+    fetchPolicy: 'no-cache'
+  });
+
+  const { data: doktorPodaci } = useQuery(DOHVATI_LISTU_DOKTORA, {
+    fetchPolicy: 'no-cache'
+  });
+
+  const { data: dijagnozaPodaci } = useQuery(DOHVATI_LISTU_DIJAGNOZA, {
+    fetchPolicy: 'no-cache'
+  });
+
+  const [kreirajNoviPregled] = useMutation(KREIRAJ_NOVI_PREGLED, {
+    onCompleted: () => {
+      enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
+        variant: 'success',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
+
+      setOpen(false);
+      router.push('/dashboard/obavljeni-pregledi');
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
+    }
+  });
 
   const [open, setOpen] = useState(false);
   const [pacijenti, setPacijenti] = useState<PacijentiTipovi>([PRAZNA_LISTA]);
-  const [doktori, setDoktori] = useState<DoktorTipovi>([PRAZNA_LISTA]);
+  const [doktori, setDoktori] = useState<DoktorTipovi[]>([PRAZNA_LISTA]);
   const [dijagnoze, setDijagnoze] = useState<DijagnozaTipovi>([
     DIJAGNOZA_PRAZNA
   ]);
@@ -85,48 +119,26 @@ export const KreirajPregled = ({
   useEffect(() => {
     if (isOpen) {
       setOpen(true);
-      dohvatiListuPacijenata();
-      dohvatiListuDoktora();
-      dohvatiListuDijagnoza();
     }
   }, [isOpen]);
 
   useEffect(() => {
-    if (listaPacijenata) {
-      setPacijenti(listaPacijenata.data);
+    if (pacijentPodaci?.listaSvihPacijenata.length) {
+      setPacijenti(pacijentPodaci?.listaSvihPacijenata);
     }
-  }, [listaPacijenata]);
+  }, [pacijentPodaci]);
 
   useEffect(() => {
-    if (listaDoktora) {
-      setDoktori(listaDoktora.data);
+    if (doktorPodaci?.listaSvihDoktora.length) {
+      setDoktori(doktorPodaci?.listaSvihDoktora);
     }
-  }, [listaDoktora]);
+  }, [doktorPodaci]);
 
   useEffect(() => {
-    if (listaDijagnoza) {
-      setDijagnoze(listaDijagnoza);
+    if (dijagnozaPodaci?.listaSvihDijagnoza.length) {
+      setDijagnoze(dijagnozaPodaci?.listaSvihDijagnoza);
     }
-  }, [listaDijagnoza]);
-
-  useEffect(() => {
-    if (noviPregled) {
-      enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
-        variant: 'success',
-        anchorOrigin: {
-          vertical: 'bottom',
-          horizontal: 'right'
-        },
-        autoHideDuration: 3000,
-        TransitionComponent: Slide
-      });
-
-      setOpen(false);
-      setTimeout(() => {
-        router.push('/dashboard/obavljeni-pregledi');
-      }, 800);
-    }
-  }, [noviPregled]);
+  }, [dijagnozaPodaci]);
 
   return (
     <NewAppointmentStyles.DialogWrapper
@@ -159,7 +171,13 @@ export const KreirajPregled = ({
           onSubmit={async (_values, { setSubmitting }) => {
             try {
               setSubmitting(true);
-              dodajNoviPregled(selectPacijent, selectDoktor, selectDijagnoza);
+              kreirajNoviPregled({
+                variables: {
+                  pacijentId: selectPacijent,
+                  doktorId: selectDoktor,
+                  dijagnozaId: selectDijagnoza
+                }
+              });
             } catch (err) {
               setSubmitting(false);
             }
@@ -180,7 +198,7 @@ export const KreirajPregled = ({
                   onChange={handleDoktorChnage}
                 >
                   <option aria-label="None" value="" />
-                  {doktori.map((doktor) => {
+                  {doktori.map((doktor: any) => {
                     return (
                       <option value={doktor.id} key={doktor.id}>
                         {`${doktor.ime} ${doktor.prezime}`}

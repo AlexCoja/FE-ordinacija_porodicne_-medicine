@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
+import { useMutation } from '@apollo/client';
 
 /* Hooks */
 import { useSnackbar } from 'notistack';
-import { useDodajNovogPacijentaHook } from './hooks';
 
 /* Types */
 import { DodajNovogPacijentaTipovi } from './types';
+import KREIRAJ_NOVI_UNOS_PACIJENTA from '@/graphql/mutations/kreirajNoviUnosPacijenta';
 
 /* Constants  */
 import {
@@ -38,23 +39,8 @@ export const DodajNovogPacijenta = ({
 }: DodajNovogPacijentaTipovi) => {
   const { enqueueSnackbar } = useSnackbar();
 
-  const [dodajNovogPacijenta, { data: noviPacijent }] =
-    useDodajNovogPacijentaHook();
-  const [open, setOpen] = useState(false);
-
-  const handleOnModalClose = () => {
-    setOpen(false);
-    setIsNoviPacijent(false);
-  };
-
-  useEffect(() => {
-    if (isOpen) {
-      setOpen(true);
-    }
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (noviPacijent) {
+  const [kreirajNovogPacijenta] = useMutation(KREIRAJ_NOVI_UNOS_PACIJENTA, {
+    onCompleted: () => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -69,8 +55,32 @@ export const DodajNovogPacijenta = ({
       setTimeout(() => {
         window.location.reload();
       }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
     }
-  }, [noviPacijent]);
+  });
+
+  const [open, setOpen] = useState(false);
+
+  const handleOnModalClose = () => {
+    setOpen(false);
+    setIsNoviPacijent(false);
+  };
+
+  useEffect(() => {
+    if (isOpen) {
+      setOpen(true);
+    }
+  }, [isOpen]);
 
   return (
     <NewAppointmentStyles.DialogWrapper
@@ -116,13 +126,15 @@ export const DodajNovogPacijenta = ({
           onSubmit={async (_values, { setErrors, setSubmitting }) => {
             try {
               setSubmitting(true);
-              dodajNovogPacijenta(
-                _values.ime,
-                _values.prezime,
-                _values.jmbg,
-                _values.datum_rodjenja,
-                _values.broj_telefona
-              );
+              kreirajNovogPacijenta({
+                variables: {
+                  ime: _values.ime,
+                  prezime: _values.prezime,
+                  jmbg: _values.jmbg,
+                  datumRodjenja: _values.datum_rodjenja,
+                  brojTelefona: _values.broj_telefona
+                }
+              });
             } catch (err) {
               setSubmitting(false);
             }

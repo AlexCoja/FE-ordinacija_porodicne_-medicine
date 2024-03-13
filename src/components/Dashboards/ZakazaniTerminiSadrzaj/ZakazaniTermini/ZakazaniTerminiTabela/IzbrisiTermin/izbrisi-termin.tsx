@@ -1,11 +1,12 @@
 import { forwardRef, ReactElement, Ref, useEffect, useState } from 'react';
+import { useMutation } from '@apollo/client';
 
 /*  Hooks  */
-import { useIzbrisiTerminHook } from '../hook/izbrisiZakazanTermin';
 import { useSnackbar } from 'notistack';
 
 /* Types */
 import { IzbrisiTerminTipovi } from './types';
+import IZBRISI_ZAKAZANI_TERMIN from '@/graphql/mutations/izbrisiZakazaniTermin';
 
 /* Constants */
 import {
@@ -27,32 +28,11 @@ export const IzbrisiTermin = ({
   id,
   setIzbrisanTermin
 }: IzbrisiTerminTipovi) => {
-  const [izbrisiTermin, { data: podaci }] = useIzbrisiTerminHook();
   const { enqueueSnackbar } = useSnackbar();
   const [open, setOpen] = useState(false);
 
-  const Transition = forwardRef(function Transition(
-    props: TransitionProps & { children: ReactElement<any, any> },
-    ref: Ref<unknown>
-  ) {
-    return <Slide direction="down" ref={ref} {...props} />;
-  });
-
-  const handleOnClose = () => {
-    setOpen(false);
-    setIzbrisanTermin(PRAZNA_STATE_ZA_BRISANJE);
-  };
-
-  const handleIzbrisiTermin = () => {
-    izbrisiTermin(id);
-  };
-
-  useEffect(() => {
-    setOpen(isOpen);
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (podaci) {
+  const [izbrisiZakazaniTermin] = useMutation(IZBRISI_ZAKAZANI_TERMIN, {
+    onCompleted: () => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -67,8 +47,39 @@ export const IzbrisiTermin = ({
       setTimeout(() => {
         window.location.reload();
       }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
     }
-  }, [podaci]);
+  });
+
+  const Transition = forwardRef(function Transition(
+    props: TransitionProps & { children: ReactElement<any, any> },
+    ref: Ref<unknown>
+  ) {
+    return <Slide direction="down" ref={ref} {...props} />;
+  });
+
+  const handleOnClose = () => {
+    setOpen(false);
+    setIzbrisanTermin(PRAZNA_STATE_ZA_BRISANJE);
+  };
+
+  const handleIzbrisiTermin = () => {
+    izbrisiZakazaniTermin({ variables: { izbrisiZakazaniTerminId: id } });
+  };
+
+  useEffect(() => {
+    setOpen(isOpen);
+  }, [isOpen]);
 
   return (
     <DeleteAppointmentStyles.DialogWrapper

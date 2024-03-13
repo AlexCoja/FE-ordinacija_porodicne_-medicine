@@ -1,7 +1,5 @@
+import { useQuery } from '@apollo/client';
 import { ChangeEvent, useEffect, useState } from 'react';
-
-// Hooks //
-import { useDohvatiListuPacijenataHook } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/KreirajPregled/hooks/dohvatiListuPacijenata.hook';
 
 // Components //
 import { DodajNovogPacijenta } from './DodajNovogPacijenta';
@@ -11,6 +9,7 @@ import { BrisiPacijenta } from './BrisiPacijenta';
 
 // Types //
 import { PacijentTipovi } from './types';
+import DOHVATI_LISTU_PACIJENATA from '@/graphql/queries/dohvatiListuPacijenata';
 
 // Constants //
 import {
@@ -40,8 +39,10 @@ import {
 } from '@mui/material';
 
 export const PacijentiTabela = () => {
-  const [dohvatiListuPacijenata, { data: pacijenti }] =
-    useDohvatiListuPacijenataHook();
+  const { data: pacijentPodaci } = useQuery(DOHVATI_LISTU_PACIJENATA, {
+    fetchPolicy: 'no-cache'
+  });
+
   const theme = useTheme();
 
   const [listaPacijenata, setListaPacijenata] =
@@ -81,14 +82,10 @@ export const PacijentiTabela = () => {
   const paginatedTableData = applyPagination(listaPacijenata, page, limit);
 
   useEffect(() => {
-    dohvatiListuPacijenata();
-  }, []);
-
-  useEffect(() => {
-    if (pacijenti) {
-      setListaPacijenata(pacijenti.data);
+    if (pacijentPodaci?.listaSvihPacijenata.length) {
+      setListaPacijenata(pacijentPodaci.listaSvihPacijenata);
     }
-  }, [pacijenti]);
+  }, [pacijentPodaci]);
 
   return (
     <>

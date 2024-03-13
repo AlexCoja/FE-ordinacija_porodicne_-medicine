@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
+import { useMutation, useQuery } from '@apollo/client';
 
 /* Hooks */
 import { useSnackbar } from 'notistack';
-import { useDodajNoviTerminHook } from './hooks';
 
 /* Types */
 import { DodajNoviTerminTipovi, PacijentiTipovi, SestreTipovi } from './types';
+import DOHVATI_LISTU_SESTARA from '@/graphql/queries/dohvatiListuSestara';
+import DOHVATI_LISTU_PACIJENATA from '@/graphql/queries/dohvatiListuPacijenata';
+import KREIRAJ_NOVI_TERMIN from '@/graphql/mutations/kreirajNoviTermin';
 
 /* Constants  */
 import {
@@ -30,8 +33,6 @@ import NewAppointmentStyles, {
   SubtitleStyleOverride
 } from './styles';
 import { FormControl, InputLabel, Select, Slide } from '@mui/material';
-import { useDohvatiListuPacijenataHook } from './hooks/dohvatiListuPacijenata.hook';
-import { useDohvatiListuSestaraHook } from './hooks/dohvatiListuSestara.hook';
 
 export const DodajNoviTermin = ({
   isOpen,
@@ -39,12 +40,43 @@ export const DodajNoviTermin = ({
 }: DodajNoviTerminTipovi) => {
   const { enqueueSnackbar } = useSnackbar();
 
-  const [dohvatiListuPacijenata, { data: listaPacijenata }] =
-    useDohvatiListuPacijenataHook();
-  const [dohvatiListuSestara, { data: listaSestara }] =
-    useDohvatiListuSestaraHook();
-  const [dodajNoviTermin, { data: noviTerminPodaci }] =
-    useDodajNoviTerminHook();
+  const { data: pacijentPodaci } = useQuery(DOHVATI_LISTU_PACIJENATA, {
+    fetchPolicy: 'no-cache'
+  });
+
+  const { data: sestraPodaci } = useQuery(DOHVATI_LISTU_SESTARA, {
+    fetchPolicy: 'no-cache'
+  });
+
+  const [zakzaiNoviTermin] = useMutation(KREIRAJ_NOVI_TERMIN, {
+    onCompleted: () => {
+      enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
+        variant: 'success',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
+
+      setOpen(false);
+      setTimeout(() => {
+        window.location.reload();
+      }, 800);
+    },
+    onError: (error, mutationId) => {
+      enqueueSnackbar(error.message, {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
+    }
+  });
 
   const [open, setOpen] = useState(false);
   const [pacijenti, setPacijenti] = useState<PacijentiTipovi>([PRAZNA_LISTA]);
@@ -69,41 +101,20 @@ export const DodajNoviTermin = ({
   useEffect(() => {
     if (isOpen) {
       setOpen(true);
-      dohvatiListuPacijenata();
-      dohvatiListuSestara();
     }
   }, [isOpen]);
 
   useEffect(() => {
-    if (listaPacijenata) {
-      setPacijenti(listaPacijenata.data);
+    if (pacijentPodaci?.listaSvihPacijenata.length) {
+      setPacijenti(pacijentPodaci.listaSvihPacijenata);
     }
-  }, [listaPacijenata]);
+  }, [pacijentPodaci]);
 
   useEffect(() => {
-    if (listaSestara) {
-      setSestre(listaSestara.data);
+    if (sestraPodaci?.listaSvihSestara.length) {
+      setSestre(sestraPodaci.listaSvihSestara);
     }
-  }, [listaSestara]);
-
-  useEffect(() => {
-    if (noviTerminPodaci) {
-      enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
-        variant: 'success',
-        anchorOrigin: {
-          vertical: 'bottom',
-          horizontal: 'right'
-        },
-        autoHideDuration: 3000,
-        TransitionComponent: Slide
-      });
-
-      setOpen(false);
-      setTimeout(() => {
-        window.location.reload();
-      }, 800);
-    }
-  }, [noviTerminPodaci]);
+  }, [sestraPodaci]);
 
   return (
     <NewAppointmentStyles.DialogWrapper
@@ -141,7 +152,13 @@ export const DodajNoviTermin = ({
           onSubmit={async (_values, { setErrors, setSubmitting }) => {
             try {
               setSubmitting(true);
-              dodajNoviTermin(selectPacijent, selectSestra, _values.datum);
+              zakzaiNoviTermin({
+                variables: {
+                  pacijentId: selectPacijent,
+                  sestraId: selectSestra,
+                  datumZakazivanja: _values.datum
+                }
+              });
             } catch (err) {
               setSubmitting(false);
             }

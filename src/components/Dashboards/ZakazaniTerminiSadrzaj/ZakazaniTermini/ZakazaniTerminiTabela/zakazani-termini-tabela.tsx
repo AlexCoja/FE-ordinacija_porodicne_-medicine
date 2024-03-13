@@ -1,15 +1,12 @@
 import { ChangeEvent, useEffect, useState } from 'react';
 
-// Hooks //
-import { useZakazaniTerminiHook } from './hook';
-
 // Components //
 import { DodajNoviTermin } from './DodajNoviTermin';
 import PlusIcon from '@mui/icons-material/AddCircleOutlineTwoTone';
 import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 
 // Types //
-import { TipoviZaPodatke } from './hook/zakazivaniTermin.types';
+import { TipoviZaPodatke } from './DodajNoviTermin/zakazivaniTermin.types';
 
 // Constants //
 import {
@@ -39,15 +36,20 @@ import {
   IconButton
 } from '@mui/material';
 import { IzbrisiTermin } from './IzbrisiTermin';
+import { useQuery } from '@apollo/client';
+import DOHVATI_LISTU_ZAKAZANIH_PREGLEDA from '@/graphql/queries/dohvatiListuZakazanihPregleda';
 
 export const ZakazaniTerminiTabela = () => {
-  const [dohvatiSveZakazaneTermine, { data: zakazaniTermini }] =
-    useZakazaniTerminiHook();
   const theme = useTheme();
+
+  const { data: zakazaniTermini } = useQuery(DOHVATI_LISTU_ZAKAZANIH_PREGLEDA, {
+    fetchPolicy: 'no-cache'
+  });
 
   const [listaZakazanihTermina, setListuZakazanihTermina] = useState<
     TipoviZaPodatke[]
   >(EMPTY_ZAKAZIVANJE_TERMINA_STATE);
+
   const [isNewTermin, setIsNewTermin] = useState(false);
   const [izbrisanTermin, setIzbrisanTermin] = useState<TipoviZaPodatke>(
     PRAZNA_STATE_ZA_BRISANJE
@@ -87,16 +89,8 @@ export const ZakazaniTerminiTabela = () => {
   );
 
   useEffect(() => {
-    dohvatiSveZakazaneTermine();
-  }, []);
-
-  useEffect(() => {
-    if (zakazaniTermini) {
-      setListuZakazanihTermina(
-        zakazaniTermini.length
-          ? zakazaniTermini
-          : EMPTY_ZAKAZIVANJE_TERMINA_STATE
-      );
+    if (zakazaniTermini?.listaSvihZakazanihPregleda.length) {
+      setListuZakazanihTermina(zakazaniTermini.listaSvihZakazanihPregleda);
     }
   }, [zakazaniTermini]);
 
@@ -153,9 +147,7 @@ export const ZakazaniTerminiTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.nazivPacijenta
-                          ? tableData.nazivPacijenta
-                          : '-'}
+                        {tableData.Pacijent ? tableData.Pacijent : '-'}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
@@ -166,7 +158,7 @@ export const ZakazaniTerminiTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.nazivSestre}
+                        {tableData.Sestra}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
@@ -177,7 +169,7 @@ export const ZakazaniTerminiTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.zakazaniDatum.substring(0, 10)}
+                        {tableData?.datum_zakazivanja?.substring(0, 10)}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
