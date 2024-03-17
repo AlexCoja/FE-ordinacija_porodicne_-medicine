@@ -6,6 +6,7 @@ import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import Footer from '@/components/ThemeComponents/Footer';
 import { DashbaordContentWrapper } from '@/components/Dashboards/DashboardContentWrapper';
 import { ZakazaniTerminiSadrzaj } from '@/components/Dashboards/ZakazaniTerminiSadrzaj';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 function ZakazaniPregledi() {
   return (
@@ -22,7 +23,9 @@ function ZakazaniPregledi() {
 }
 
 ZakazaniPregledi.getLayout = (page) => (
-  <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  <Authenticated>
+    <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  </Authenticated>
 );
 
 export default ZakazaniPregledi;

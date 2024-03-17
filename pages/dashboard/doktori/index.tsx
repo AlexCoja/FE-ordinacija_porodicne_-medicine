@@ -6,6 +6,7 @@ import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import Footer from '@/components/ThemeComponents/Footer';
 import { DashbaordContentWrapper } from '@/components/Dashboards/DashboardContentWrapper';
 import { DoktoriSadrzaj } from '@/components/Dashboards/DoktoriSadrzaj';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 function Doktori() {
   return (
@@ -22,7 +23,9 @@ function Doktori() {
 }
 
 Doktori.getLayout = (page) => (
-  <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  <Authenticated>
+    <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  </Authenticated>
 );
 
 export default Doktori;

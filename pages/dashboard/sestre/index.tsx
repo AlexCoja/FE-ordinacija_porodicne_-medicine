@@ -6,6 +6,7 @@ import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import Footer from '@/components/ThemeComponents/Footer';
 import { DashbaordContentWrapper } from '@/components/Dashboards/DashboardContentWrapper';
 import { SestreSadrzaj } from '@/components/Dashboards/SestreSadrzaj';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 function Sestre() {
   return (
@@ -22,7 +23,9 @@ function Sestre() {
 }
 
 Sestre.getLayout = (page) => (
-  <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  <Authenticated>
+    <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  </Authenticated>
 );
 
 export default Sestre;

@@ -6,6 +6,7 @@ import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import Footer from '@/components/ThemeComponents/Footer';
 import { DashbaordContentWrapper } from '@/components/Dashboards/DashboardContentWrapper';
 import { ObaviPregledSadrzaj } from '@/components/Dashboards/ObaviPregledSadrzaj';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 function ObaviPregled() {
   return (
@@ -22,7 +23,9 @@ function ObaviPregled() {
 }
 
 ObaviPregled.getLayout = (page) => (
-  <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  <Authenticated>
+    <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  </Authenticated>
 );
 
 export default ObaviPregled;

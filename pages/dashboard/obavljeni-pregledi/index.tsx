@@ -6,6 +6,7 @@ import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import Footer from '@/components/ThemeComponents/Footer';
 import { DashbaordContentWrapper } from '@/components/Dashboards/DashboardContentWrapper';
 import { ObavljeniPreglediSadrzaj } from '@/components/Dashboards/ObavljeniPreglediSadrzaj';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 function ObavljeniPregledi() {
   return (
@@ -22,7 +23,9 @@ function ObavljeniPregledi() {
 }
 
 ObavljeniPregledi.getLayout = (page) => (
-  <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  <Authenticated>
+    <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  </Authenticated>
 );
 
 export default ObavljeniPregledi;

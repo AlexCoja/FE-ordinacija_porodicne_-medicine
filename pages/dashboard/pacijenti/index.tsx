@@ -6,6 +6,7 @@ import ExtendedSidebarLayout from 'src/layouts/ExtendedSidebarLayout';
 import Footer from '@/components/ThemeComponents/Footer';
 import { DashbaordContentWrapper } from '@/components/Dashboards/DashboardContentWrapper';
 import { PacijentiSadrzaj } from '@/components/Dashboards/PacijentiSadrzaj';
+import { Authenticated } from '@/components/ThemeComponents/Authenticated';
 
 function Pacijenti() {
   return (
@@ -22,7 +23,9 @@ function Pacijenti() {
 }
 
 Pacijenti.getLayout = (page) => (
-  <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  <Authenticated>
+    <ExtendedSidebarLayout>{page}</ExtendedSidebarLayout>
+  </Authenticated>
 );
 
 export default Pacijenti;

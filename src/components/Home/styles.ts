@@ -2,15 +2,14 @@ import styled from 'styled-components';
 
 export const MainWrapper = styled.div`
   display: flex;
+  flex: 1;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  width: 100%;
-  height: 100%;
 `;
 
 export const WelcomeLogo = styled.img`
-  width: 350px;
+  width: 150px;
   animation: rotation 10s infinite linear;
   margin-bottom: 2rem;
 
