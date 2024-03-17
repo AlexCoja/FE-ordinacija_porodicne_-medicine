@@ -9,6 +9,7 @@ const DOHVATI_LISTU_SESTARA = gql`
       jmbg
       datum_rodjenja
       broj_telefona
+      createdAt
     }
   }
 `;
