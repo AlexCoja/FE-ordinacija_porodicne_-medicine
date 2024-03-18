@@ -10,6 +10,7 @@ const DOHVATI_LISTU_SESTARA = gql`
       datum_rodjenja
       broj_telefona
       createdAt
+      aktivan
     }
   }
 `;

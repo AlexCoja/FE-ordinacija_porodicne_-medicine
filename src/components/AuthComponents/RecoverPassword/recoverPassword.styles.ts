@@ -55,13 +55,13 @@ const MainWrapper = styled(Container)(
 `
 );
 const FormWrapper = styled(Card)`
-  background-color: #000;
+  background-color: #fff;
   /* box-shadow: 0 4px 32px 4px rgba(49, 239, 167, 0.3); */
   background: var(--gradientRedToPurple);
   border-radius: 0;
   position: relative;
   z-index: 1;
-  color: #fff;
+  color: #000;
   padding: 20px 60px;
   cursor: pointer;
   margin-bottom: 30px;
@@ -70,7 +70,7 @@ const FormWrapper = styled(Card)`
     content: '';
     position: absolute;
     inset: 2px;
-    background-color: #000;
+    background-color: #fff;
     z-index: -1;
   }
 `;
@@ -78,19 +78,19 @@ const FormWrapper = styled(Card)`
 const MainTitleWrapper = styled(Box)();
 const MainTitle = styled(Typography)();
 const Subtitle = styled(Typography)`
-  color: white;
+  color: black;
 `;
 
 const EmailInput = styled(TextField)(
   () => `
   .MuiInputBase-input {
     border: 1px solid #f1f1f1;
-    color: #f1f1f1;
-    background: #000;
+    color: #000;
+    background: #fff;
 },
 
   .MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-root.MuiFormLabel-colorPrimary {
-    color: #f1f1f1
+    color: #000
   }
 
   .MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-root.MuiFormLabel-colorPrimary.Mui-error {
@@ -115,7 +115,7 @@ const RecoveryButton = styled(Button)();
 
 const FooterWrapper = styled(Box)();
 const FooterText1 = styled(Typography)`
-  color: white;
+  color: #000;
 `;
 const FooterLink = styled(Link)();
 

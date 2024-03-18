@@ -8,7 +8,6 @@ import { Slide } from '@mui/material';
 
 // Components //
 import { TransitionProps } from '@mui/material/transitions';
-import { Header } from '@/components/Home/Header';
 
 // Constants //
 import {
@@ -30,7 +29,6 @@ import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
 
 // Utility //
 import { useRefMounted } from 'src/hooks/useRefMounted';
-import { LoginRoute } from '@/common/routes';
 import { useRecoverPassword } from './hooks';
 
 // Styles //
@@ -52,7 +50,7 @@ const Transition = forwardRef(function Transition(
 });
 
 function RecoverPassword() {
-  const [recoverPassword] = useRecoverPassword();
+  // const [recoverPassword] = useRecoverPassword();
   const isMountedRef = useRefMounted();
 
   const [openDialog, setOpenDialog] = useState(false);
@@ -70,8 +68,8 @@ function RecoverPassword() {
       <Head>
         <title>{HEADER_TITLE}</title>
       </Head>
+
       <RecoverPasswordStyles.MainContent>
-        <Header />
         <RecoverPasswordStyles.MainWrapper maxWidth="sm">
           <RecoverPasswordStyles.FormWrapper sx={FormWrapperStyleOverride}>
             <RecoverPasswordStyles.MainTitleWrapper>
@@ -108,7 +106,7 @@ function RecoverPassword() {
               ) => {
                 try {
                   setSubmitting(true);
-                  recoverPassword(_values.email);
+                  // recoverPassword(_values.email);
 
                   if (isMountedRef()) {
                     setStatus({ success: true });
@@ -171,7 +169,7 @@ function RecoverPassword() {
             >
               {FOOTER_TEXT_1}
             </RecoverPasswordStyles.FooterText1>
-            <RecoverPasswordStyles.FooterLink href={LoginRoute}>
+            <RecoverPasswordStyles.FooterLink href={'/'}>
               <b>{FOOTER_TEXT_2}</b>
             </RecoverPasswordStyles.FooterLink>
           </RecoverPasswordStyles.FooterWrapper>
@@ -206,7 +204,7 @@ function RecoverPassword() {
             size="large"
             variant="contained"
             onClick={handleCloseDialog}
-            href={LoginRoute}
+            href={'/'}
             sx={DialogButtonStyleOverride}
           >
             {DIALOG_BUTTON_TEXT}

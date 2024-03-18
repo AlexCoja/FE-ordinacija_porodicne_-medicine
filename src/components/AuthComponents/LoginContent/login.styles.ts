@@ -6,6 +6,7 @@ const MainContent = styled(Box)(
         display: flex;
         flex: 1;
         flex-direction: column;
+        background: #f9f9f9;
     `
 );
 
@@ -21,13 +22,14 @@ const TopWrapper = styled(Box)(
 const InnerWrapper = styled(Container)();
 
 const CardWrapper = styled(Card)`
-  background-color: #000;
+  top: 8rem;
+  background-color: #fff;
   /* box-shadow: 0 4px 32px 4px rgba(49, 239, 167, 0.3); */
   background: var(--gradientRedToPurple);
   border-radius: 0;
   position: relative;
   z-index: 1;
-  color: #fff;
+  color: #000;
   padding: 20px 60px;
   cursor: pointer;
   margin-bottom: 60px;
@@ -36,17 +38,24 @@ const CardWrapper = styled(Card)`
     content: '';
     position: absolute;
     inset: 2px;
-    background-color: #000;
+    background-color: #fff;
     z-index: -1;
   }
 `;
 
-const TitleSection = styled(Box)();
+const TitleSection = styled(Box)`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+`;
 
-const MainTitle = styled(Typography)();
+const MainTitle = styled(Typography)`
+  font-size: 42px;
+`;
 
 const Subtitle = styled(Typography)`
-  color: white;
+  color: black;
 `;
 
 const CallToActionWrapper = styled(Box)();
@@ -80,7 +89,8 @@ export const CardWrapperStyleOverride = {
 };
 
 export const MainTitleStyleOverride = {
-  mb: 1
+  mb: 1,
+  color: '#33C20f'
 };
 
 export const SubtitleStyleOverride = {

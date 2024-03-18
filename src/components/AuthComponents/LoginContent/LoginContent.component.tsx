@@ -2,15 +2,13 @@ import Head from 'next/head';
 
 // Components //
 import { LoginForm } from '@/components/AuthComponents/LoginContent/LoginForm';
-import Link from '@/components/ThemeComponents/Link';
+import logo from '@/public/medical_logo.png';
 
 // Constants //
 import {
   HEADER_TITLE,
   LOGIN_MAIN_TITLE,
-  LOGIN_SUBTITLE,
-  REGISTER_CALL_TO_ACTION_TEXT,
-  REGISTER_LINK_TEXT
+  LOGIN_SUBTITLE
 } from './login.constants';
 
 // Styles //
@@ -19,6 +17,7 @@ import LoginStyles, {
   MainTitleStyleOverride,
   SubtitleStyleOverride
 } from './login.styles';
+import { WelcomeLogo } from '@/components/Home/styles';
 
 export const LoginContent = () => {
   return (
@@ -32,6 +31,7 @@ export const LoginContent = () => {
           <LoginStyles.InnerWrapper maxWidth="sm">
             <LoginStyles.CardWrapper sx={CardWrapperStyleOverride}>
               <LoginStyles.TitleSection>
+                <WelcomeLogo src={logo} alt="..." />
                 <LoginStyles.MainTitle variant="h2" sx={MainTitleStyleOverride}>
                   {LOGIN_MAIN_TITLE}
                 </LoginStyles.MainTitle>
@@ -45,14 +45,6 @@ export const LoginContent = () => {
                 </LoginStyles.Subtitle>
               </LoginStyles.TitleSection>
               <LoginForm />
-              <LoginStyles.CallToActionWrapper mt={5} mb={2}>
-                <LoginStyles.CallToActionText1
-                  variant="subtitle2"
-                  fontWeight="600"
-                >
-                  {REGISTER_CALL_TO_ACTION_TEXT}
-                </LoginStyles.CallToActionText1>
-              </LoginStyles.CallToActionWrapper>
             </LoginStyles.CardWrapper>
           </LoginStyles.InnerWrapper>
         </LoginStyles.TopWrapper>

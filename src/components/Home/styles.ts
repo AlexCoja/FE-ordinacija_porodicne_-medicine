@@ -9,8 +9,8 @@ export const MainWrapper = styled.div`
 `;
 
 export const WelcomeLogo = styled.img`
-  width: 150px;
-  animation: rotation 10s infinite linear;
+  width: 200px;
+  animation: rotation 30s infinite linear;
   margin-bottom: 2rem;
 
   @keyframes rotation {

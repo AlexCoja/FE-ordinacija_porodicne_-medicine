@@ -7,6 +7,7 @@ const KREIRAJ_NOVI_UNOS_PACIJENTA = gql`
     $jmbg: String!
     $datumRodjenja: String!
     $brojTelefona: String!
+    $akitvan: Boolean!
   ) {
     kreirajNoviUnosPacijenta(
       ime: $ime
@@ -14,6 +15,7 @@ const KREIRAJ_NOVI_UNOS_PACIJENTA = gql`
       jmbg: $jmbg
       datum_rodjenja: $datumRodjenja
       broj_telefona: $brojTelefona
+      akitvan: $akitvan
     ) {
       id
       ime
@@ -21,6 +23,8 @@ const KREIRAJ_NOVI_UNOS_PACIJENTA = gql`
       jmbg
       datum_rodjenja
       broj_telefona
+      createdAt
+      aktivan
     }
   }
 `;

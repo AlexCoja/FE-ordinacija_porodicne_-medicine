@@ -14,6 +14,8 @@ import Head from 'next/head';
 import SearchTwoToneIcon from '@mui/icons-material/SearchTwoTone';
 import type { ReactElement } from 'react';
 import BaseLayout from 'src/layouts/BaseLayout';
+import { WelcomeLogo } from '@/components/Home/styles';
+import logo from '@/public/medical_logo.png';
 
 import { useTranslation } from 'react-i18next';
 
@@ -61,9 +63,9 @@ function Status404() {
         <TopWrapper>
           <Container maxWidth="md">
             <Box textAlign="center">
-              <img alt="404" height={180} src="/static/images/status/404.svg" />
+              <WelcomeLogo src={logo} alt="..." />
               <Typography variant="h2" sx={{ my: 2 }}>
-                {t("The page you were looking for doesn't exist.")}
+                {t('404  - Upps! Nije moguće pronaći stranicu!')}
               </Typography>
               <Typography
                 variant="h4"
@@ -72,35 +74,17 @@ function Status404() {
                 sx={{ mb: 4 }}
               >
                 {t(
-                  "It's on us, we moved the content to a different page. The search below should help!"
+                  'Stranica koju tražite nije pronađena. Molimo vas da pokušate ponovo ili se vratite na početnu stranicu.'
                 )}
               </Typography>
             </Box>
-            <Container maxWidth="sm">
-              <Card sx={{ textAlign: 'center', mt: 3, p: 4 }}>
-                <FormControl variant="outlined" fullWidth>
-                  <OutlinedInputWrapper
-                    type="text"
-                    placeholder={t('Search terms here...')}
-                    endAdornment={
-                      <InputAdornment position="end">
-                        <ButtonSearch variant="contained" size="small">
-                          {t('Search')}
-                        </ButtonSearch>
-                      </InputAdornment>
-                    }
-                    startAdornment={
-                      <InputAdornment position="start">
-                        <SearchTwoToneIcon />
-                      </InputAdornment>
-                    }
-                  />
-                </FormControl>
-                <Divider sx={{ my: 4 }}>OR</Divider>
-                <Button href="/" variant="outlined">
-                  {t('Go to homepage')}
-                </Button>
-              </Card>
+            <Container
+              maxWidth="sm"
+              style={{ display: 'flex', flexDirection: 'column' }}
+            >
+              <Button href="/" variant="outlined">
+                {t('Vrati se na početnu stranicu')}
+              </Button>
             </Container>
           </Container>
         </TopWrapper>

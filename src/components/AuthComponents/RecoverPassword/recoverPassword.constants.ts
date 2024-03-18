@@ -1,17 +1,18 @@
-export const HEADER_TITLE = 'Recover Password | Dexstar';
-export const MAIN_TITLE = 'Recover Password';
+export const HEADER_TITLE = 'Oporavak lozinke | Kuća Zdraavlja Ličanin';
+export const MAIN_TITLE = 'Zaboravili ste lozinku?';
 export const SUBTITLE =
-  'Enter the email used for registration to reset your password.';
+  'Unesite svoju email adresu i poslaćemo vam link za resetovanje lozinke';
 
 export const EMAIL_FIELD_VALIDATION_MESSAGE =
-  'The email provided should be a valid email address';
+  'Email adresa nije validna. Molimo unesite validnu email adresu';
 
-export const EMAIL_FIELD_REQUIRED_MESSAGE = 'The email field is required';
-export const EMAIL_PLACEHOLDER = 'Email address';
-export const RECOVERY_BUTTON_PLACEHOLDER = 'Send me a new password';
+export const EMAIL_FIELD_REQUIRED_MESSAGE = 'Email adresa je obavezna';
+export const EMAIL_PLACEHOLDER = 'Email adresa';
+export const RECOVERY_BUTTON_PLACEHOLDER = 'Pošalji link za oporavak';
 
-export const FOOTER_TEXT_1 = 'Want to try to sign in again?';
-export const FOOTER_TEXT_2 = 'Click here';
+export const FOOTER_TEXT_1 = 'Povratak na Prijavu?';
+export const FOOTER_TEXT_2 = 'Prijavite se';
 
-export const DIALOG_MAIN_TITLE = 'Check your email for further instructions';
-export const DIALOG_BUTTON_TEXT = 'Continue to login';
+export const DIALOG_MAIN_TITLE =
+  'Provjerite svoj email za link za oporavak lozinke';
+export const DIALOG_BUTTON_TEXT = 'Nastavite na prijavu';

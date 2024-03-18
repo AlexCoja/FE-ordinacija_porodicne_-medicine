@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
+import { useMutation } from '@apollo/client';
+
 import * as Yup from 'yup';
 import { useRouter } from 'next/router';
 import { useFormik } from 'formik';
@@ -9,7 +11,6 @@ import { CircularProgress, Slide } from '@mui/material';
 import Link from '@/components/ThemeComponents/Link';
 
 // Utility //
-import { useLogin } from './hooks';
 import { useRefMounted } from 'src/hooks/useRefMounted';
 
 // Constants //
@@ -22,14 +23,50 @@ import {
   PASSWORD_REQUIRED_MESSAGE,
   SIGN_IN_BUTTON
 } from '../../AuthComponents.constants';
+import { BANNER_SUCCESS_MESSAGE } from '../login.constants';
 
 // Styles //
 import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
+import KREIRAJ_DIJAGNOZU from '@/graphql/mutations/kreirajDijagnozu';
 
 export const LoginForm = (props) => {
   const [isSubmited, setIsSubmited] = useState(false);
 
-  // const [userLogin, { data: loginData, error: loginError }] = useLogin();
+  //TODO: Add mutation when created
+  const [prijaviPostojecegKorisnika] = useMutation(KREIRAJ_DIJAGNOZU, {
+    onCompleted: ({ data: prijavljeniKorisnik }) => {
+      console.log('🚀 ~ LoginForm ~ prijavljeniKorisnik:', prijavljeniKorisnik);
+      enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
+        variant: 'success',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 3000,
+        TransitionComponent: Slide
+      });
+
+      if (prijavljeniKorisnik) {
+        localStorage.setItem('user', JSON.stringify(prijavljeniKorisnik));
+        router.push('/dashboard');
+      }
+    },
+    onError: (error) => {
+      enqueueSnackbar(
+        'Nije moguće izvršiti prijavu. Korisničko ime ili lozinka nisu ispravno unešeni!',
+        {
+          variant: 'error',
+          anchorOrigin: {
+            vertical: 'bottom',
+            horizontal: 'right'
+          },
+          autoHideDuration: 3000,
+          TransitionComponent: Slide
+        }
+      );
+    }
+  });
+
   const isMountedRef = useRefMounted();
   const router = useRouter();
   const { enqueueSnackbar } = useSnackbar();
@@ -50,12 +87,9 @@ export const LoginForm = (props) => {
     }),
     onSubmit: async (values, helpers): Promise<void> => {
       try {
-        const data = {
-          email: values.email,
-          password: values.password
-        };
-
-        // await userLogin(data);
+        await prijaviPostojecegKorisnika({
+          variables: { email: values.email, password: values.password }
+        });
 
         setIsSubmited(true);
         if (isMountedRef()) {
@@ -71,45 +105,6 @@ export const LoginForm = (props) => {
       }
     }
   });
-
-  // useEffect(() => {
-  //   if (loginData) {
-  //     if (loginData.banned === 'False') {
-  //       if (loginData.state !== 'Created') {
-  //         if (loginData.twoFactorAuth === 'True') {
-  //           router.push(TwoFactorValidationRoute);
-  //         } else {
-  //           if (
-  //             loginData.role === 'AdminEditor' ||
-  //             loginData.role === 'AdminReader'
-  //           ) {
-  //             router.push(AdminDashboardRoute);
-  //           } else {
-  //             router.push(UserDashboardRoute);
-  //           }
-  //         }
-  //       } else {
-  //         router.push(RegisterVerificationRoute);
-  //       }
-  //     } else {
-  //       router.push(BannedUserRoute);
-  //     }
-  //   }
-  // }, [loginData]);
-
-  // useEffect(() => {
-  //   if (loginError) {
-  //     enqueueSnackbar('Entered credentials are not good. Please try again!', {
-  //       variant: 'error',
-  //       anchorOrigin: {
-  //         vertical: 'bottom',
-  //         horizontal: 'right'
-  //       },
-  //       autoHideDuration: 3000,
-  //       TransitionComponent: Slide
-  //     });
-  //   }
-  // }, [loginError]);
 
   return (
     <>
@@ -147,7 +142,7 @@ export const LoginForm = (props) => {
           display="flex"
           justifyContent="flex-end"
         >
-          <Link href={''}>
+          <Link href={'/auth/oporavak-lozinke'}>
             <LoginFormStyles.LostPasswordText variant="body2" fontWeight={500}>
               {LOST_PASSWORD_TEXT}
             </LoginFormStyles.LostPasswordText>

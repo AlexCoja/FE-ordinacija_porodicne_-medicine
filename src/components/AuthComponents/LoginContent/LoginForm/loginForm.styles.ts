@@ -11,12 +11,12 @@ const EmailInput = styled(TextField)(
   () => `
   .MuiInputBase-input {
     border: 1px solid #f1f1f1;
-    color: #f1f1f1;
-    background: #000;
+    color: #000;
+    background: #fff;
 },
 
   .MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-root.MuiFormLabel-colorPrimary {
-    color: #f1f1f1
+    color: #000
   }
 
   .MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-root.MuiFormLabel-colorPrimary.Mui-error {
@@ -41,12 +41,12 @@ const PasswordInput = styled(TextField)(
   () => `
     .MuiInputBase-input {
         border: 1px solid #f1f1f1;
-        color: #f1f1f1;
-        background: #000;
+        color: #000;
+        background: #fff;
     },
 
     .MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-root.MuiFormLabel-colorPrimary {
-      color: #f1f1f1
+      color: #000
     }
 
     .MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-outlined.MuiFormLabel-root.MuiFormLabel-colorPrimary.Mui-error {
@@ -74,7 +74,9 @@ const TermsAndConditionLink = styled(Link)(
     padding-left: 5px;
 `
 );
-const SubmitButton = styled(Button)();
+const SubmitButton = styled(Button)`
+  margin: 1.5rem 0;
+`;
 
 const LoginFormStyles = {
   EmailInput,
