@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import { useFormik } from 'formik';
 import { useSnackbar } from 'notistack';
 import { CircularProgress, Slide } from '@mui/material';
+import { useAuth } from '@/hooks/useAuth';
 
 // Components //
 import Link from '@/components/ThemeComponents/Link';
@@ -24,18 +25,17 @@ import {
   SIGN_IN_BUTTON
 } from '../../AuthComponents.constants';
 import { BANNER_SUCCESS_MESSAGE } from '../login.constants';
+import PRIJAVA_KORISNIKA from '@/graphql/mutations/prijavaKorisnika';
 
 // Styles //
 import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
-import KREIRAJ_DIJAGNOZU from '@/graphql/mutations/kreirajDijagnozu';
 
 export const LoginForm = (props) => {
+  const { login } = useAuth() as any;
   const [isSubmited, setIsSubmited] = useState(false);
 
-  //TODO: Add mutation when created
-  const [prijaviPostojecegKorisnika] = useMutation(KREIRAJ_DIJAGNOZU, {
-    onCompleted: ({ data: prijavljeniKorisnik }) => {
-      console.log('🚀 ~ LoginForm ~ prijavljeniKorisnik:', prijavljeniKorisnik);
+  const [prijaviPostojecegKorisnika] = useMutation(PRIJAVA_KORISNIKA, {
+    onCompleted: async ({ prijavaKorisnika }) => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -46,9 +46,11 @@ export const LoginForm = (props) => {
         TransitionComponent: Slide
       });
 
-      if (prijavljeniKorisnik) {
-        localStorage.setItem('user', JSON.stringify(prijavljeniKorisnik));
-        router.push('/dashboard');
+      if (prijavaKorisnika) {
+        localStorage.setItem('korisnikInfo', JSON.stringify(prijavaKorisnika));
+
+        await login();
+        router.push('/dashboard/zakazani-pregledi');
       }
     },
     onError: (error) => {
@@ -88,7 +90,7 @@ export const LoginForm = (props) => {
     onSubmit: async (values, helpers): Promise<void> => {
       try {
         await prijaviPostojecegKorisnika({
-          variables: { email: values.email, password: values.password }
+          variables: { email: values.email, lozinka: values.password }
         });
 
         setIsSubmited(true);

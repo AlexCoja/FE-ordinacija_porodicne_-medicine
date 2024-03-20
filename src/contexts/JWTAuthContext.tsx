@@ -94,9 +94,9 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
   useEffect(() => {
     const initialize = async (): Promise<void> => {
       try {
-        const accessToken = window.localStorage.getItem('accessToken');
+        const korisnikInfo = window.localStorage.getItem('korisnikInfo');
 
-        if (accessToken) {
+        if (korisnikInfo) {
           dispatch({
             type: 'INITIALIZE',
             payload: {
@@ -131,9 +131,7 @@ export const AuthProvider: FC<AuthProviderProps> = (props) => {
   };
 
   const logout = async (): Promise<void> => {
-    localStorage.removeItem('accessToken');
-    sessionStorage.removeItem('currentState');
-    sessionStorage.removeItem('current2FV');
+    localStorage.removeItem('korisnikInfo');
     dispatch({ type: 'LOGOUT' });
   };
 
