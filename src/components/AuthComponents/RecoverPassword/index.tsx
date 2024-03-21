@@ -3,6 +3,7 @@ import { useState, forwardRef, Ref } from 'react';
 import * as Yup from 'yup';
 import { Formik } from 'formik';
 import Head from 'next/head';
+import { useMutation } from '@apollo/client';
 
 import { Slide } from '@mui/material';
 
@@ -29,7 +30,6 @@ import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
 
 // Utility //
 import { useRefMounted } from 'src/hooks/useRefMounted';
-import { useRecoverPassword } from './hooks';
 
 // Styles //
 import RecoverPasswordStyles, {
@@ -41,6 +41,8 @@ import RecoverPasswordStyles, {
   MainTitleStyleOverride,
   SubtitleStyleOverride
 } from './recoverPassword.styles';
+import ZAHTIJEV_ZA_PROMJENU_LOZINKE from '@/graphql/mutations/zahtijevZaPromjenuLozinke';
+import { useSnackbar } from 'notistack';
 
 const Transition = forwardRef(function Transition(
   props: TransitionProps & { children: ReactElement<any, any> },
@@ -50,14 +52,40 @@ const Transition = forwardRef(function Transition(
 });
 
 function RecoverPassword() {
-  // const [recoverPassword] = useRecoverPassword();
   const isMountedRef = useRefMounted();
+  const { enqueueSnackbar } = useSnackbar();
 
   const [openDialog, setOpenDialog] = useState(false);
 
-  const handleOpenDialog = () => {
-    setOpenDialog(true);
-  };
+  const [posaljiZahtijevZaOporavakLozinke] = useMutation(
+    ZAHTIJEV_ZA_PROMJENU_LOZINKE,
+    {
+      onCompleted: async ({ zahtijevZaPromjenuLozinke }) => {
+        if (zahtijevZaPromjenuLozinke) {
+          localStorage.setItem(
+            'korisnikInfo',
+            JSON.stringify(zahtijevZaPromjenuLozinke)
+          );
+
+          setOpenDialog(true);
+        }
+      },
+      onError: () => {
+        enqueueSnackbar(
+          'Korisnik sa navedenom email adresom ne postoji u bazi podataka. Molimo pokušajte ponovo ili kontaktirajte administratora.',
+          {
+            variant: 'error',
+            anchorOrigin: {
+              vertical: 'bottom',
+              horizontal: 'right'
+            },
+            autoHideDuration: 6000,
+            TransitionComponent: Slide
+          }
+        );
+      }
+    }
+  );
 
   const handleCloseDialog = () => {
     setOpenDialog(false);
@@ -106,7 +134,9 @@ function RecoverPassword() {
               ) => {
                 try {
                   setSubmitting(true);
-                  // recoverPassword(_values.email);
+                  posaljiZahtijevZaOporavakLozinke({
+                    variables: { email: _values.email }
+                  });
 
                   if (isMountedRef()) {
                     setStatus({ success: true });
@@ -148,7 +178,6 @@ function RecoverPassword() {
                     sx={ButtonStyleOverride}
                     color="primary"
                     disabled={Boolean(touched.email && errors.email)}
-                    onClick={values.email ? handleOpenDialog : null}
                     type="submit"
                     fullWidth
                     size="large"
@@ -204,7 +233,7 @@ function RecoverPassword() {
             size="large"
             variant="contained"
             onClick={handleCloseDialog}
-            href={'/'}
+            href={'/auth/promjena-lozinke'}
             sx={DialogButtonStyleOverride}
           >
             {DIALOG_BUTTON_TEXT}

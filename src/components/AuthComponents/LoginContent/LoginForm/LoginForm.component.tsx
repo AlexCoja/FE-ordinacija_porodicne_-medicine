@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import { useFormik } from 'formik';
 import { useSnackbar } from 'notistack';
 import { CircularProgress, Slide } from '@mui/material';
+
 import { useAuth } from '@/hooks/useAuth';
 
 // Components //
@@ -32,6 +33,7 @@ import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
 
 export const LoginForm = (props) => {
   const { login } = useAuth() as any;
+
   const [isSubmited, setIsSubmited] = useState(false);
 
   const [prijaviPostojecegKorisnika] = useMutation(PRIJAVA_KORISNIKA, {
@@ -53,7 +55,7 @@ export const LoginForm = (props) => {
         router.push('/dashboard/zakazani-pregledi');
       }
     },
-    onError: (error) => {
+    onError: () => {
       enqueueSnackbar(
         'Nije moguće izvršiti prijavu. Korisničko ime ili lozinka nisu ispravno unešeni!',
         {

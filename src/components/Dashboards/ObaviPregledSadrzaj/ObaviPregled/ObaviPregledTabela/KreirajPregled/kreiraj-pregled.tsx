@@ -39,7 +39,6 @@ import NewAppointmentStyles, {
   SubtitleStyleOverride
 } from './styles';
 import { FormControl, InputLabel, Select, Slide } from '@mui/material';
-import { route } from 'next/dist/server/router';
 
 export const KreirajPregled = ({
   isOpen,
@@ -75,7 +74,7 @@ export const KreirajPregled = ({
       setOpen(false);
       router.push('/dashboard/obavljeni-pregledi');
     },
-    onError: (error, mutationId) => {
+    onError: (error) => {
       enqueueSnackbar(error.message, {
         variant: 'error',
         anchorOrigin: {

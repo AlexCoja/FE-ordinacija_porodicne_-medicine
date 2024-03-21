@@ -58,7 +58,7 @@ export const DodajNovuSestru = ({
         window.location.reload();
       }, 800);
     },
-    onError: (error, mutationId) => {
+    onError: (error) => {
       enqueueSnackbar(error.message, {
         variant: 'error',
         anchorOrigin: {
@@ -123,7 +123,7 @@ export const DodajNovuSestru = ({
             datum_rodjenja: Yup.string().required(VALIDACIJA_PORUKA),
             broj_telefona: Yup.string().required(VALIDACIJA_PORUKA)
           })}
-          onSubmit={async (_values, { setErrors, setSubmitting }) => {
+          onSubmit={async (_values, { setSubmitting }) => {
             try {
               setSubmitting(true);
               kreirajNoviUnosSestre({

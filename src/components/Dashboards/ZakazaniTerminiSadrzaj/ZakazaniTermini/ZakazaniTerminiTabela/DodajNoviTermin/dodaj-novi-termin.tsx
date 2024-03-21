@@ -65,7 +65,7 @@ export const DodajNoviTermin = ({
         window.location.reload();
       }, 800);
     },
-    onError: (error, mutationId) => {
+    onError: (error) => {
       enqueueSnackbar(error.message, {
         variant: 'error',
         anchorOrigin: {
@@ -149,7 +149,7 @@ export const DodajNoviTermin = ({
           validationSchema={Yup.object().shape({
             datum: Yup.string().required(DATUM_ZAKAZIVANJA_VALIDACIJA)
           })}
-          onSubmit={async (_values, { setErrors, setSubmitting }) => {
+          onSubmit={async (_values, { setSubmitting }) => {
             try {
               setSubmitting(true);
               zakzaiNoviTermin({

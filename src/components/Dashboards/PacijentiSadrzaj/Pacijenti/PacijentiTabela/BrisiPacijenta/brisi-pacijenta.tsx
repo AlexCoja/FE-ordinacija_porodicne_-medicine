@@ -1,7 +1,6 @@
 import { forwardRef, ReactElement, Ref, useEffect, useState } from 'react';
 
 /*  Hooks  */
-import { useBrisiPacijntaHook } from '../hook/useBrisiPacijntaHook';
 import { useSnackbar } from 'notistack';
 
 /* Types */
@@ -48,7 +47,7 @@ export const BrisiPacijenta = ({
         window.location.reload();
       }, 800);
     },
-    onError: (error, mutationId) => {
+    onError: (error) => {
       enqueueSnackbar(error.message, {
         variant: 'error',
         anchorOrigin: {

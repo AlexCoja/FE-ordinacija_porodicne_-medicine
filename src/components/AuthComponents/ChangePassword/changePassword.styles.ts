@@ -2,10 +2,7 @@ import {
   Box,
   Card,
   TextField,
-  Typography,
-  Container,
   Dialog,
-  Button,
   Avatar,
   styled
 } from '@mui/material';
@@ -50,10 +47,8 @@ const AvatarSuccess = styled(Avatar)(
     `
 );
 
-const MainWrapper = styled(Container)();
 const FormWrapper = styled(Card)`
   background-color: #fff;
-  /* box-shadow: 0 4px 32px 4px rgba(49, 239, 167, 0.3); */
   background: var(--gradientRedToPurple);
   border-radius: 0;
   position: relative;
@@ -72,9 +67,39 @@ const FormWrapper = styled(Card)`
   }
 `;
 
-const MainTitleWrapper = styled(Box)();
-const MainTitle = styled(Typography)();
-const Subtitle = styled(Typography)();
+const OldPasswordInput = styled(TextField)(
+  () => `
+        .MuiInputBase-input {
+          border: 1px solid #f1f1f1;
+          color: #000;
+          background-color: #fff !important;
+         },
+
+      .css-e950tm-MuiFormLabel-root-MuiInputLabel-root {
+        color: #000
+      }
+
+      .css-e950tm-MuiFormLabel-root-MuiInputLabel-root.Mui-error {
+        color: #000
+      }
+
+      .css-1312sz6-MuiFormLabel-root-MuiInputLabel-root {
+        color: #000
+      }
+
+      .css-ch4atr-MuiInputBase-input-MuiOutlinedInput-input:focus {
+        border: 0
+      }
+
+      .MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-shrink.MuiInputLabel-outlined.MuiFormLabel-root.MuiFormLabel-colorPrimary.MuiFormLabel-filled.css-1312sz6-MuiFormLabel-root-MuiInputLabel-root {
+        display: none
+      }
+
+      .MuiInputLabel-root.MuiInputLabel-formControl.MuiInputLabel-animated.MuiInputLabel-shrink.MuiInputLabel-outlined.MuiFormLabel-root.MuiFormLabel-colorPrimary.MuiFormLabel-filled.css-1312sz6-MuiFormLabel-root-MuiInputLabel-root.Mui-focused {
+        display: block
+      }
+  `
+);
 
 const PasswordInput = styled(TextField)(
   () => `
@@ -144,27 +169,15 @@ const PasswordConfirm = styled(TextField)(
   `
 );
 
-const RecoveryButton = styled(Button)();
-
-const DialogInnerWrapper = styled(Box)();
-const DialogMainTitle = styled(Typography)();
-const DialogButton = styled(Button)();
-
 const ChangePasswordStyles = {
   MainContent,
   DialogWrapper,
   AvatarSuccess,
-  MainWrapper,
   FormWrapper,
-  MainTitleWrapper,
-  MainTitle,
-  Subtitle,
   PasswordInput,
   PasswordConfirm,
-  RecoveryButton,
-  DialogInnerWrapper,
-  DialogMainTitle,
-  DialogButton
+
+  OldPasswordInput
 };
 
 export default ChangePasswordStyles;

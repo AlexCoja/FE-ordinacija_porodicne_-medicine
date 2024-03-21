@@ -48,7 +48,7 @@ export const IzbrisiTermin = ({
         window.location.reload();
       }, 800);
     },
-    onError: (error, mutationId) => {
+    onError: (error) => {
       enqueueSnackbar(error.message, {
         variant: 'error',
         anchorOrigin: {

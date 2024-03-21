@@ -13,9 +13,7 @@ import {
   Typography,
   styled
 } from '@mui/material';
-import { useSelector } from 'src/store';
 import type { Mail } from 'src/models/mailbox';
-import LocalOfferTwoToneIcon from '@mui/icons-material/LocalOfferTwoTone';
 import ArchiveTwoToneIcon from '@mui/icons-material/ArchiveTwoTone';
 import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 import MarkEmailReadTwoToneIcon from '@mui/icons-material/MarkEmailReadTwoTone';
@@ -28,17 +26,6 @@ interface ResultsItemProps {
   onSelect?: () => void;
   selected: boolean;
 }
-
-const IconButtonLabel = styled(Box)(
-  ({ theme }) => `
-    display: flex;
-    border-radius: ${theme.general.borderRadius};
-
-    &:hover {
-      background: ${theme.colors.alpha.white[50]};
-    }
-  `
-);
 
 const MailboxItemWrapper = styled(Box)(
   ({ theme }) => `
@@ -84,7 +71,6 @@ const MailboxItemWrapper = styled(Box)(
 
 export const ResultsItem: FC<ResultsItemProps> = (props) => {
   const { mailbox, onDeselect, onSelect, selected, href } = props;
-  const { tags } = useSelector((state) => state.mailbox);
 
   const { t }: { t: any } = useTranslation();
 
@@ -128,23 +114,7 @@ export const ResultsItem: FC<ResultsItemProps> = (props) => {
           {mailbox.tagIds.length > 0 ? (
             <>
               {mailbox.tagIds.map((tagId: string) => {
-                const tag = tags.find((_tag) => _tag.id === tagId);
-
-                if (!tag) return null;
-
-                return (
-                  <Tooltip arrow placement="top" title={tag.name} key={tag.id}>
-                    <IconButtonLabel
-                      sx={{
-                        mx: 0.5,
-                        p: 0.5,
-                        color: tag.color
-                      }}
-                    >
-                      <LocalOfferTwoToneIcon color="inherit" />
-                    </IconButtonLabel>
-                  </Tooltip>
-                );
+                return <>{tagId}</>;
               })}
             </>
           ) : (

@@ -28,8 +28,6 @@ import {
 } from '@mui/material';
 import { DateTimePicker } from '@mui/lab';
 import type { Event } from 'src/models/calendar';
-import { useDispatch } from 'src/store';
-import { createEvent, updateEvent, deleteEvent } from '@/slices/themeSlices/calendar';
 import { useTranslation } from 'react-i18next';
 
 const IconButtonError = styled(IconButton)(
@@ -78,7 +76,6 @@ const EventDrawer: FC<AddEditEventModalProps> = ({
   onEditComplete,
   range
 }) => {
-  const dispatch = useDispatch();
   const { enqueueSnackbar } = useSnackbar();
 
   const initialValues = useMemo((): CalendarForm => {
@@ -121,7 +118,6 @@ const EventDrawer: FC<AddEditEventModalProps> = ({
 
   const handleDelete = async (): Promise<void> => {
     try {
-      dispatch(deleteEvent(event.id));
       onDeleteComplete();
 
       enqueueSnackbar(t('The event has been deleted'), {
@@ -167,11 +163,7 @@ const EventDrawer: FC<AddEditEventModalProps> = ({
             title: values.title
           };
 
-          if (event) {
-            dispatch(updateEvent(event.id, data));
-          } else {
-            dispatch(createEvent(data));
-          }
+          console.log(data);
 
           resetForm();
           setStatus({ success: true });

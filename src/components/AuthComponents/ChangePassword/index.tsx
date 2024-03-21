@@ -1,12 +1,13 @@
 import type { ReactElement } from 'react';
 import { useState, forwardRef, Ref } from 'react';
-import { useRouter } from 'next/router';
 
 import * as Yup from 'yup';
 import { Formik } from 'formik';
 import Head from 'next/head';
+import { useSnackbar } from 'notistack';
+import { useMutation } from '@apollo/client';
 
-import { Slide } from '@mui/material';
+import { Box, Button, Container, Slide, Typography } from '@mui/material';
 
 // Components //
 import { TransitionProps } from '@mui/material/transitions';
@@ -24,8 +25,10 @@ import {
   SUBTITLE,
   PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE,
   PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE1,
-  CONFIRM_PASSWORD_PLACEHOLDER
+  CONFIRM_PASSWORD_PLACEHOLDER,
+  OLD_PASSWORD_PLACEHOLDER
 } from './changePassword.constants';
+import PROMJENA_LOZINKE from '@/graphql/mutations/promijenaLozinke';
 
 // Assets //
 import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
@@ -52,15 +55,34 @@ const Transition = forwardRef(function Transition(
 });
 
 function ChangePassword() {
-  // const [changePassword] = useChnagePassword();
   const isMountedRef = useRefMounted();
-  const { query } = useRouter();
+  const { enqueueSnackbar } = useSnackbar();
 
   const [openDialog, setOpenDialog] = useState(false);
+  const korisnikInfo = window.localStorage.getItem('korisnikInfo');
+  console.log('🚀 ~ ChangePassword ~ korisnikInfo:', korisnikInfo);
 
-  const handleOpenDialog = () => {
-    setOpenDialog(true);
-  };
+  const [promjeniLozinku] = useMutation(PROMJENA_LOZINKE, {
+    onCompleted: async ({ promjenaLozinke }) => {
+      if (promjenaLozinke) {
+        setOpenDialog(true);
+      }
+    },
+    onError: () => {
+      enqueueSnackbar(
+        'Potrebno je da prvo podnesete zahtijev za promjenu lozinke. Vratite se na rutu: /auth/oporavak-lozinke',
+        {
+          variant: 'error',
+          anchorOrigin: {
+            vertical: 'bottom',
+            horizontal: 'right'
+          },
+          autoHideDuration: 6000,
+          TransitionComponent: Slide
+        }
+      );
+    }
+  });
 
   const handleCloseDialog = () => {
     setOpenDialog(false);
@@ -72,32 +94,38 @@ function ChangePassword() {
         <title>{HEADER_TITLE}</title>
       </Head>
 
-      <ChangePasswordStyles.MainContent>
-        <ChangePasswordStyles.MainWrapper maxWidth="sm">
+      <Container>
+        <Container maxWidth="sm">
           <ChangePasswordStyles.FormWrapper sx={FormWrapperStyleOverride}>
-            <ChangePasswordStyles.MainTitleWrapper>
-              <ChangePasswordStyles.MainTitle
-                variant="h2"
-                sx={MainTitleStyleOverride}
-              >
+            <Box>
+              <Typography variant="h2" sx={MainTitleStyleOverride}>
                 {MAIN_TITLE}
-              </ChangePasswordStyles.MainTitle>
-              <ChangePasswordStyles.Subtitle
+              </Typography>
+              <Typography
                 variant="h5"
                 fontWeight="normal"
                 sx={SubtitleStyleOverride}
               >
                 {SUBTITLE}
-              </ChangePasswordStyles.Subtitle>
-            </ChangePasswordStyles.MainTitleWrapper>
+              </Typography>
+            </Box>
 
             <Formik
               initialValues={{
+                oldPassword: '',
                 password: '',
                 passwordConfirm: '',
                 submit: null
               }}
               validationSchema={Yup.object({
+                oldPassword: Yup.string()
+                  .min(8)
+                  .max(255)
+                  .matches(
+                    /^(?=.*[A-Za-z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}$/,
+                    PASSWORD_MATCHES_REQUIREMENT_ERROR_MESSAGE
+                  )
+                  .required(PASSWORD_FIELD_VALIDATION_MESSAGE),
                 password: Yup.string()
                   .min(8)
                   .max(255)
@@ -119,11 +147,13 @@ function ChangePassword() {
               ) => {
                 try {
                   setSubmitting(true);
-                  // changePassword(
-                  //   _values.password,
-                  //   _values.passwordConfirm,
-                  //   query.userId
-                  // );
+                  promjeniLozinku({
+                    variables: {
+                      lozinka: _values.oldPassword,
+                      novaLozinka: _values.password,
+                      promjenaLozinkeId: korisnikInfo
+                    }
+                  });
 
                   if (isMountedRef()) {
                     setStatus({ success: true });
@@ -147,6 +177,20 @@ function ChangePassword() {
                 values
               }) => (
                 <form noValidate onSubmit={handleSubmit}>
+                  <ChangePasswordStyles.OldPasswordInput
+                    autoFocus
+                    error={Boolean(touched.oldPassword && errors.oldPassword)}
+                    fullWidth
+                    margin="normal"
+                    helperText={touched.oldPassword && errors.oldPassword}
+                    label={OLD_PASSWORD_PLACEHOLDER}
+                    name="oldPassword"
+                    onBlur={handleBlur}
+                    onChange={handleChange}
+                    type="password"
+                    value={values.oldPassword}
+                    variant="outlined"
+                  />
                   <ChangePasswordStyles.PasswordInput
                     autoFocus
                     error={Boolean(touched.password && errors.password)}
@@ -179,27 +223,26 @@ function ChangePassword() {
                     variant="outlined"
                   />
 
-                  <ChangePasswordStyles.RecoveryButton
+                  <Button
                     sx={ButtonStyleOverride}
                     color="primary"
                     disabled={Boolean(
                       (touched.password && errors.password) ||
                         (touched.passwordConfirm && errors.passwordConfirm)
                     )}
-                    onClick={handleOpenDialog}
                     type="submit"
                     fullWidth
                     size="large"
                     variant="contained"
                   >
                     {RECOVERY_BUTTON_PLACEHOLDER}
-                  </ChangePasswordStyles.RecoveryButton>
+                  </Button>
                 </form>
               )}
             </Formik>
           </ChangePasswordStyles.FormWrapper>
-        </ChangePasswordStyles.MainWrapper>
-      </ChangePasswordStyles.MainContent>
+        </Container>
+      </Container>
 
       <ChangePasswordStyles.DialogWrapper
         open={openDialog}
@@ -209,22 +252,20 @@ function ChangePassword() {
         keepMounted
         onClose={handleCloseDialog}
       >
-        <ChangePasswordStyles.DialogInnerWrapper
-          sx={DialogWrapperStyleOverride}
-        >
+        <Container sx={DialogWrapperStyleOverride}>
           <ChangePasswordStyles.AvatarSuccess>
             <CheckTwoToneIcon />
           </ChangePasswordStyles.AvatarSuccess>
 
-          <ChangePasswordStyles.DialogMainTitle
+          <Typography
             align="center"
             sx={DialogMainTitleStyleOverride}
             variant="h3"
           >
             {DIALOG_MAIN_TITLE}
-          </ChangePasswordStyles.DialogMainTitle>
+          </Typography>
 
-          <ChangePasswordStyles.DialogButton
+          <Button
             fullWidth
             size="large"
             variant="contained"
@@ -233,8 +274,8 @@ function ChangePassword() {
             sx={DialogButtonStyleOverride}
           >
             {DIALOG_BUTTON_TEXT}
-          </ChangePasswordStyles.DialogButton>
-        </ChangePasswordStyles.DialogInnerWrapper>
+          </Button>
+        </Container>
       </ChangePasswordStyles.DialogWrapper>
     </>
   );
