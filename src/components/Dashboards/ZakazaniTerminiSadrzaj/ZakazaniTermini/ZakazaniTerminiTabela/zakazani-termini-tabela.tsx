@@ -45,7 +45,7 @@ export const ZakazaniTerminiTabela = ({ korisnikInfo }: any) => {
   const { data: zakazaniTermini } = useQuery(DOHVATI_LISTU_ZAKAZANIH_PREGLEDA, {
     variables: {
       listaSvihZakazanihPregledaDoktor2:
-        korisnikInfo.ulogaKorisnika === 'doktor' ? korisnikInfo.id : null
+        korisnikInfo?.ulogaKorisnika === 'doktor' ? korisnikInfo.id : null
     },
     fetchPolicy: 'no-cache'
   });
@@ -100,27 +100,31 @@ export const ZakazaniTerminiTabela = ({ korisnikInfo }: any) => {
 
   return (
     <>
-      <Button
-        onClick={handleAddNewTermin}
-        color="primary"
-        size="small"
-        startIcon={<PlusIcon />}
-        sx={{
-          px: 1.5,
-          py: 1.5,
-          mb: 2,
-          backgroundColor: `${theme.colors.info.main}`,
-          color: `white`,
-          fontSize: '16px',
+      {korisnikInfo?.ulogaKorisnika !== 'doktor' && (
+        <Button
+          onClick={handleAddNewTermin}
+          color="primary"
+          size="small"
+          startIcon={<PlusIcon />}
+          sx={{
+            px: 1.5,
+            py: 1.5,
+            mb: 2,
+            backgroundColor: `${theme.colors.info.main}`,
+            color: `white`,
+            fontSize: '16px',
 
-          '&:hover': {
-            backgroundColor: `${theme.colors.info.light}`,
-            color: `${theme.palette.getContrastText(theme.colors.primary.main)}`
-          }
-        }}
-      >
-        {NOVI_PREGLED_BUTTON_TEXT}
-      </Button>
+            '&:hover': {
+              backgroundColor: `${theme.colors.info.light}`,
+              color: `${theme.palette.getContrastText(
+                theme.colors.primary.main
+              )}`
+            }
+          }}
+        >
+          {NOVI_PREGLED_BUTTON_TEXT}
+        </Button>
+      )}
 
       <Card>
         <CardHeader title={'Lista zakazanih pregleda'} />

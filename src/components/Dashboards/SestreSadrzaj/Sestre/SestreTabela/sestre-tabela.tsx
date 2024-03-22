@@ -40,6 +40,8 @@ import DOHVATI_LISTU_SESTARA from '@/graphql/queries/dohvatiListuSestara';
 
 export const SestreTabela = () => {
   const theme = useTheme();
+  const getData = localStorage.getItem('korisnikInfo');
+  const korisnikInfo = getData ? JSON.parse(getData) : null;
 
   const { data: sestraPodaci } = useQuery(DOHVATI_LISTU_SESTARA, {
     fetchPolicy: 'no-cache'
@@ -88,28 +90,31 @@ export const SestreTabela = () => {
 
   return (
     <>
-      <Button
-        onClick={handleNoviSestra}
-        color="primary"
-        size="small"
-        startIcon={<PlusIcon />}
-        sx={{
-          px: 1.5,
-          py: 1.5,
-          mb: 2,
-          backgroundColor: `${theme.colors.info.main}`,
-          color: `white`,
-          fontSize: '16px',
+      {korisnikInfo.ulogaKorisnika === 'superadmin' && (
+        <Button
+          onClick={handleNoviSestra}
+          color="primary"
+          size="small"
+          startIcon={<PlusIcon />}
+          sx={{
+            px: 1.5,
+            py: 1.5,
+            mb: 2,
+            backgroundColor: `${theme.colors.info.main}`,
+            color: `white`,
+            fontSize: '16px',
 
-          '&:hover': {
-            backgroundColor: `${theme.colors.info.light}`,
-            color: `${theme.palette.getContrastText(theme.colors.primary.main)}`
-          }
-        }}
-      >
-        {NOVI_PREGLED_BUTTON_TEXT}
-      </Button>
-
+            '&:hover': {
+              backgroundColor: `${theme.colors.info.light}`,
+              color: `${theme.palette.getContrastText(
+                theme.colors.primary.main
+              )}`
+            }
+          }}
+        >
+          {NOVI_PREGLED_BUTTON_TEXT}
+        </Button>
+      )}
       <Card>
         <CardHeader title={'Lista dostupnih sestara'} />
 

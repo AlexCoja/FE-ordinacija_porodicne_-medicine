@@ -168,7 +168,7 @@ function UnresolvedTickets() {
   };
   const chartData = [
     {
-      name: 'Unresolved Tickets',
+      name: 'Broj zakazanih pregleda',
       data: [21, 23, 33, 38, 40, 31, 26, 37, 10, 14, 25, 22]
     }
   ];
@@ -191,19 +191,16 @@ function UnresolvedTickets() {
           <Typography
             variant="h3"
             sx={{
-              width: 80,
+              width: 400,
               lineHeight: 1.4
             }}
           >
-            {t('Unresolved Tickets')}
+            {'Broj zakazanih pregleda'}
           </Typography>
           <IconWrapper>
             <BugReportTwoToneIcon />
           </IconWrapper>
         </Box>
-        <Button variant="contained" size="small">
-          {t('View tickets')}
-        </Button>
       </CardContent>
       <BottomWrapper
         display="flex"

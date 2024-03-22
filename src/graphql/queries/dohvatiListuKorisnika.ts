@@ -7,8 +7,7 @@ const DOHVATI_LISTU_KORISNIKA = gql`
       ime
       prezime
       email
-      lozinka
-      ulogaID
+      ulogaKorisnika
       aktivan
     }
   }

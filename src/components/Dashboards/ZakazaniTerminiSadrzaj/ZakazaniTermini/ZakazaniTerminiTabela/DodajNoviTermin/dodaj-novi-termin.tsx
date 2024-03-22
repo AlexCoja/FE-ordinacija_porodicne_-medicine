@@ -11,10 +11,12 @@ import { DodajNoviTerminTipovi, PacijentiTipovi, SestreTipovi } from './types';
 import DOHVATI_LISTU_SESTARA from '@/graphql/queries/dohvatiListuSestara';
 import DOHVATI_LISTU_PACIJENATA from '@/graphql/queries/dohvatiListuPacijenata';
 import KREIRAJ_NOVI_TERMIN from '@/graphql/mutations/kreirajNoviTermin';
+import DOHVATI_LISTU_DOKTORA from '@/graphql/queries/dohvatiListuDoktora';
 
 /* Constants  */
 import {
   BANNER_SUCCESS_MESSAGE,
+  CHOOSE_DOKTOR_DROPDOWN_LABEL,
   CHOOSE_PACIJENT_DROPDOWN_LABEL,
   CHOOSE_SESTRA_DROPDOWN_LABEL,
   DATUM_ZAKAZIVANJA_VALIDACIJA,
@@ -33,12 +35,17 @@ import NewAppointmentStyles, {
   SubtitleStyleOverride
 } from './styles';
 import { FormControl, InputLabel, Select, Slide } from '@mui/material';
+import { DoktorTipovi } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/KreirajPregled/types';
 
 export const DodajNoviTermin = ({
   isOpen,
   setIsNewTermin
 }: DodajNoviTerminTipovi) => {
   const { enqueueSnackbar } = useSnackbar();
+
+  const { data: doktorPodaci } = useQuery(DOHVATI_LISTU_DOKTORA, {
+    fetchPolicy: 'no-cache'
+  });
 
   const { data: pacijentPodaci } = useQuery(DOHVATI_LISTU_PACIJENATA, {
     fetchPolicy: 'no-cache'
@@ -81,9 +88,11 @@ export const DodajNoviTermin = ({
   const [open, setOpen] = useState(false);
   const [pacijenti, setPacijenti] = useState<PacijentiTipovi>([PRAZNA_LISTA]);
   const [sestre, setSestre] = useState<SestreTipovi>([PRAZNA_LISTA]);
+  const [doktori, setDoktor] = useState<DoktorTipovi[]>([PRAZNA_LISTA]);
 
   const [selectPacijent, setSelectedPacijent] = useState('');
   const [selectSestra, setSelectedSestra] = useState('');
+  const [selectedDoktor, setSelectedDoktor] = useState('');
 
   const handleOnModalClose = () => {
     setOpen(false);
@@ -96,6 +105,10 @@ export const DodajNoviTermin = ({
 
   const handleSestraChnage = (e) => {
     setSelectedSestra(e.target.value);
+  };
+
+  const handleDoktorChnage = (e) => {
+    setSelectedDoktor(e.target.value);
   };
 
   useEffect(() => {
@@ -115,6 +128,12 @@ export const DodajNoviTermin = ({
       setSestre(sestraPodaci.listaSvihSestara);
     }
   }, [sestraPodaci]);
+
+  useEffect(() => {
+    if (doktorPodaci?.listaSvihDoktora.length) {
+      setDoktor(doktorPodaci.listaSvihDoktora);
+    }
+  }, [doktorPodaci]);
 
   return (
     <NewAppointmentStyles.DialogWrapper
@@ -156,6 +175,7 @@ export const DodajNoviTermin = ({
                 variables: {
                   pacijentId: selectPacijent,
                   sestraId: selectSestra,
+                  doktor: selectedDoktor,
                   datumZakazivanja: _values.datum
                 }
               });
@@ -173,6 +193,29 @@ export const DodajNoviTermin = ({
             errors
           }) => (
             <form noValidate onSubmit={handleSubmit}>
+              <FormControl fullWidth variant="outlined" sx={{ mt: 2 }}>
+                <InputLabel htmlFor="izaberi_doktora">
+                  {CHOOSE_DOKTOR_DROPDOWN_LABEL}
+                </InputLabel>
+                <Select
+                  native
+                  label={CHOOSE_DOKTOR_DROPDOWN_LABEL}
+                  inputProps={{
+                    name: 'izaberi_doktora'
+                  }}
+                  onChange={handleDoktorChnage}
+                >
+                  <option aria-label="None" value="" />
+                  {doktori.map((doktor) => {
+                    return (
+                      <option value={doktor.id} key={doktor.id}>
+                        {`${doktor.ime} ${doktor.prezime}`}
+                      </option>
+                    );
+                  })}
+                </Select>
+              </FormControl>
+
               <FormControl fullWidth variant="outlined" sx={{ mt: 2 }}>
                 <InputLabel htmlFor="izaberi_sestru">
                   {CHOOSE_SESTRA_DROPDOWN_LABEL}
