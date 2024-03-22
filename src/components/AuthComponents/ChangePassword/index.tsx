@@ -1,11 +1,12 @@
 import type { ReactElement } from 'react';
-import { useState, forwardRef, Ref } from 'react';
+import { useState, forwardRef, Ref, useEffect } from 'react';
 
 import * as Yup from 'yup';
 import { Formik } from 'formik';
 import Head from 'next/head';
 import { useSnackbar } from 'notistack';
 import { useMutation } from '@apollo/client';
+import { useRouter } from 'next/router';
 
 import { Box, Button, Container, Slide, Typography } from '@mui/material';
 
@@ -57,10 +58,11 @@ const Transition = forwardRef(function Transition(
 function ChangePassword() {
   const isMountedRef = useRefMounted();
   const { enqueueSnackbar } = useSnackbar();
+  const router = useRouter();
 
   const [openDialog, setOpenDialog] = useState(false);
   const korisnikInfo = window.localStorage.getItem('korisnikInfo');
-  console.log('🚀 ~ ChangePassword ~ korisnikInfo:', korisnikInfo);
+  const korisnikData = JSON.parse(korisnikInfo);
 
   const [promjeniLozinku] = useMutation(PROMJENA_LOZINKE, {
     onCompleted: async ({ promjenaLozinke }) => {
@@ -70,14 +72,14 @@ function ChangePassword() {
     },
     onError: () => {
       enqueueSnackbar(
-        'Potrebno je da prvo podnesete zahtijev za promjenu lozinke. Vratite se na rutu: /auth/oporavak-lozinke',
+        'Molimo Vas da unesete ispravnu staru lozinku i pokušate ponovo.',
         {
           variant: 'error',
           anchorOrigin: {
             vertical: 'bottom',
             horizontal: 'right'
           },
-          autoHideDuration: 6000,
+          autoHideDuration: 4000,
           TransitionComponent: Slide
         }
       );
@@ -87,6 +89,27 @@ function ChangePassword() {
   const handleCloseDialog = () => {
     setOpenDialog(false);
   };
+
+  useEffect(() => {
+    if (!korisnikData) {
+      enqueueSnackbar(
+        'Niste autorizovani za pristup ovoj ruti. Vratite se na početnu stranicu i pokušajte ponovo.',
+        {
+          variant: 'error',
+          anchorOrigin: {
+            vertical: 'top',
+            horizontal: 'right'
+          },
+          autoHideDuration: 3000,
+          TransitionComponent: Slide
+        }
+      );
+
+      setTimeout(() => {
+        router.push('/');
+      }, 4000);
+    }
+  }, [korisnikData]);
 
   return (
     <>
@@ -151,7 +174,7 @@ function ChangePassword() {
                     variables: {
                       lozinka: _values.oldPassword,
                       novaLozinka: _values.password,
-                      promjenaLozinkeId: korisnikInfo
+                      promjenaLozinkeId: korisnikData.id
                     }
                   });
 
@@ -228,7 +251,9 @@ function ChangePassword() {
                     color="primary"
                     disabled={Boolean(
                       (touched.password && errors.password) ||
-                        (touched.passwordConfirm && errors.passwordConfirm)
+                        (touched.passwordConfirm && errors.passwordConfirm) ||
+                        (touched.oldPassword && errors.oldPassword) ||
+                        korisnikData === null
                     )}
                     type="submit"
                     fullWidth

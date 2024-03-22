@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { useMutation } from '@apollo/client';
 
 import * as Yup from 'yup';
@@ -34,8 +33,6 @@ import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
 export const LoginForm = (props) => {
   const { login } = useAuth() as any;
 
-  const [isSubmited, setIsSubmited] = useState(false);
-
   const [prijaviPostojecegKorisnika] = useMutation(PRIJAVA_KORISNIKA, {
     onCompleted: async ({ prijavaKorisnika }) => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
@@ -52,7 +49,7 @@ export const LoginForm = (props) => {
         localStorage.setItem('korisnikInfo', JSON.stringify(prijavaKorisnika));
 
         await login();
-        router.push('/dashboard/zakazani-pregledi');
+        router.push('/dashboard');
       }
     },
     onError: () => {
@@ -95,7 +92,6 @@ export const LoginForm = (props) => {
           variables: { email: values.email, lozinka: values.password }
         });
 
-        setIsSubmited(true);
         if (isMountedRef()) {
           const backTo = router.query.backTo as string;
           router.push(backTo);
@@ -156,7 +152,9 @@ export const LoginForm = (props) => {
         <LoginFormStyles.SubmitButton
           sx={SubmitButtonStyleOverride}
           startIcon={
-            isSubmited ? <CircularProgress size="1rem" color="inherit" /> : null
+            formik.isSubmitting ? (
+              <CircularProgress size="1rem" color="inherit" />
+            ) : null
           }
           disabled={formik.isSubmitting}
           type="submit"

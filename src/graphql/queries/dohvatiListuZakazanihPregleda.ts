@@ -1,12 +1,13 @@
 import gql from 'graphql-tag';
 
 const DOHVATI_LISTU_ZAKAZANIH_PREGLEDA = gql`
-  query ListaSvihZakazanihPregleda {
-    listaSvihZakazanihPregleda {
+  query ListaSvihZakazanihPregleda($listaSvihZakazanihPregledaDoktor2: String) {
+    listaSvihZakazanihPregleda(Doktor: $listaSvihZakazanihPregledaDoktor2) {
       id
       datum_zakazivanja
       Pacijent
       Sestra
+      Doktor
     }
   }
 `;

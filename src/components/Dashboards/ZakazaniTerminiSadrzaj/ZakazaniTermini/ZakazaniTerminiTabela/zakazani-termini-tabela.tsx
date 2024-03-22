@@ -1,3 +1,4 @@
+import { useQuery } from '@apollo/client';
 import { ChangeEvent, useEffect, useState } from 'react';
 
 // Components //
@@ -15,6 +16,7 @@ import {
   EMPTY_ZAKAZIVANJE_TERMINA_STATE,
   PRAZNA_STATE_ZA_BRISANJE
 } from './zakazani-termini-tabela.constants';
+import DOHVATI_LISTU_ZAKAZANIH_PREGLEDA from '@/graphql/queries/dohvatiListuZakazanihPregleda';
 
 // Styles //
 import {
@@ -36,13 +38,15 @@ import {
   IconButton
 } from '@mui/material';
 import { IzbrisiTermin } from './IzbrisiTermin';
-import { useQuery } from '@apollo/client';
-import DOHVATI_LISTU_ZAKAZANIH_PREGLEDA from '@/graphql/queries/dohvatiListuZakazanihPregleda';
 
-export const ZakazaniTerminiTabela = () => {
+export const ZakazaniTerminiTabela = ({ korisnikInfo }: any) => {
   const theme = useTheme();
 
   const { data: zakazaniTermini } = useQuery(DOHVATI_LISTU_ZAKAZANIH_PREGLEDA, {
+    variables: {
+      listaSvihZakazanihPregledaDoktor2:
+        korisnikInfo.ulogaKorisnika === 'doktor' ? korisnikInfo.id : null
+    },
     fetchPolicy: 'no-cache'
   });
 
@@ -148,6 +152,17 @@ export const ZakazaniTerminiTabela = () => {
                         noWrap
                       >
                         {tableData.Pacijent ? tableData.Pacijent : '-'}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="center">
+                      <Typography
+                        variant="body1"
+                        fontWeight="normal"
+                        color="text.primary"
+                        gutterBottom
+                        noWrap
+                      >
+                        {tableData.Doktor}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">

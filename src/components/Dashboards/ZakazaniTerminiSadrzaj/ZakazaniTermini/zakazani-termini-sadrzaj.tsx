@@ -2,19 +2,16 @@ import React from 'react';
 import { Grid } from '@mui/material';
 
 /* Components */
-import PageTitleWrapper from '@/components/ThemeComponents/PageTitleWrapper';
-import { PageHeader } from './PageHeader';
 import { ZakazaniTerminiTabela } from './ZakazaniTerminiTabela';
 
 export const ZakazaniTerminiSadrzaj = () => {
+  const getData = localStorage.getItem('korisnikInfo');
+  const korisnikInfo = getData ? JSON.parse(getData) : null;
+
   return (
     <>
-      <PageTitleWrapper>
-        <PageHeader />
-      </PageTitleWrapper>
-
-      <Grid item xs={12} sx={{ px: 4, pb: 6 }}>
-        <ZakazaniTerminiTabela />
+      <Grid item xs={12} sx={{ px: 4, pb: 6, mt: 10 }}>
+        <ZakazaniTerminiTabela korisnikInfo={korisnikInfo} />
       </Grid>
     </>
   );

@@ -4,6 +4,8 @@ import * as Yup from 'yup';
 import { Formik } from 'formik';
 import Head from 'next/head';
 import { useMutation } from '@apollo/client';
+import { useSnackbar } from 'notistack';
+import { useRouter } from 'next/router';
 
 import { Slide } from '@mui/material';
 
@@ -42,7 +44,6 @@ import RecoverPasswordStyles, {
   SubtitleStyleOverride
 } from './recoverPassword.styles';
 import ZAHTIJEV_ZA_PROMJENU_LOZINKE from '@/graphql/mutations/zahtijevZaPromjenuLozinke';
-import { useSnackbar } from 'notistack';
 
 const Transition = forwardRef(function Transition(
   props: TransitionProps & { children: ReactElement<any, any> },
@@ -54,6 +55,7 @@ const Transition = forwardRef(function Transition(
 function RecoverPassword() {
   const isMountedRef = useRefMounted();
   const { enqueueSnackbar } = useSnackbar();
+  const router = useRouter();
 
   const [openDialog, setOpenDialog] = useState(false);
 
@@ -89,6 +91,7 @@ function RecoverPassword() {
 
   const handleCloseDialog = () => {
     setOpenDialog(false);
+    router.push('/auth/promjena-lozinke');
   };
 
   return (
@@ -233,7 +236,6 @@ function RecoverPassword() {
             size="large"
             variant="contained"
             onClick={handleCloseDialog}
-            href={'/auth/promjena-lozinke'}
             sx={DialogButtonStyleOverride}
           >
             {DIALOG_BUTTON_TEXT}
