@@ -13,14 +13,14 @@ export const TABLE_HEADERS = [
 
 export const PRAZNA_LISTA = [
   {
-    id: '78a2abb2-1e8f-44b6-af34-4074829633c6',
-    ime: 'Nina',
-    prezime: 'Tosic',
-    jmbg: '1122334455667',
-    datum_rodjenja: '13/11/1997',
-    broj_telefona: '065/232/445',
-    createdAt: '2023-08-29T19:28:25.000Z',
-    aktivan: true
+    id: '-',
+    ime: '-',
+    prezime: '-',
+    jmbg: '-',
+    datum_rodjenja: '-',
+    broj_telefona: '-',
+    createdAt: '-',
+    aktivan: false
   }
 ];
 

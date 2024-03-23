@@ -161,10 +161,6 @@ export const ObaviPregledTabela = () => {
             </TableHead>
             <TableBody>
               {paginatedTableData.map((tableData) => {
-                console.log(
-                  '🚀 ~ {paginatedTableData.map ~ tableData:',
-                  tableData.createdAt
-                );
                 return (
                   <TableRow hover key={tableData.id}>
                     <TableCell align="center">
@@ -176,7 +172,7 @@ export const ObaviPregledTabela = () => {
                         noWrap
                       >
                         {tableData.naziv_dijagnoze
-                          ? tableData.naziv_dijagnoze
+                          ? `${tableData.naziv_dijagnoze.substring(0, 100)}...`
                           : '-'}
                       </Typography>
                     </TableCell>
