@@ -7,7 +7,7 @@ const KREIRAJ_NOVI_UNOS_DOKTORA = gql`
     $jmbg: String!
     $datumRodjenja: String!
     $brojTelefona: String!
-    $akitvan: Boolean!
+    $aktivan: Boolean!
   ) {
     kreirajNoviUnosDoktora(
       ime: $ime
@@ -15,7 +15,7 @@ const KREIRAJ_NOVI_UNOS_DOKTORA = gql`
       jmbg: $jmbg
       datum_rodjenja: $datumRodjenja
       broj_telefona: $brojTelefona
-      akitvan: $akitvan
+      aktivan: $aktivan
     ) {
       id
       ime

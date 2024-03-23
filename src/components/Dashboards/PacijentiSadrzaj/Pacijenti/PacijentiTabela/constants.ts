@@ -7,6 +7,7 @@ export const TABLE_HEADERS = [
   'Datum rodjenja',
   'Broj telefona',
   'Datum kreiranja',
+  'Aktivan',
   ''
 ];
 
@@ -18,7 +19,8 @@ export const PRAZNA_LISTA = [
     jmbg: '1122334455667',
     datum_rodjenja: '13/11/1997',
     broj_telefona: '065/232/445',
-    createdAt: '2023-08-29T19:28:25.000Z'
+    createdAt: '2023-08-29T19:28:25.000Z',
+    aktivan: true
   }
 ];
 

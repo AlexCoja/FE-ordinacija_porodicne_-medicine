@@ -7,7 +7,7 @@ const KREIRAJ_NOVI_UNOS_SESTRE = gql`
     $jmbg: String!
     $datumRodjenja: String!
     $brojTelefona: String!
-    $akitvan: Boolean!
+    $aktivan: Boolean!
   ) {
     kreirajNoviUnosSestra(
       ime: $ime
@@ -15,7 +15,7 @@ const KREIRAJ_NOVI_UNOS_SESTRE = gql`
       jmbg: $jmbg
       datum_rodjenja: $datumRodjenja
       broj_telefona: $brojTelefona
-      akitvan: $akitvan
+      aktivan: $aktivan
     ) {
       id
       ime

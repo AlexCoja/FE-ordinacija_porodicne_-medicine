@@ -1,11 +1,14 @@
 import { useQuery } from '@apollo/client';
 import { ChangeEvent, useEffect, useState } from 'react';
+import moment from 'moment';
 
 // Components //
 import { DodajNovogDoktora } from './DodajNovogDoktora';
 import PlusIcon from '@mui/icons-material/AddCircleOutlineTwoTone';
 import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 import { BrisiDoktora } from './BrisiDoktora';
+import CloseIcon from '@mui/icons-material/Close';
+import CheckIcon from '@mui/icons-material/Check';
 
 // Types //
 import { DoktorTipovi } from '@/components/Dashboards/ObaviPregledSadrzaj/ObaviPregled/ObaviPregledTabela/KreirajPregled/types';
@@ -193,7 +196,7 @@ export const DoktoriTabela = () => {
                         noWrap
                       >
                         {tableData.broj_telefona
-                          ? tableData.broj_telefona.substring(0, 10)
+                          ? tableData.broj_telefona
                           : '-'}
                       </Typography>
                     </TableCell>
@@ -205,28 +208,46 @@ export const DoktoriTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.createdAt
-                          ? tableData.createdAt.substring(0, 10)
-                          : '-'}
+                        {/* @ts-ignore */}
+                        {moment(tableData.createdAt / 1).format(
+                          'MMMM, d YYYY, h:mm a'
+                        )}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">
-                      <Tooltip title={'Izbrisi doktora'} arrow>
-                        <IconButton
-                          sx={{
-                            '&:hover': {
-                              background: theme.colors.error.lighter
-                            },
-                            color: theme.palette.error.main
-                          }}
-                          color="inherit"
-                          size="small"
-                          onClick={() => hadndleIzbrisiDoktora(tableData.id)}
-                        >
-                          <DeleteTwoToneIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
+                      <Typography
+                        variant="body1"
+                        fontWeight="normal"
+                        color="text.primary"
+                        gutterBottom
+                        noWrap
+                      >
+                        {tableData.aktivan ? (
+                          <CheckIcon color="success" />
+                        ) : (
+                          <CloseIcon color="error" />
+                        )}
+                      </Typography>
                     </TableCell>
+                    {korisnikInfo.ulogaKorisnika === 'superadmin' && (
+                      <TableCell align="center">
+                        <Tooltip title={'Izbrisi doktora'} arrow>
+                          <IconButton
+                            sx={{
+                              '&:hover': {
+                                background: theme.colors.error.lighter
+                              },
+                              color: theme.palette.error.main
+                            }}
+                            color="inherit"
+                            size="small"
+                            onClick={() => hadndleIzbrisiDoktora(tableData.id)}
+                          >
+                            <DeleteTwoToneIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      </TableCell>
+                    )}
                   </TableRow>
                 );
               })}

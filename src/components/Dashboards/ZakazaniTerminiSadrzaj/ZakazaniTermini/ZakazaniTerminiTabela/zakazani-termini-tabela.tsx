@@ -191,23 +191,25 @@ export const ZakazaniTerminiTabela = ({ korisnikInfo }: any) => {
                         {tableData?.datum_zakazivanja?.substring(0, 10)}
                       </Typography>
                     </TableCell>
-                    <TableCell align="center">
-                      <Tooltip title={'Izbrisi termin'} arrow>
-                        <IconButton
-                          sx={{
-                            '&:hover': {
-                              background: theme.colors.error.lighter
-                            },
-                            color: theme.palette.error.main
-                          }}
-                          color="inherit"
-                          size="small"
-                          onClick={() => handledIzbrisanTermin(tableData.id)}
-                        >
-                          <DeleteTwoToneIcon fontSize="small" />
-                        </IconButton>
-                      </Tooltip>
-                    </TableCell>
+                    {korisnikInfo?.ulogaKorisnika !== 'doktor' && (
+                      <TableCell align="center">
+                        <Tooltip title={'Izbrisi termin'} arrow>
+                          <IconButton
+                            sx={{
+                              '&:hover': {
+                                background: theme.colors.error.lighter
+                              },
+                              color: theme.palette.error.main
+                            }}
+                            color="inherit"
+                            size="small"
+                            onClick={() => handledIzbrisanTermin(tableData.id)}
+                          >
+                            <DeleteTwoToneIcon fontSize="small" />
+                          </IconButton>
+                        </Tooltip>
+                      </TableCell>
+                    )}
                   </TableRow>
                 );
               })}

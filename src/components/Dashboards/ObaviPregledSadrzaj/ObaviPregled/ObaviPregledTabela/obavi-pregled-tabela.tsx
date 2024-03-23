@@ -161,6 +161,10 @@ export const ObaviPregledTabela = () => {
             </TableHead>
             <TableBody>
               {paginatedTableData.map((tableData) => {
+                console.log(
+                  '🚀 ~ {paginatedTableData.map ~ tableData:',
+                  tableData.createdAt
+                );
                 return (
                   <TableRow hover key={tableData.id}>
                     <TableCell align="center">
@@ -184,10 +188,12 @@ export const ObaviPregledTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {/* @ts-ignore */}
-                        {moment(tableData.createdAt / 1).format(
-                          'MMMM, d YYYY, h:mm a'
-                        )}{' '}
+                        {tableData.createdAt
+                          ? //@ts-ignore
+                            moment(tableData.createdAt / 1).format(
+                              'MMMM, D YYYY, h:mm:ss a'
+                            )
+                          : 'Unknown Date'}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">

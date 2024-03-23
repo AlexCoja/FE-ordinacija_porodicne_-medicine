@@ -6,4 +6,5 @@ export type SestraTipovi = {
   datum_rodjenja: string;
   broj_telefona: string;
   createdAt?: string;
+  aktivan?: boolean;
 };

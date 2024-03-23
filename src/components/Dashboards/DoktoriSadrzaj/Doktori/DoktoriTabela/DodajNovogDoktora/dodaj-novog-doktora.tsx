@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Formik } from 'formik';
 import * as Yup from 'yup';
-import { Slide } from '@mui/material';
+import { Box, Checkbox, Slide, Typography } from '@mui/material';
 import { useMutation } from '@apollo/client';
 
 /* Hooks */
@@ -38,6 +38,7 @@ export const DodajNovogDoktora = ({
   setIsNoviDr
 }: DodajNovogDrTipovi) => {
   const { enqueueSnackbar } = useSnackbar();
+  const [isActive, setIsActive] = useState(true);
 
   const [kreirajNovogDoktora] = useMutation(KREIRAJ_NOVI_UNOS_DOKTORA, {
     onCompleted: () => {
@@ -133,7 +134,8 @@ export const DodajNovogDoktora = ({
                   prezime: _values.prezime,
                   jmbg: _values.jmbg,
                   datumRodjenja: _values.datum_rodjenja,
-                  brojTelefona: _values.broj_telefona
+                  brojTelefona: _values.broj_telefona,
+                  aktivan: isActive
                 }
               });
             } catch (err) {
@@ -219,6 +221,23 @@ export const DodajNovogDoktora = ({
                 value={values.broj_telefona}
                 variant="outlined"
               />
+
+              <Box
+                display="flex"
+                sx={{
+                  mb: { xs: 2, sm: 0 }
+                }}
+                alignItems="center"
+              >
+                <Typography variant="h5">
+                  {'Da li je aktivan korisnik?'}
+                </Typography>
+                <Checkbox
+                  checked={isActive}
+                  onChange={() => setIsActive(!isActive)}
+                  color="success"
+                />
+              </Box>
 
               <NewAppointmentStyles.AddNewTransactionButton
                 sx={ButtonStyleOverride}

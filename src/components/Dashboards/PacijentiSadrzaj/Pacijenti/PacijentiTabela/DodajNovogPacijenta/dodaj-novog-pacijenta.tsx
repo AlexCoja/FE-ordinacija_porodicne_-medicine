@@ -31,13 +31,14 @@ import NewAppointmentStyles, {
   MainTitleStyleOverride,
   SubtitleStyleOverride
 } from './styles';
-import { Slide } from '@mui/material';
+import { Box, Checkbox, Slide, Typography } from '@mui/material';
 
 export const DodajNovogPacijenta = ({
   isOpen,
   setIsNoviPacijent
 }: DodajNovogPacijentaTipovi) => {
   const { enqueueSnackbar } = useSnackbar();
+  const [isActive, setIsActive] = useState(true);
 
   const [kreirajNovogPacijenta] = useMutation(KREIRAJ_NOVI_UNOS_PACIJENTA, {
     onCompleted: () => {
@@ -132,7 +133,8 @@ export const DodajNovogPacijenta = ({
                   prezime: _values.prezime,
                   jmbg: _values.jmbg,
                   datumRodjenja: _values.datum_rodjenja,
-                  brojTelefona: _values.broj_telefona
+                  brojTelefona: _values.broj_telefona,
+                  aktivan: isActive
                 }
               });
             } catch (err) {
@@ -218,6 +220,23 @@ export const DodajNovogPacijenta = ({
                 value={values.broj_telefona}
                 variant="outlined"
               />
+
+              <Box
+                display="flex"
+                sx={{
+                  mb: { xs: 2, sm: 0 }
+                }}
+                alignItems="center"
+              >
+                <Typography variant="h5">
+                  {'Da li je aktivan korisnik?'}
+                </Typography>
+                <Checkbox
+                  checked={isActive}
+                  onChange={() => setIsActive(!isActive)}
+                  color="success"
+                />
+              </Box>
 
               <NewAppointmentStyles.AddNewTransactionButton
                 sx={ButtonStyleOverride}

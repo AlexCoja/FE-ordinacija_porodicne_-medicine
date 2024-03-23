@@ -196,7 +196,7 @@ export const DialogButtonStyleOverride = {
 };
 
 export const FormWrapperStyleOverride = {
-  mt: 30,
+  mt: 15,
   p: 4
 };
 

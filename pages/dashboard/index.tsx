@@ -63,7 +63,10 @@ function DashboardPerRoleView() {
 
       <DashbaordContentWrapper>
         {korisnikInfo?.ulogaKorisnika === 'superadmin' ? (
-          <Korisnici korisnikInfo={korisnikInfo} />
+          <>
+            <Korisnici korisnikInfo={korisnikInfo} />
+            <ZakazaniTerminiSadrzaj korisnikInfo={korisnikInfo} />
+          </>
         ) : (
           <ZakazaniTerminiSadrzaj korisnikInfo={korisnikInfo} />
         )}

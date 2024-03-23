@@ -7,6 +7,7 @@ export const TABLE_HEADERS = [
   'Datum rodjenja',
   'Broj telefona',
   'Datum kreiranja',
+  'Aktivan',
   ''
 ];
 

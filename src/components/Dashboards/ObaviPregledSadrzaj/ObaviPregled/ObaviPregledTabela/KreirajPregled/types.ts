@@ -22,6 +22,7 @@ export type DoktorTipovi = {
   datum_rodjenja: string;
   broj_telefona: string;
   createdAt: string;
+  aktivan: boolean;
 };
 
 export type DijagnozaTipovi = [

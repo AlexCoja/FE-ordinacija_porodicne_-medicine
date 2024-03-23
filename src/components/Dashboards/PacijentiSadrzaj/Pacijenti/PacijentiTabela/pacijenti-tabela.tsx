@@ -1,4 +1,5 @@
 import { useQuery } from '@apollo/client';
+import moment from 'moment';
 import { ChangeEvent, useEffect, useState } from 'react';
 
 // Components //
@@ -6,6 +7,8 @@ import { DodajNovogPacijenta } from './DodajNovogPacijenta';
 import PlusIcon from '@mui/icons-material/AddCircleOutlineTwoTone';
 import DeleteTwoToneIcon from '@mui/icons-material/DeleteTwoTone';
 import { BrisiPacijenta } from './BrisiPacijenta';
+import CloseIcon from '@mui/icons-material/Close';
+import CheckIcon from '@mui/icons-material/Check';
 
 // Types //
 import { PacijentTipovi } from './types';
@@ -187,7 +190,7 @@ export const PacijentiTabela = () => {
                         noWrap
                       >
                         {tableData.broj_telefona
-                          ? tableData.broj_telefona.substring(0, 10)
+                          ? tableData.broj_telefona
                           : '-'}
                       </Typography>
                     </TableCell>
@@ -199,9 +202,25 @@ export const PacijentiTabela = () => {
                         gutterBottom
                         noWrap
                       >
-                        {tableData.createdAt
-                          ? tableData.createdAt.substring(0, 10)
-                          : '-'}
+                        {/* @ts-ignore */}
+                        {moment(tableData.createdAt / 1).format(
+                          'MMMM, d YYYY, h:mm a'
+                        )}
+                      </Typography>
+                    </TableCell>
+                    <TableCell align="center">
+                      <Typography
+                        variant="body1"
+                        fontWeight="normal"
+                        color="text.primary"
+                        gutterBottom
+                        noWrap
+                      >
+                        {tableData.aktivan ? (
+                          <CheckIcon color="success" />
+                        ) : (
+                          <CloseIcon color="error" />
+                        )}
                       </Typography>
                     </TableCell>
                     <TableCell align="center">

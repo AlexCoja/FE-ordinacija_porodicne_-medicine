@@ -22,7 +22,7 @@ const TopWrapper = styled(Box)(
 const InnerWrapper = styled(Container)();
 
 const CardWrapper = styled(Card)`
-  top: 8rem;
+  top: 1rem;
   background-color: #fff;
   /* box-shadow: 0 4px 32px 4px rgba(49, 239, 167, 0.3); */
   background: var(--gradientRedToPurple);
@@ -40,6 +40,10 @@ const CardWrapper = styled(Card)`
     inset: 2px;
     background-color: #fff;
     z-index: -1;
+  }
+
+  @media screen and (min-width: 1500px) {
+    top: 8rem;
   }
 `;
 
