@@ -4,6 +4,7 @@ import { Settings } from '@mui/icons-material';
 // Icons //
 import AnalyticsTwoToneIcon from '@mui/icons-material/AnalyticsTwoTone';
 import SmartToyTwoToneIcon from '@mui/icons-material/SmartToyTwoTone';
+import { ROLES } from '@/constants/roles';
 
 export interface MenuItem {
   link?: string;
@@ -21,13 +22,13 @@ export interface MenuItems {
 }
 
 const menuItems = () => {
-  const getData = localStorage.getItem('korisnikInfo');
-  const korisnikInfo = getData ? JSON.parse(getData) : null;
+  const getData = localStorage.getItem('userInfo');
+  const userInfo = getData ? JSON.parse(getData) : null;
 
-  if (korisnikInfo?.ulogaKorisnika === 'sestra') {
+  if (userInfo?.userRole === ROLES.NURSE) {
     const sideBarItems: MenuItems[] = [
       {
-        heading: 'Kuća Zdravlja Ličanin',
+        heading: 'Ličanin Health Center',
         items: [
           {
             name: 'Dashboard',
@@ -35,22 +36,22 @@ const menuItems = () => {
             link: '/dashboard'
           },
           {
-            name: 'Podaci ambulante',
+            name: 'Clinic data',
             icon: AnalyticsTwoToneIcon,
             items: [
               {
-                name: 'Lista Doktora',
-                link: '/dashboard/doktori',
+                name: 'Doctors',
+                link: '/dashboard/doctors',
                 icon: AnalyticsTwoToneIcon
               },
               {
-                name: 'Lista Sestara',
-                link: '/dashboard/sestre',
+                name: 'Nurses',
+                link: '/dashboard/nurses',
                 icon: AnalyticsTwoToneIcon
               },
               {
-                name: 'Lista Pacijenata',
-                link: '/dashboard/pacijenti',
+                name: 'Patients',
+                link: '/dashboard/patients',
                 icon: AnalyticsTwoToneIcon
               }
             ]
@@ -62,7 +63,7 @@ const menuItems = () => {
   } else {
     const sideBarItems: MenuItems[] = [
       {
-        heading: 'Kuća Zdravlja Ličanin',
+        heading: 'Ličanin Health Center',
         items: [
           {
             name: 'Dashboard',
@@ -70,38 +71,38 @@ const menuItems = () => {
             link: '/dashboard'
           },
           {
-            name: 'Doktorska sekcija',
+            name: 'Doctor section',
             icon: AnalyticsTwoToneIcon,
             items: [
               {
-                name: 'Obavi pregled',
-                link: '/dashboard/obavi-pregled',
+                name: 'New examination',
+                link: '/dashboard/perform-examination',
                 icon: AnalyticsTwoToneIcon
               },
               {
-                name: 'Obavljeni pregledi',
-                link: '/dashboard/obavljeni-pregledi',
+                name: 'Completed examinations',
+                link: '/dashboard/completed-examinations',
                 icon: AnalyticsTwoToneIcon
               }
             ]
           },
           {
-            name: 'Podaci ambulante',
+            name: 'Clinic data',
             icon: AnalyticsTwoToneIcon,
             items: [
               {
-                name: 'Lista Doktora',
-                link: '/dashboard/doktori',
+                name: 'Doctors',
+                link: '/dashboard/doctors',
                 icon: AnalyticsTwoToneIcon
               },
               {
-                name: 'Lista Sestara',
-                link: '/dashboard/sestre',
+                name: 'Nurses',
+                link: '/dashboard/nurses',
                 icon: AnalyticsTwoToneIcon
               },
               {
-                name: 'Lista Pacijenata',
-                link: '/dashboard/pacijenti',
+                name: 'Patients',
+                link: '/dashboard/patients',
                 icon: AnalyticsTwoToneIcon
               }
             ]

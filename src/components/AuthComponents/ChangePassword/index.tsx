@@ -29,7 +29,7 @@ import {
   CONFIRM_PASSWORD_PLACEHOLDER,
   OLD_PASSWORD_PLACEHOLDER
 } from './changePassword.constants';
-import PROMJENA_LOZINKE from '@/graphql/mutations/promijenaLozinke';
+import CHANGE_PASSWORD from '@/graphql/mutations/changePassword';
 
 // Assets //
 import CheckTwoToneIcon from '@mui/icons-material/CheckTwoTone';
@@ -61,28 +61,25 @@ function ChangePassword() {
   const router = useRouter();
 
   const [openDialog, setOpenDialog] = useState(false);
-  const korisnikInfo = window.localStorage.getItem('korisnikInfo');
-  const korisnikData = JSON.parse(korisnikInfo);
+  const userInfo = window.localStorage.getItem('userInfo');
+  const userData = JSON.parse(userInfo);
 
-  const [promjeniLozinku] = useMutation(PROMJENA_LOZINKE, {
-    onCompleted: async ({ promjenaLozinke }) => {
-      if (promjenaLozinke) {
+  const [submitNewPassword] = useMutation(CHANGE_PASSWORD, {
+    onCompleted: async ({ changePassword }) => {
+      if (changePassword) {
         setOpenDialog(true);
       }
     },
     onError: () => {
-      enqueueSnackbar(
-        'Molimo Vas da unesete ispravnu staru lozinku i pokušate ponovo.',
-        {
-          variant: 'error',
-          anchorOrigin: {
-            vertical: 'bottom',
-            horizontal: 'right'
-          },
-          autoHideDuration: 4000,
-          TransitionComponent: Slide
-        }
-      );
+      enqueueSnackbar('Please enter the correct old password and try again.', {
+        variant: 'error',
+        anchorOrigin: {
+          vertical: 'bottom',
+          horizontal: 'right'
+        },
+        autoHideDuration: 4000,
+        TransitionComponent: Slide
+      });
     }
   });
 
@@ -91,9 +88,9 @@ function ChangePassword() {
   };
 
   useEffect(() => {
-    if (!korisnikData) {
+    if (!userData) {
       enqueueSnackbar(
-        'Niste autorizovani za pristup ovoj ruti. Vratite se na početnu stranicu i pokušajte ponovo.',
+        'You are not allowed to open this page. Go back to the home page and try again.',
         {
           variant: 'error',
           anchorOrigin: {
@@ -109,7 +106,7 @@ function ChangePassword() {
         router.push('/');
       }, 4000);
     }
-  }, [korisnikData]);
+  }, [userData]);
 
   return (
     <>
@@ -170,11 +167,11 @@ function ChangePassword() {
               ) => {
                 try {
                   setSubmitting(true);
-                  promjeniLozinku({
+                  submitNewPassword({
                     variables: {
-                      lozinka: _values.oldPassword,
-                      novaLozinka: _values.password,
-                      promjenaLozinkeId: korisnikData.id
+                      password: _values.oldPassword,
+                      newPassword: _values.password,
+                      userId: userData.id
                     }
                   });
 
@@ -253,7 +250,7 @@ function ChangePassword() {
                       (touched.password && errors.password) ||
                         (touched.passwordConfirm && errors.passwordConfirm) ||
                         (touched.oldPassword && errors.oldPassword) ||
-                        korisnikData === null
+                        userData === null
                     )}
                     type="submit"
                     fullWidth

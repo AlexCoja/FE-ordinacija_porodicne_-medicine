@@ -30,7 +30,7 @@ export const Authenticated: FC<AuthenticatedProps> = (props) => {
     } else {
       setVerified(true);
 
-      enqueueSnackbar('Upsiješno autorizovani!', {
+      enqueueSnackbar('Signed in!', {
         variant: 'success',
         anchorOrigin: {
           vertical: 'bottom',

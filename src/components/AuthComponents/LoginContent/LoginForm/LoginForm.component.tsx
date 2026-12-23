@@ -25,7 +25,7 @@ import {
   SIGN_IN_BUTTON
 } from '../../AuthComponents.constants';
 import { BANNER_SUCCESS_MESSAGE } from '../login.constants';
-import PRIJAVA_KORISNIKA from '@/graphql/mutations/prijavaKorisnika';
+import LOGIN_USER from '@/graphql/mutations/loginUser';
 
 // Styles //
 import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
@@ -33,8 +33,8 @@ import LoginFormStyles, { SubmitButtonStyleOverride } from './loginForm.styles';
 export const LoginForm = (props) => {
   const { login } = useAuth() as any;
 
-  const [prijaviPostojecegKorisnika] = useMutation(PRIJAVA_KORISNIKA, {
-    onCompleted: async ({ prijavaKorisnika }) => {
+  const [signInUser] = useMutation(LOGIN_USER, {
+    onCompleted: async ({ loginUser }) => {
       enqueueSnackbar(BANNER_SUCCESS_MESSAGE, {
         variant: 'success',
         anchorOrigin: {
@@ -45,8 +45,8 @@ export const LoginForm = (props) => {
         TransitionComponent: Slide
       });
 
-      if (prijavaKorisnika) {
-        localStorage.setItem('korisnikInfo', JSON.stringify(prijavaKorisnika));
+      if (loginUser) {
+        localStorage.setItem('userInfo', JSON.stringify(loginUser));
 
         await login();
         router.push('/dashboard');
@@ -54,7 +54,7 @@ export const LoginForm = (props) => {
     },
     onError: () => {
       enqueueSnackbar(
-        'Nije moguće izvršiti prijavu. Korisničko ime ili lozinka nisu ispravno unešeni!',
+        'Could not sign in. The email address or password is not correct!',
         {
           variant: 'error',
           anchorOrigin: {
@@ -88,8 +88,8 @@ export const LoginForm = (props) => {
     }),
     onSubmit: async (values, helpers): Promise<void> => {
       try {
-        await prijaviPostojecegKorisnika({
-          variables: { email: values.email, lozinka: values.password }
+        await signInUser({
+          variables: { email: values.email, password: values.password }
         });
 
         if (isMountedRef()) {
@@ -142,7 +142,7 @@ export const LoginForm = (props) => {
           display="flex"
           justifyContent="flex-end"
         >
-          <Link href={'/auth/oporavak-lozinke'}>
+          <Link href={'/auth/recover-password'}>
             <LoginFormStyles.LostPasswordText variant="body2" fontWeight={500}>
               {LOST_PASSWORD_TEXT}
             </LoginFormStyles.LostPasswordText>

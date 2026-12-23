@@ -1,10 +1,4 @@
-import {
-  Box,
-  Typography,
-  Container,
-  Button,
-  styled
-} from '@mui/material';
+import { Box, Typography, Container, Button, styled } from '@mui/material';
 import Head from 'next/head';
 import type { ReactElement } from 'react';
 import BaseLayout from 'src/layouts/BaseLayout';
@@ -47,7 +41,7 @@ function Status404() {
             <Box textAlign="center">
               <WelcomeLogo src={logo} alt="..." />
               <Typography variant="h2" sx={{ my: 2 }}>
-                {t('404  - Upps! Nije moguće pronaći stranicu!')}
+                {t('404 - Oops! Page not found!')}
               </Typography>
               <Typography
                 variant="h4"
@@ -56,7 +50,7 @@ function Status404() {
                 sx={{ mb: 4 }}
               >
                 {t(
-                  'Stranica koju tražite nije pronađena. Molimo vas da pokušate ponovo ili se vratite na početnu stranicu.'
+                  'We could not find the page you are looking for. Please try again or go back to the home page.'
                 )}
               </Typography>
             </Box>
@@ -65,7 +59,7 @@ function Status404() {
               style={{ display: 'flex', flexDirection: 'column' }}
             >
               <Button href="/" variant="outlined">
-                {t('Vrati se na početnu stranicu')}
+                {t('Back to the home page')}
               </Button>
             </Container>
           </Container>

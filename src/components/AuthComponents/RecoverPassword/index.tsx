@@ -43,7 +43,7 @@ import RecoverPasswordStyles, {
   MainTitleStyleOverride,
   SubtitleStyleOverride
 } from './recoverPassword.styles';
-import ZAHTIJEV_ZA_PROMJENU_LOZINKE from '@/graphql/mutations/zahtijevZaPromjenuLozinke';
+import REQUEST_PASSWORD_RESET from '@/graphql/mutations/requestPasswordReset';
 
 const Transition = forwardRef(function Transition(
   props: TransitionProps & { children: ReactElement<any, any> },
@@ -59,39 +59,33 @@ function RecoverPassword() {
 
   const [openDialog, setOpenDialog] = useState(false);
 
-  const [posaljiZahtijevZaOporavakLozinke] = useMutation(
-    ZAHTIJEV_ZA_PROMJENU_LOZINKE,
-    {
-      onCompleted: async ({ zahtijevZaPromjenuLozinke }) => {
-        if (zahtijevZaPromjenuLozinke) {
-          localStorage.setItem(
-            'korisnikInfo',
-            JSON.stringify(zahtijevZaPromjenuLozinke)
-          );
+  const [requestReset] = useMutation(REQUEST_PASSWORD_RESET, {
+    onCompleted: async ({ requestPasswordReset }) => {
+      if (requestPasswordReset) {
+        localStorage.setItem('userInfo', JSON.stringify(requestPasswordReset));
 
-          setOpenDialog(true);
-        }
-      },
-      onError: () => {
-        enqueueSnackbar(
-          'Korisnik sa navedenom email adresom ne postoji u bazi podataka. Molimo pokušajte ponovo ili kontaktirajte administratora.',
-          {
-            variant: 'error',
-            anchorOrigin: {
-              vertical: 'bottom',
-              horizontal: 'right'
-            },
-            autoHideDuration: 6000,
-            TransitionComponent: Slide
-          }
-        );
+        setOpenDialog(true);
       }
+    },
+    onError: () => {
+      enqueueSnackbar(
+        'There is no user with this email address. Please try again or contact the administrator.',
+        {
+          variant: 'error',
+          anchorOrigin: {
+            vertical: 'bottom',
+            horizontal: 'right'
+          },
+          autoHideDuration: 6000,
+          TransitionComponent: Slide
+        }
+      );
     }
-  );
+  });
 
   const handleCloseDialog = () => {
     setOpenDialog(false);
-    router.push('/auth/promjena-lozinke');
+    router.push('/auth/change-password');
   };
 
   return (
@@ -137,7 +131,7 @@ function RecoverPassword() {
               ) => {
                 try {
                   setSubmitting(true);
-                  posaljiZahtijevZaOporavakLozinke({
+                  requestReset({
                     variables: { email: _values.email }
                   });
 

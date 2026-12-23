@@ -1,1 +1,0 @@
-export * from './zakazani-termini-tabela'

@@ -56,6 +56,7 @@ const TitleSection = styled(Box)`
 
 const MainTitle = styled(Typography)`
   font-size: 42px;
+  text-align: center;
 `;
 
 const Subtitle = styled(Typography)`

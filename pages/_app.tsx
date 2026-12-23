@@ -42,7 +42,7 @@ function MyApp(props: MyAppProps) {
     <ApolloProviderContext>
       <CacheProvider value={emotionCache}>
         <Head>
-          <title>Kuća zdravlja Ličanin </title>
+          <title>Ličanin Health Center </title>
           <meta
             name="viewport"
             content="width=device-width, initial-scale=1, shrink-to-fit=no"

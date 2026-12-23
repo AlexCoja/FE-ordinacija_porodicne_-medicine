@@ -1,19 +1,17 @@
-export const HEADER_TITLE = 'Promjena lozinke | Kuća Zdravlja Ličanin';
-export const MAIN_TITLE = 'Unesite novu lozinku';
-export const SUBTITLE = 'Molimo Vas da unesete novu lozinku';
+export const HEADER_TITLE = 'Change password | Ličanin Health Center';
+export const MAIN_TITLE = 'Enter a new password';
+export const SUBTITLE = 'Please enter a new password';
 
 export const PASSWORD_FIELD_VALIDATION_MESSAGE =
-  'Lozinka je obavezna i mora sadržavati najmanje 8 karaktera';
-export const PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE =
-  'Lozinka se moraju podudarati';
+  'Password is required and must have at least 8 characters';
+export const PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE = 'Passwords must match';
 export const PASSWORD_CONFIRM_FIELD_VALIDATION_MESSAGE1 =
-  'Potvrda Lozinke je obavezna';
+  'Please confirm the password';
 
-export const OLD_PASSWORD_PLACEHOLDER = 'Stara Lozinka';
-export const PASSWORD_PLACEHOLDER = 'Nova Lozinka';
-export const CONFIRM_PASSWORD_PLACEHOLDER = 'Potvrdi novu lozinku';
-export const RECOVERY_BUTTON_PLACEHOLDER = 'Promijeni lozinku';
+export const OLD_PASSWORD_PLACEHOLDER = 'Old password';
+export const PASSWORD_PLACEHOLDER = 'New password';
+export const CONFIRM_PASSWORD_PLACEHOLDER = 'Confirm new password';
+export const RECOVERY_BUTTON_PLACEHOLDER = 'Change password';
 
-export const DIALOG_MAIN_TITLE =
-  'Molimo Vas da se pokušate ponovo prijaviti sa novom lozinkom';
-export const DIALOG_BUTTON_TEXT = 'Nastavi na prijavu';
+export const DIALOG_MAIN_TITLE = 'Please sign in again with your new password';
+export const DIALOG_BUTTON_TEXT = 'Continue to sign in';
