@@ -2,7 +2,7 @@
 
 A web app for running a family medicine practice. Staff sign in and manage doctors, nurses, patients, appointments and examinations in one place.
 
-It works together with a separate GraphQL API: [ordinacija_porodicne_medicine_api](https://github.com/AlexCoja/ordinacija_porodicne_medicine_api). The Serbian name "ordinacija porodične medicine" means "family medicine practice".
+This is the front end. It works together with a separate GraphQL API: [BE_family_medicine_practice_schedule_system](https://github.com/AlexCoja/BE_family_medicine_practice_schedule_system).
 
 ![Dashboard with the number of appointments, doctors, nurses and patients](docs/dashboard.jpg)
 
@@ -37,21 +37,19 @@ What each role sees:
 
 ## Run it on your computer
 
-You need **Node.js 16**, Yarn 1, and MySQL for the API. The newest Node.js versions do not work with this version of Next.js.
+You need Node.js 18 or newer, Yarn 1, and MySQL for the API.
 
-1. Start the [API](https://github.com/AlexCoja/ordinacija_porodicne_medicine_api) by following its README. It must run on `http://localhost:4000`.
+1. Start the [API](https://github.com/AlexCoja/BE_family_medicine_practice_schedule_system) by following its README. It must run on `http://localhost:4000`. Its README also explains how to add the first user, which you need to sign in.
 2. Install and start this app:
 
    ```bash
-   git clone https://github.com/AlexCoja/FE-ordinacija_porodicne_-medicine.git
-   cd FE-ordinacija_porodicne_-medicine
+   git clone https://github.com/AlexCoja/FE_family_medicine_practice_schedule_system.git
+   cd FE_family_medicine_practice_schedule_system
    yarn install
    yarn dev
    ```
 
 3. Open `http://localhost:3000`.
-
-A new database has no users, so nobody can sign in yet. Add the roles `superadmin`, `doktor` and `sestra` to the roles table, then create the first user with the `kreirajNovogKorisnika` mutation in the Apollo playground at `http://localhost:4000`.
 
 The API address is set in `src/graphql/ApolloProviderContext.tsx`.
 
